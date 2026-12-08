@@ -1201,14 +1201,24 @@
 
             <div class="grid-2">
                 <div class="field-group">
-                    <label class="field-label" for="senderName">اسم المسؤول / مُرسل الطلب <span class="req">*</span></label>
-                    <input type="text" id="senderName" class="input-control" placeholder="اكتب اسمك هنا...">
+                    <label class="field-label" for="senderName1">المسؤول / مُرسل الطلب (1) <span class="req">*</span></label>
+                    <select id="senderName1" class="input-control"></select>
                 </div>
 
                 <div class="field-group">
-                    <label class="field-label" for="requestDate">تاريخ إرسال الطلب</label>
-                    <input type="date" id="requestDate" class="input-control num-en">
+                    <label class="field-label" for="senderName2">المسؤول / مُرسل الطلب (2) <span class="req">*</span></label>
+                    <select id="senderName2" class="input-control"></select>
                 </div>
+            </div>
+
+            <div class="inline-add-row">
+                <input type="text" id="customSenderInput" class="input-control" placeholder="إضافة اسم مسؤول جديد للقائمة...">
+                <button type="button" id="btnAddCustomSender" class="btn-solid">+ إضافة اسم</button>
+            </div>
+
+            <div class="field-group">
+                <label class="field-label" for="requestDate">تاريخ إرسال الطلب</label>
+                <input type="date" id="requestDate" class="input-control num-en">
             </div>
         </section>
 
@@ -1277,7 +1287,7 @@
             <div class="card-header">
                 <div class="card-title-wrap">
                     <span class="step-badge num-en">4</span>
-                    <h2 class="card-title">أشخاص التواصل وأرقام الهواتف</h2>
+                    <h2 class="card-title">أشخاص التواصل وأرقام الهواتف <span class="req">*</span></h2>
                 </div>
                 <button type="button" id="btnAddContact" class="btn-solid" style="min-height:36px; padding:0 12px; background:#0d9488;">+ إضافة شخص</button>
             </div>
@@ -1332,6 +1342,19 @@
             'use strict';
 
             const STORAGE_KEY = 'alrai_pricing_requests_v2';
+            const SENDERS_STORAGE_KEY = 'alrai_custom_senders_v1';
+
+            const DEFAULT_SENDERS = [
+                "م.أمير",
+                "م.محمد حمدي",
+                "م.وليد",
+                "خلف",
+                "ابوسعد",
+                "ايمن محمود اليماني",
+                "م.عمري موسي",
+                "أميرة",
+                "عالية"
+            ];
 
             const KUWAIT_AREAS = [
                 "مدينة الكويت", "شرق", "المرقاب", "القبلة", "الصالحية", "بنيد القار", "الدسمة", "الدعية",
@@ -1385,6 +1408,8 @@
                 projectName: "",
                 companyName: "",
                 isUrgent: false,
+                senderName1: "",
+                senderName2: "",
                 senderName: "",
                 requestDate: new Date().toISOString().split('T')[0],
                 locationArea: "",
@@ -1421,6 +1446,60 @@
                     el.style.transition = 'opacity 0.25s';
                     setTimeout(() => el.remove(), 250);
                 }, 2800);
+            }
+
+            function getCustomSenders() {
+                try {
+                    const raw = localStorage.getItem(SENDERS_STORAGE_KEY);
+                    return raw ? JSON.parse(raw) : [];
+                } catch (e) {
+                    return [];
+                }
+            }
+
+            function saveCustomSenders(list) {
+                localStorage.setItem(SENDERS_STORAGE_KEY, JSON.stringify(list));
+            }
+
+            function getAllSendersList() {
+                const custom = getCustomSenders();
+                const merged = [...DEFAULT_SENDERS];
+                custom.forEach(name => {
+                    if (name && !merged.includes(name)) {
+                        merged.push(name);
+                    }
+                });
+                if (state.senderName1 && !merged.includes(state.senderName1)) merged.push(state.senderName1);
+                if (state.senderName2 && !merged.includes(state.senderName2)) merged.push(state.senderName2);
+                return merged;
+            }
+
+            function renderSenderSelects() {
+                const allSenders = getAllSendersList();
+                const s1 = $('senderName1');
+                const s2 = $('senderName2');
+
+                const buildOptions = (selectedVal, placeholderText) => {
+                    let html = `<option value="">${placeholderText}</option>`;
+                    allSenders.forEach(name => {
+                        const sel = (name === selectedVal) ? 'selected' : '';
+                        html += `<option value="${escapeAttr(name)}" ${sel}>${escapeHtml(name)}</option>`;
+                    });
+                    return html;
+                };
+
+                s1.innerHTML = buildOptions(state.senderName1, '-- اختر الاسم الأول --');
+                s2.innerHTML = buildOptions(state.senderName2, '-- اختر الاسم الثاني --');
+            }
+
+            function syncCombinedSenderName() {
+                const n1 = (state.senderName1 || '').trim();
+                const n2 = (state.senderName2 || '').trim();
+                if (n1 && n2) {
+                    state.senderName = `${n1} / ${n2}`;
+                } else {
+                    state.senderName = n1 || n2 || '';
+                }
             }
 
             function getHistoryList() {
@@ -1486,13 +1565,14 @@
 
             function updateProgress() {
                 let score = 0;
-                const total = 6;
+                const total = 7;
                 if (state.projectName.trim()) score++;
                 if (state.companyName.trim()) score++;
-                if (state.senderName.trim()) score++;
+                if (state.senderName1.trim() && state.senderName2.trim()) score++;
                 if (state.locationArea.trim()) score++;
                 if (state.selectedWorkTypes.length > 0) score++;
                 if (state.specifications.trim()) score++;
+                if (state.contacts.some(c => c.name.trim() && c.phone.trim())) score++;
 
                 const pct = Math.round((score / total) * 100);
                 $('progressPercent').textContent = pct + '%';
@@ -1591,7 +1671,7 @@
                     card.className = 'contact-card';
                     card.innerHTML = `
                         <div class="contact-card-top">
-                            <span>جهة التواصل رقم (${idx + 1})</span>
+                            <span>جهة التواصل رقم (${idx + 1}) <span class="req">*</span></span>
                             ${state.contacts.length > 1 ? `<button type="button" class="btn-danger-sm" data-del-idx="${idx}">حذف</button>` : ''}
                         </div>
                         <div class="grid-2">
@@ -1607,6 +1687,7 @@
                         const i = Number(e.target.dataset.idx);
                         state.contacts[i].name = e.target.value;
                         markUnsaved();
+                        updateProgress();
                     });
                 });
 
@@ -1615,6 +1696,7 @@
                         const i = Number(e.target.dataset.idx);
                         state.contacts[i].phone = e.target.value;
                         markUnsaved();
+                        updateProgress();
                     });
                 });
 
@@ -1624,6 +1706,7 @@
                         state.contacts.splice(i, 1);
                         markUnsaved();
                         renderContacts();
+                        updateProgress();
                     });
                 });
             }
@@ -1674,7 +1757,7 @@
             function syncInputsFromState() {
                 $('projectName').value = state.projectName;
                 $('companyName').value = state.companyName;
-                $('senderName').value = state.senderName;
+                renderSenderSelects();
                 $('requestDate').value = state.requestDate;
                 $('locationSearch').value = state.locationArea;
                 $('locationDetails').value = state.locationDetails;
@@ -1710,6 +1793,8 @@
                     projectName: "",
                     companyName: "",
                     isUrgent: false,
+                    senderName1: "",
+                    senderName2: "",
                     senderName: "",
                     requestDate: new Date().toISOString().split('T')[0],
                     locationArea: "",
@@ -1850,12 +1935,22 @@
             }
 
             function loadProjectIntoEditor(projectObj) {
+                let s1 = projectObj.senderName1 || "";
+                let s2 = projectObj.senderName2 || "";
+                if (!s1 && !s2 && projectObj.senderName) {
+                    const parts = projectObj.senderName.split('/').map(p => p.trim());
+                    s1 = parts[0] || "";
+                    s2 = parts[1] || parts[0] || "";
+                }
+
                 state = {
                     editingId: projectObj.id,
                     isSaved: true,
                     projectName: projectObj.projectName || "",
                     companyName: projectObj.companyName || "",
                     isUrgent: Boolean(projectObj.isUrgent),
+                    senderName1: s1,
+                    senderName2: s2,
                     senderName: projectObj.senderName || "",
                     requestDate: projectObj.requestDate || new Date().toISOString().split('T')[0],
                     locationArea: projectObj.locationArea || "",
@@ -1872,6 +1967,7 @@
                     deadlineDate: projectObj.deadlineDate || ""
                 };
 
+                syncCombinedSenderName();
                 currentViewedProject = projectObj;
                 showFormView();
                 syncInputsFromState();
@@ -1890,9 +1986,14 @@
                     $('companyName').focus();
                     return null;
                 }
-                if (!state.senderName.trim()) {
-                    showToast('⚠️ يرجى إدخال اسم المسؤول / مُرسل الطلب', 'error');
-                    $('senderName').focus();
+                if (!state.senderName1.trim()) {
+                    showToast('⚠️ يرجى اختيار اسم المسؤول / مُرسل الطلب (1)', 'error');
+                    $('senderName1').focus();
+                    return null;
+                }
+                if (!state.senderName2.trim()) {
+                    showToast('⚠️ يرجى اختيار اسم المسؤول / مُرسل الطلب (2)', 'error');
+                    $('senderName2').focus();
                     return null;
                 }
                 if (!state.locationArea.trim()) {
@@ -1906,6 +2007,23 @@
                     return null;
                 }
 
+                // التحقق الإلزامي من أشخاص التواصل وأرقام الهواتف
+                const hasCompleteContact = state.contacts.some(c => c.name.trim() && c.phone.trim());
+                if (!hasCompleteContact) {
+                    showToast('⚠️ يرجى تعبئة اسم شخص التواصل ورقم الهاتف (ضروري جداً)', 'error');
+                    const firstContact = state.contacts[0];
+                    if (firstContact && !firstContact.name.trim()) {
+                        const nameInp = document.querySelector('.contact-name-inp[data-idx="0"]');
+                        if (nameInp) nameInp.focus();
+                    } else {
+                        const phoneInp = document.querySelector('.contact-phone-inp[data-idx="0"]');
+                        if (phoneInp) phoneInp.focus();
+                    }
+                    return null;
+                }
+
+                syncCombinedSenderName();
+
                 const list = getHistoryList();
                 const nowIso = new Date().toISOString();
                 const recordId = state.editingId || ('PRJ-' + Date.now());
@@ -1916,6 +2034,8 @@
                     projectName: state.projectName.trim(),
                     companyName: state.companyName.trim(),
                     isUrgent: state.isUrgent,
+                    senderName1: state.senderName1.trim(),
+                    senderName2: state.senderName2.trim(),
                     senderName: state.senderName.trim(),
                     requestDate: state.requestDate,
                     locationArea: state.locationArea.trim(),
@@ -2192,10 +2312,44 @@
                 updateProgress();
             });
 
-            $('senderName').addEventListener('input', (e) => {
-                state.senderName = e.target.value;
+            $('senderName1').addEventListener('change', (e) => {
+                state.senderName1 = e.target.value;
+                syncCombinedSenderName();
                 markUnsaved();
                 updateProgress();
+            });
+
+            $('senderName2').addEventListener('change', (e) => {
+                state.senderName2 = e.target.value;
+                syncCombinedSenderName();
+                markUnsaved();
+                updateProgress();
+            });
+
+            $('btnAddCustomSender').addEventListener('click', () => {
+                const newName = $('customSenderInput').value.trim();
+                if (!newName) return;
+
+                const customList = getCustomSenders();
+                if (!DEFAULT_SENDERS.includes(newName) && !customList.includes(newName)) {
+                    customList.push(newName);
+                    saveCustomSenders(customList);
+                }
+
+                if (!state.senderName1) {
+                    state.senderName1 = newName;
+                } else if (!state.senderName2) {
+                    state.senderName2 = newName;
+                } else {
+                    state.senderName1 = newName;
+                }
+
+                syncCombinedSenderName();
+                $('customSenderInput').value = '';
+                renderSenderSelects();
+                markUnsaved();
+                updateProgress();
+                showToast(`✅ تم إضافة "${newName}" إلى قائمة المسؤولين`, 'success');
             });
 
             $('requestDate').addEventListener('change', (e) => {
