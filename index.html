@@ -668,57 +668,6 @@
             background: rgba(14, 165, 233, 0.3);
         }
 
-        .export-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 10px;
-        }
-
-        @media (min-width: 600px) {
-            .export-grid {
-                grid-template-columns: 1fr 1fr 1fr;
-            }
-        }
-
-        .btn-export {
-            min-height: 48px;
-            padding: 10px 14px;
-            border-radius: 14px;
-            border: none;
-            font-family: inherit;
-            font-size: 13px;
-            font-weight: 900;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            transition: all 0.2s;
-        }
-
-        .btn-export.locked {
-            opacity: 0.4;
-            filter: grayscale(70%);
-            cursor: not-allowed;
-        }
-
-        .btn-email {
-            background: #0078d4;
-            color: #fff;
-            box-shadow: 0 4px 12px rgba(0, 120, 212, 0.35);
-        }
-
-        .btn-pdf {
-            background: #0ea5e9;
-            color: #fff;
-        }
-
-        .btn-copy {
-            background: rgba(255, 255, 255, 0.14);
-            color: #fff;
-            border: 1px solid rgba(255, 255, 255, 0.25);
-        }
-
         /* =========================================================
            صفحة / واجهة عرض الفاتورة الاحترافية (Invoice / Project View)
            ========================================================= */
@@ -860,12 +809,6 @@
             .invoice-grid-meta {
                 grid-template-columns: 1fr 1fr;
             }
-        }
-
-        .invoice-meta-item {
-            display: flex;
-            flex-direction: column;
-            gap: 3px;
         }
 
         .invoice-meta-label {
@@ -1410,6 +1353,7 @@
                 isUrgent: false,
                 senderName1: "",
                 senderName2: "",
+                senderNamesList: [],
                 senderName: "",
                 requestDate: new Date().toISOString().split('T')[0],
                 locationArea: "",
@@ -1492,14 +1436,18 @@
                 s2.innerHTML = buildOptions(state.senderName2, '-- اختر الاسم الثاني --');
             }
 
+            // فصل الأسماء كعناصر مستقلة بدون دمجها في اسم مركب واحد
             function syncCombinedSenderName() {
                 const n1 = (state.senderName1 || '').trim();
                 const n2 = (state.senderName2 || '').trim();
-                if (n1 && n2) {
-                    state.senderName = `${n1} / ${n2}`;
-                } else {
-                    state.senderName = n1 || n2 || '';
-                }
+                const uniqueList = [];
+                [n1, n2].forEach(name => {
+                    if (name && !uniqueList.includes(name)) {
+                        uniqueList.push(name);
+                    }
+                });
+                state.senderNamesList = uniqueList;
+                state.senderName = uniqueList.join(' ، ');
             }
 
             function getHistoryList() {
@@ -1795,6 +1743,7 @@
                     isUrgent: false,
                     senderName1: "",
                     senderName2: "",
+                    senderNamesList: [],
                     senderName: "",
                     requestDate: new Date().toISOString().split('T')[0],
                     locationArea: "",
@@ -1855,6 +1804,10 @@
                     ? projectObj.selectedAttachments.map(a => `<span class="invoice-tag" style="background:rgba(16,185,129,0.14); border-color:rgba(16,185,129,0.35); color:#34d399;">📎 ${escapeHtml(a)}</span>`).join('')
                     : `<span style="color:var(--text-muted); font-size:13px;">لا توجد مرفقات محددة</span>`;
 
+                const senderTagsHtml = (Array.isArray(projectObj.senderNamesList) && projectObj.senderNamesList.length > 0)
+                    ? projectObj.senderNamesList.map(s => `<span class="invoice-tag">${escapeHtml(s)}</span>`).join(' ')
+                    : escapeHtml(projectObj.senderName);
+
                 $('invoiceCardContent').innerHTML = `
                     <!-- هيدر الفاتورة الداخلي -->
                     <div class="invoice-header-row">
@@ -1880,8 +1833,8 @@
                     <!-- تفاصيل الجدول الإداري -->
                     <div class="invoice-grid-meta">
                         <div style="background:var(--bg-input); border:1px solid var(--border-color); border-radius:12px; padding:12px;">
-                            <div class="invoice-meta-label">اسم المسؤول / المُرسل</div>
-                            <div class="invoice-meta-val">${escapeHtml(projectObj.senderName)}</div>
+                            <div class="invoice-meta-label">المسؤولون / مُرسلو الطلب</div>
+                            <div class="invoice-meta-val" style="margin-top:4px; display:flex; flex-wrap:wrap; gap:6px;">${senderTagsHtml}</div>
                         </div>
                         <div style="background:var(--bg-input); border:1px solid var(--border-color); border-radius:12px; padding:12px;">
                             <div class="invoice-meta-label">تاريخ إرسال الطلب</div>
@@ -1937,8 +1890,11 @@
             function loadProjectIntoEditor(projectObj) {
                 let s1 = projectObj.senderName1 || "";
                 let s2 = projectObj.senderName2 || "";
-                if (!s1 && !s2 && projectObj.senderName) {
-                    const parts = projectObj.senderName.split('/').map(p => p.trim());
+                if (!s1 && !s2 && Array.isArray(projectObj.senderNamesList) && projectObj.senderNamesList.length > 0) {
+                    s1 = projectObj.senderNamesList[0] || "";
+                    s2 = projectObj.senderNamesList[1] || projectObj.senderNamesList[0] || "";
+                } else if (!s1 && !s2 && projectObj.senderName) {
+                    const parts = projectObj.senderName.split(/[،/]+/).map(p => p.trim()).filter(Boolean);
                     s1 = parts[0] || "";
                     s2 = parts[1] || parts[0] || "";
                 }
@@ -1951,7 +1907,8 @@
                     isUrgent: Boolean(projectObj.isUrgent),
                     senderName1: s1,
                     senderName2: s2,
-                    senderName: projectObj.senderName || "",
+                    senderNamesList: [],
+                    senderName: "",
                     requestDate: projectObj.requestDate || new Date().toISOString().split('T')[0],
                     locationArea: projectObj.locationArea || "",
                     locationDetails: projectObj.locationDetails || "",
@@ -2036,6 +1993,7 @@
                     isUrgent: state.isUrgent,
                     senderName1: state.senderName1.trim(),
                     senderName2: state.senderName2.trim(),
+                    senderNamesList: [...state.senderNamesList],
                     senderName: state.senderName.trim(),
                     requestDate: state.requestDate,
                     locationArea: state.locationArea.trim(),
@@ -2069,16 +2027,34 @@
             }
 
             /* =========================================================
-               تشفير بيانات الطلب بدقة وموثوقية لربطها بنظام إدارة المشاريع
+               تشفير بيانات الطلب بدقة بحيث يصل كل مسؤول كعنصر مستقل
                ========================================================= */
             function encodeSyncPayload(p) {
                 try {
+                    const separateManagers = [];
+                    if (Array.isArray(p.senderNamesList) && p.senderNamesList.length > 0) {
+                        p.senderNamesList.forEach(n => {
+                            const clean = (n || '').trim();
+                            if (clean && !separateManagers.includes(clean)) {
+                                separateManagers.push(clean);
+                            }
+                        });
+                    } else {
+                        [p.senderName1, p.senderName2].forEach(n => {
+                            const clean = (n || '').trim();
+                            if (clean && !separateManagers.includes(clean)) {
+                                separateManagers.push(clean);
+                            }
+                        });
+                    }
+
                     const syncData = {
-                        v: 1,
+                        v: 2,
                         pn: (p.projectName || '').trim(),
                         cn: (p.companyName || '').trim(),
                         ur: Boolean(p.isUrgent),
-                        sn: (p.senderName || '').trim(),
+                        sn: separateManagers.length > 0 ? separateManagers : [(p.senderName || '').trim()],
+                        managers: separateManagers,
                         rd: (p.requestDate || '').trim(),
                         la: (p.locationArea || '').trim(),
                         ld: (p.locationDetails || '').trim(),
@@ -2116,7 +2092,7 @@
                 }
                 lines.push(`• اسم المشروع: ${p.projectName}`);
                 lines.push(`• اسم الشركة: ${p.companyName}`);
-                lines.push(`• مُرسل الطلب: ${p.senderName}`);
+                lines.push(`• المسؤولون / مُرسلو الطلب: ${p.senderName}`);
                 lines.push(`• تاريخ الطلب: ${p.requestDate || '-'}`);
                 if (p.deadlineDate) {
                     lines.push(`• آخر موعد للتسعير: ${p.deadlineDate}`);
@@ -2212,7 +2188,7 @@
                             <div style="font-size:14px; font-weight:800; color:#0369a1; margin-bottom:6px;">الشركة / الجهة: ${escapeHtml(p.companyName)}</div>
                             <div style="font-size:13px; color:#334155;">
                                 <strong>الموقع:</strong> ${escapeHtml(p.locationArea)} ${p.locationDetails ? ' - ' + escapeHtml(p.locationDetails) : ''} &nbsp;|&nbsp;
-                                <strong>مُرسل الطلب:</strong> ${escapeHtml(p.senderName)}
+                                <strong>المسؤولون:</strong> ${escapeHtml(p.senderName)}
                                 ${p.deadlineDate ? ` &nbsp;|&nbsp; <strong>آخر موعد:</strong> ${escapeHtml(p.deadlineDate)}` : ''}
                             </div>
                         </div>
