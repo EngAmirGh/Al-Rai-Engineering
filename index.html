@@ -1395,14 +1395,18 @@
             function getCustomSenders() {
                 try {
                     const raw = localStorage.getItem(SENDERS_STORAGE_KEY);
-                    return raw ? JSON.parse(raw) : [];
+                    const parsed = raw ? JSON.parse(raw) : [];
+                    return Array.isArray(parsed) ? parsed.filter(n => n && !n.includes('،') && !n.includes('/')) : [];
                 } catch (e) {
                     return [];
                 }
             }
 
             function saveCustomSenders(list) {
-                localStorage.setItem(SENDERS_STORAGE_KEY, JSON.stringify(list));
+                const cleanList = (Array.isArray(list) ? list : [])
+                    .map(n => (n || '').trim())
+                    .filter(n => n && !n.includes('،') && !n.includes('/'));
+                localStorage.setItem(SENDERS_STORAGE_KEY, JSON.stringify(cleanList));
             }
 
             function getAllSendersList() {
@@ -1436,18 +1440,35 @@
                 s2.innerHTML = buildOptions(state.senderName2, '-- اختر الاسم الثاني --');
             }
 
-            // فصل الأسماء كعناصر مستقلة بدون دمجها في اسم مركب واحد
+            function getIndividualManagers(p) {
+                const src = p || state;
+                const list = [];
+                const pushClean = (val) => {
+                    if (!val) return;
+                    String(val)
+                        .split(/[،,/|]+/)
+                        .map(s => s.trim())
+                        .filter(Boolean)
+                        .forEach(name => {
+                            if (!list.includes(name)) list.push(name);
+                        });
+                };
+
+                if (Array.isArray(src.senderNamesList)) {
+                    src.senderNamesList.forEach(pushClean);
+                }
+                pushClean(src.senderName1);
+                pushClean(src.senderName2);
+                if (list.length === 0) {
+                    pushClean(src.senderName);
+                }
+                return list;
+            }
+
             function syncCombinedSenderName() {
-                const n1 = (state.senderName1 || '').trim();
-                const n2 = (state.senderName2 || '').trim();
-                const uniqueList = [];
-                [n1, n2].forEach(name => {
-                    if (name && !uniqueList.includes(name)) {
-                        uniqueList.push(name);
-                    }
-                });
+                const uniqueList = getIndividualManagers(state);
                 state.senderNamesList = uniqueList;
-                state.senderName = uniqueList.join(' ، ');
+                state.senderName = uniqueList.join(' - ');
             }
 
             function getHistoryList() {
@@ -1804,8 +1825,9 @@
                     ? projectObj.selectedAttachments.map(a => `<span class="invoice-tag" style="background:rgba(16,185,129,0.14); border-color:rgba(16,185,129,0.35); color:#34d399;">📎 ${escapeHtml(a)}</span>`).join('')
                     : `<span style="color:var(--text-muted); font-size:13px;">لا توجد مرفقات محددة</span>`;
 
-                const senderTagsHtml = (Array.isArray(projectObj.senderNamesList) && projectObj.senderNamesList.length > 0)
-                    ? projectObj.senderNamesList.map(s => `<span class="invoice-tag">${escapeHtml(s)}</span>`).join(' ')
+                const managersList = getIndividualManagers(projectObj);
+                const senderTagsHtml = managersList.length > 0
+                    ? managersList.map(s => `<span class="invoice-tag">${escapeHtml(s)}</span>`).join(' ')
                     : escapeHtml(projectObj.senderName);
 
                 $('invoiceCardContent').innerHTML = `
@@ -1888,16 +1910,9 @@
             }
 
             function loadProjectIntoEditor(projectObj) {
-                let s1 = projectObj.senderName1 || "";
-                let s2 = projectObj.senderName2 || "";
-                if (!s1 && !s2 && Array.isArray(projectObj.senderNamesList) && projectObj.senderNamesList.length > 0) {
-                    s1 = projectObj.senderNamesList[0] || "";
-                    s2 = projectObj.senderNamesList[1] || projectObj.senderNamesList[0] || "";
-                } else if (!s1 && !s2 && projectObj.senderName) {
-                    const parts = projectObj.senderName.split(/[،/]+/).map(p => p.trim()).filter(Boolean);
-                    s1 = parts[0] || "";
-                    s2 = parts[1] || parts[0] || "";
-                }
+                const managers = getIndividualManagers(projectObj);
+                const s1 = managers[0] || "";
+                const s2 = managers[1] || managers[0] || "";
 
                 state = {
                     editingId: projectObj.id,
@@ -2031,29 +2046,14 @@
                ========================================================= */
             function encodeSyncPayload(p) {
                 try {
-                    const separateManagers = [];
-                    if (Array.isArray(p.senderNamesList) && p.senderNamesList.length > 0) {
-                        p.senderNamesList.forEach(n => {
-                            const clean = (n || '').trim();
-                            if (clean && !separateManagers.includes(clean)) {
-                                separateManagers.push(clean);
-                            }
-                        });
-                    } else {
-                        [p.senderName1, p.senderName2].forEach(n => {
-                            const clean = (n || '').trim();
-                            if (clean && !separateManagers.includes(clean)) {
-                                separateManagers.push(clean);
-                            }
-                        });
-                    }
+                    const separateManagers = getIndividualManagers(p);
 
                     const syncData = {
-                        v: 2,
+                        v: 3,
                         pn: (p.projectName || '').trim(),
                         cn: (p.companyName || '').trim(),
                         ur: Boolean(p.isUrgent),
-                        sn: separateManagers.length > 0 ? separateManagers : [(p.senderName || '').trim()],
+                        sn: separateManagers,
                         managers: separateManagers,
                         rd: (p.requestDate || '').trim(),
                         la: (p.locationArea || '').trim(),
@@ -2082,6 +2082,7 @@
 
             function buildPlainTextReport(proj) {
                 const p = proj || state;
+                const managers = getIndividualManagers(p);
                 const lines = [];
                 lines.push('====================================');
                 lines.push('شركة الراي الهندسية لتشييد وتشطيب المباني');
@@ -2092,7 +2093,13 @@
                 }
                 lines.push(`• اسم المشروع: ${p.projectName}`);
                 lines.push(`• اسم الشركة: ${p.companyName}`);
-                lines.push(`• المسؤولون / مُرسلو الطلب: ${p.senderName}`);
+                if (managers.length > 0) {
+                    managers.forEach(m => {
+                        lines.push(`• مسؤول المشروع: ${m}`);
+                    });
+                } else if (p.senderName) {
+                    lines.push(`• مسؤول المشروع: ${p.senderName}`);
+                }
                 lines.push(`• تاريخ الطلب: ${p.requestDate || '-'}`);
                 if (p.deadlineDate) {
                     lines.push(`• آخر موعد للتسعير: ${p.deadlineDate}`);
@@ -2165,6 +2172,7 @@
 
             function handlePrintPdf(proj) {
                 const p = proj || state;
+                const managers = getIndividualManagers(p);
                 const container = $('printReportContainer');
                 const validContacts = (p.contacts || []).filter(c => c.name || c.phone);
 
@@ -2188,7 +2196,7 @@
                             <div style="font-size:14px; font-weight:800; color:#0369a1; margin-bottom:6px;">الشركة / الجهة: ${escapeHtml(p.companyName)}</div>
                             <div style="font-size:13px; color:#334155;">
                                 <strong>الموقع:</strong> ${escapeHtml(p.locationArea)} ${p.locationDetails ? ' - ' + escapeHtml(p.locationDetails) : ''} &nbsp;|&nbsp;
-                                <strong>المسؤولون:</strong> ${escapeHtml(p.senderName)}
+                                <strong>المسؤولون:</strong> ${escapeHtml(managers.join(' ، ') || p.senderName)}
                                 ${p.deadlineDate ? ` &nbsp;|&nbsp; <strong>آخر موعد:</strong> ${escapeHtml(p.deadlineDate)}` : ''}
                             </div>
                         </div>
@@ -2306,18 +2314,21 @@
                 const newName = $('customSenderInput').value.trim();
                 if (!newName) return;
 
+                const cleanSingleName = newName.replace(/[،,/|]+/g, ' ').trim();
+                if (!cleanSingleName) return;
+
                 const customList = getCustomSenders();
-                if (!DEFAULT_SENDERS.includes(newName) && !customList.includes(newName)) {
-                    customList.push(newName);
+                if (!DEFAULT_SENDERS.includes(cleanSingleName) && !customList.includes(cleanSingleName)) {
+                    customList.push(cleanSingleName);
                     saveCustomSenders(customList);
                 }
 
                 if (!state.senderName1) {
-                    state.senderName1 = newName;
+                    state.senderName1 = cleanSingleName;
                 } else if (!state.senderName2) {
-                    state.senderName2 = newName;
+                    state.senderName2 = cleanSingleName;
                 } else {
-                    state.senderName1 = newName;
+                    state.senderName1 = cleanSingleName;
                 }
 
                 syncCombinedSenderName();
@@ -2325,7 +2336,7 @@
                 renderSenderSelects();
                 markUnsaved();
                 updateProgress();
-                showToast(`✅ تم إضافة "${newName}" إلى قائمة المسؤولين`, 'success');
+                showToast(`✅ تم إضافة "${cleanSingleName}" إلى قائمة المسؤولين`, 'success');
             });
 
             $('requestDate').addEventListener('change', (e) => {
