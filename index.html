@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="format-detection" content="telephone=no">
     <title>شركة الراي الهندسية | نموذج طلب تسعير مشروع</title>
     <link rel="icon" type="image/png" sizes="32x32" href="logo.png">
@@ -18,7 +18,7 @@
 
     <style>
         :root {
-            --bg-body: #f1f5f9;
+            --bg-body: #ffffff;
             --bg-card: #ffffff;
             --bg-input: #f8fafc;
             --border-color: #cbd5e1;
@@ -73,7 +73,7 @@
             position: sticky;
             top: 0;
             z-index: 50;
-            background: rgba(255, 255, 255, 0.95);
+            background: rgba(255, 255, 255, 0.96);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
             border-bottom: 1px solid var(--border-color);
@@ -374,6 +374,101 @@
             }
         }
 
+        /* حاوية اختيار الاسم الثابت (شخص واحد فقط) */
+        .person-selector-box {
+            background: var(--bg-input);
+            border: 1.5px solid var(--border-color);
+            border-radius: 14px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .person-selected-preview {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 8px 12px;
+            border-radius: 10px;
+            background: var(--bg-card);
+            border: 1px dashed var(--primary);
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .radio-dot {
+            width: 18px;
+            height: 18px;
+            border-radius: 99px;
+            border: 2px solid #64748b;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .select-tile.active .radio-dot {
+            border-color: #ffffff;
+            background: #ffffff;
+        }
+
+        .select-tile.active .radio-dot::after {
+            content: '';
+            width: 8px;
+            height: 8px;
+            border-radius: 99px;
+            background: #0284c7;
+        }
+
+        /* عرض الأسماء المنفصلة للمُرسلين */
+        .separated-names-box {
+            background: var(--bg-input);
+            border: 1.5px solid var(--border-color);
+            border-radius: 14px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .separated-chips-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .standalone-person-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 12px;
+            border-radius: 11px;
+            background: var(--bg-card);
+            border: 1.5px solid var(--primary);
+            color: var(--text-main);
+            font-size: 13px;
+            font-weight: 900;
+            box-shadow: 0 2px 8px rgba(2, 132, 199, 0.12);
+        }
+
+        .standalone-remove-btn {
+            border: none;
+            background: rgba(244, 63, 94, 0.14);
+            color: #e11d48;
+            width: 20px;
+            height: 20px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 900;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+        }
+
         /* زر الأولوية المستعجلة */
         .urgent-toggle-btn {
             width: 100%;
@@ -401,11 +496,6 @@
             border-radius: 99px;
             font-size: 12px;
             font-weight: 900;
-            background: #e2e8f0;
-            color: #1e293b;
-        }
-
-        html.dark .urgent-pill {
             background: #334155;
             color: #e2e8f0;
         }
@@ -426,7 +516,7 @@
             background: var(--bg-card);
             border: 1.5px solid var(--primary);
             border-radius: 14px;
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
             z-index: 60;
         }
 
@@ -507,66 +597,6 @@
             background: #ffffff;
             border-color: #ffffff;
             color: #0284c7;
-        }
-
-        /* دائرة اختيار شخص واحد فقط (Radio Tile) */
-        .radio-dot-visual {
-            width: 18px;
-            height: 18px;
-            border-radius: 99px;
-            border: 2px solid #64748b;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-
-        .select-tile.active .radio-dot-visual {
-            border-color: #ffffff;
-            background: #ffffff;
-        }
-
-        .select-tile.active .radio-dot-visual::after {
-            content: '';
-            width: 8px;
-            height: 8px;
-            border-radius: 99px;
-            background: #0284c7;
-        }
-
-        /* صندوق استيراد واتساب ومرسل المشروع */
-        .incoming-box {
-            background: var(--bg-input);
-            border: 1.5px dashed var(--primary);
-            border-radius: 16px;
-            padding: 14px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .btn-whatsapp-import {
-            padding: 0 16px;
-            min-height: 46px;
-            border-radius: 12px;
-            border: none;
-            background: linear-gradient(135deg, #16a34a, #15803d);
-            color: #ffffff;
-            font-family: inherit;
-            font-size: 13px;
-            font-weight: 900;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 7px;
-            flex-shrink: 0;
-            box-shadow: 0 4px 12px rgba(22, 163, 74, 0.28);
-            transition: all 0.15s ease;
-        }
-
-        .btn-whatsapp-import:active {
-            transform: scale(0.97);
         }
 
         /* شبكة المرفقات */
@@ -658,10 +688,6 @@
             font-size: 11px;
             font-weight: 800;
             cursor: pointer;
-        }
-
-        html.dark .btn-danger-sm {
-            color: #fb7185;
         }
 
         /* قسم الاعتماد والحفظ والإرسال */
@@ -862,13 +888,9 @@
         }
 
         .invoice-status-pill.urgent {
-            background: rgba(244, 63, 94, 0.18);
+            background: rgba(244, 63, 94, 0.16);
             color: #e11d48;
             border: 1px solid rgba(244, 63, 94, 0.4);
-        }
-
-        html.dark .invoice-status-pill.urgent {
-            color: #fb7185;
         }
 
         .invoice-title-section {
@@ -973,7 +995,7 @@
             max-height: 82vh;
             display: flex;
             flex-direction: column;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
             overflow: hidden;
         }
 
@@ -1049,10 +1071,6 @@
             cursor: pointer;
         }
 
-        html.dark .btn-history-del {
-            color: #fb7185;
-        }
-
         /* الإشعارات المنبثقة */
         .toast-wrap {
             position: fixed;
@@ -1073,7 +1091,7 @@
             font-size: 13px;
             font-weight: 800;
             color: #fff;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
             max-width: 440px;
             width: 100%;
             text-align: center;
@@ -1136,7 +1154,7 @@
                 <button type="button" id="btnOpenHistory" class="icon-btn" title="سجل الطلبات المحفوظة">
                     📜 السجل <span id="historyCountBadge" class="history-badge-count">0</span>
                 </button>
-                <button type="button" id="btnToggleTheme" class="icon-btn" title="تغيير المظهر (أبيض / أسود)">🌙</button>
+                <button type="button" id="btnToggleTheme" class="icon-btn" title="تغيير المظهر">🌙</button>
             </div>
         </div>
     </header>
@@ -1159,7 +1177,7 @@
     </div>
 
     <!-- =========================================================
-         صفحة عرض الفاتورة / تفاصيل المشروع المحفوظ (مع أزرار إرسال علوية سريعة)
+         صفحة عرض الفاتورة / تفاصيل المشروع المحفوظ
          ========================================================= -->
     <section id="projectDetailView" class="project-view-page hidden no-print">
         <div class="view-top-bar">
@@ -1229,35 +1247,41 @@
                 </button>
             </div>
 
-            <!-- اسم المسؤول / مرسل الطلب (اختيار شخص واحد فقط من الأسماء الثابتة أو إضافة اسم جديد) -->
+            <!-- اسم المسؤول / مرسل الطلب (اختيار شخص واحد فقط + إضافة اسم جديد) -->
             <div class="field-group">
                 <label class="field-label">اسم المسؤول / مُرسل الطلب (اختيار شخص واحد فقط) <span class="req">*</span></label>
-                <div id="senderOptionsGrid" class="chips-grid"></div>
-                <div class="inline-add-row" style="margin-top:4px;">
-                    <input type="text" id="newSenderInput" class="input-control" placeholder="إضافة اسم مسؤول جديد...">
-                    <button type="button" id="btnAddNewSender" class="btn-solid">+ إضافة اسم</button>
-                </div>
-                <div id="selectedSenderDisplay" style="font-size:12px; font-weight:800; color:var(--primary); margin-top:2px;">
-                    المختار حالياً: لم يتم التحديد
+                <div class="person-selector-box">
+                    <div class="person-selected-preview">
+                        <span style="color:var(--text-muted); font-size:12px;">الشخص المختار حالياً:</span>
+                        <span id="selectedResponsibleBadge" style="color:var(--primary); font-weight:900;">لم يتم الاختيار بعد</span>
+                    </div>
+
+                    <div id="responsibleNamesGrid" class="chips-grid"></div>
+
+                    <div class="inline-add-row">
+                        <input type="text" id="newResponsibleNameInput" class="input-control" placeholder="إضافة اسم مسؤول جديد...">
+                        <button type="button" id="btnAddResponsibleName" class="btn-solid">+ إضافة اسم</button>
+                    </div>
                 </div>
             </div>
 
-            <!-- خانة منو أرسلي هذا المشروع + زر استيراد واتساب -->
-            <div class="incoming-box">
-                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-                    <label class="field-label" style="color:var(--text-main); font-size:13px;">
-                        📥 منو أرسلي هذا المشروع؟
-                    </label>
-                    <button type="button" id="btnImportWhatsapp" class="btn-whatsapp-import" title="إدراج ملاحظة استلام المشروع من الشخص المحدد مع استيراد نص الواتساب إن وجد">
-                        💬 استيراد واتساب
-                    </button>
-                </div>
+            <!-- خانة مستقلة لمن أرسل هذا المشروع (أميرة / عالية / إضافة اسم جديد) مع فصل كل اسم بروحه -->
+            <div class="field-group">
+                <label class="field-label">مُرسل هذا المشروع (أميرة / عالية / إضافة اسم جديد — كل اسم منفصل)</label>
+                <div class="separated-names-box">
+                    <div id="projectForwardersGrid" class="chips-grid"></div>
 
-                <div id="projectFromOptionsGrid" class="chips-grid"></div>
+                    <div class="inline-add-row">
+                        <input type="text" id="newForwarderNameInput" class="input-control" placeholder="اكتب اسم جديد لإضافته كاسم مستقل...">
+                        <button type="button" id="btnAddForwarderName" class="btn-solid" style="background:#0d9488;">+ إضافة</button>
+                    </div>
 
-                <div class="inline-add-row">
-                    <input type="text" id="customFromNameInput" class="input-control" placeholder="اكتب اسم الشخص المرسل أو أضف اسماً جديداً...">
-                    <button type="button" id="btnAddCustomFrom" class="btn-solid">+ إضافة</button>
+                    <div>
+                        <div style="font-size:11px; font-weight:800; color:var(--text-muted); margin-bottom:6px;">
+                            الأسماء المحددة لهذا المشروع (كل اسم منفصل بذاته):
+                        </div>
+                        <div id="selectedForwardersStandaloneList" class="separated-chips-list"></div>
+                    </div>
                 </div>
             </div>
 
@@ -1317,7 +1341,7 @@
             </div>
 
             <div class="field-group">
-                <label class="field-label" for="specificationsText">المواصفات والتفاصيل الفنية والملاحظات <span class="req">*</span></label>
+                <label class="field-label" for="specificationsText">المواصفات والتفاصيل الفنية المطلوبة <span class="req">*</span></label>
                 <textarea id="specificationsText" class="input-control" placeholder="اكتب كافة المواصفات، المساحات، الكميات، أو أي شروط خاصة للتسعير..."></textarea>
             </div>
 
@@ -1327,7 +1351,7 @@
             </div>
         </section>
 
-        <!-- القسم 4: بيانات التواصل (إلزامية جداً) -->
+        <!-- القسم 4: بيانات التواصل (إلزامية قبل الحفظ) -->
         <section class="card">
             <div class="card-header">
                 <div class="card-title-wrap">
@@ -1337,8 +1361,8 @@
                 <button type="button" id="btnAddContact" class="btn-solid" style="min-height:36px; padding:0 12px; background:#0d9488;">+ إضافة شخص</button>
             </div>
 
-            <div style="font-size:12px; font-weight:800; color:#e11d48; background:rgba(225,29,72,0.08); border:1px solid rgba(225,29,72,0.25); padding:8px 12px; border-radius:10px;">
-                ⚠️ ضروري جداً: لا يُسمح بحفظ الطلب إلا بعد تعبئة اسم ورقم هاتف جهة التواصل.
+            <div style="font-size:12px; font-weight:800; color:#e11d48;">
+                ⚠️ ضروري جداً: يُمنع حفظ الطلب إلا بعد تعبئة اسم شخص التواصل ورقم هاتفه.
             </div>
 
             <div id="contactsWrapper" style="display:flex; flex-direction:column; gap:10px;"></div>
@@ -1391,10 +1415,10 @@
             'use strict';
 
             const STORAGE_KEY = 'alrai_pricing_requests_v2';
-            const SENDERS_STORAGE_KEY = 'alrai_fixed_senders_v1';
-            const FROM_STORAGE_KEY = 'alrai_project_from_names_v1';
+            const RESPONSIBLE_NAMES_KEY = 'alrai_responsible_names_v1';
+            const FORWARDER_NAMES_KEY = 'alrai_forwarder_names_v1';
 
-            const INITIAL_SENDERS = [
+            const DEFAULT_RESPONSIBLE_NAMES = [
                 "م.أمير",
                 "م.محمد حمدي",
                 "م.وليد",
@@ -1406,7 +1430,7 @@
                 "عالية"
             ];
 
-            const INITIAL_FROM_NAMES = [
+            const DEFAULT_FORWARDER_NAMES = [
                 "أميرة",
                 "عالية"
             ];
@@ -1457,44 +1481,33 @@
                 { id: "itemized", label: "تسعير تفصيلي منفصل لكل بند" }
             ];
 
-            function loadSendersList() {
+            function loadStoredNamesList(key, defaults) {
                 try {
-                    const saved = JSON.parse(localStorage.getItem(SENDERS_STORAGE_KEY) || 'null');
-                    if (!Array.isArray(saved) || saved.length === 0) return [...INITIAL_SENDERS];
-                    const merged = [...INITIAL_SENDERS];
-                    saved.forEach(s => {
-                        if (s && !merged.includes(s)) merged.push(s);
-                    });
+                    const raw = localStorage.getItem(key);
+                    const parsed = raw ? JSON.parse(raw) : [];
+                    const merged = [...defaults];
+                    if (Array.isArray(parsed)) {
+                        parsed.forEach(item => {
+                            const clean = String(item || '').trim();
+                            if (clean && !merged.includes(clean)) {
+                                merged.push(clean);
+                            }
+                        });
+                    }
                     return merged;
                 } catch (e) {
-                    return [...INITIAL_SENDERS];
+                    return [...defaults];
                 }
             }
 
-            function saveSendersList(list) {
-                localStorage.setItem(SENDERS_STORAGE_KEY, JSON.stringify(list));
-            }
-
-            function loadFromNamesList() {
+            function saveStoredNamesList(key, list) {
                 try {
-                    const saved = JSON.parse(localStorage.getItem(FROM_STORAGE_KEY) || 'null');
-                    if (!Array.isArray(saved) || saved.length === 0) return [...INITIAL_FROM_NAMES];
-                    const merged = [...INITIAL_FROM_NAMES];
-                    saved.forEach(n => {
-                        if (n && !merged.includes(n)) merged.push(n);
-                    });
-                    return merged;
-                } catch (e) {
-                    return [...INITIAL_FROM_NAMES];
-                }
+                    localStorage.setItem(key, JSON.stringify(list));
+                } catch (e) {}
             }
 
-            function saveFromNamesList(list) {
-                localStorage.setItem(FROM_STORAGE_KEY, JSON.stringify(list));
-            }
-
-            let availableSenders = loadSendersList();
-            let availableFromNames = loadFromNamesList();
+            let responsibleNamesList = loadStoredNamesList(RESPONSIBLE_NAMES_KEY, DEFAULT_RESPONSIBLE_NAMES);
+            let forwarderNamesList = loadStoredNamesList(FORWARDER_NAMES_KEY, DEFAULT_FORWARDER_NAMES);
 
             let state = {
                 editingId: null,
@@ -1502,8 +1515,8 @@
                 projectName: "",
                 companyName: "",
                 isUrgent: false,
-                senderName: "",
-                receivedFromName: "",
+                senderName: "", // شخص واحد فقط
+                projectForwarders: [], // كل اسم محفوظ بشكل منفصل بذاته
                 requestDate: new Date().toISOString().split('T')[0],
                 locationArea: "",
                 locationDetails: "",
@@ -1611,74 +1624,122 @@
                 if (state.locationArea.trim()) score++;
                 if (state.selectedWorkTypes.length > 0) score++;
                 if (state.specifications.trim()) score++;
-                const hasValidContact = state.contacts.some(c => c.name.trim() && c.phone.trim());
-                if (hasValidContact) score++;
+                if (state.contacts.some(c => c.name.trim() && c.phone.trim())) score++;
 
                 const pct = Math.round((score / total) * 100);
                 $('progressPercent').textContent = pct + '%';
                 $('progressFill').style.width = pct + '%';
             }
 
-            /* عرض الأسماء الثابتة للمسؤول / مرسل الطلب (اختيار شخص واحد فقط) */
-            function renderSenderOptions() {
-                const grid = $('senderOptionsGrid');
+            /* =========================================================
+               رسم قائمة اسم المسؤول (اختيار شخص واحد فقط)
+               ========================================================= */
+            function renderResponsibleNames() {
+                const grid = $('responsibleNamesGrid');
+                const badge = $('selectedResponsibleBadge');
                 grid.innerHTML = '';
 
-                if (state.senderName && !availableSenders.includes(state.senderName)) {
-                    availableSenders.push(state.senderName);
-                    saveSendersList(availableSenders);
+                if (state.senderName && !responsibleNamesList.includes(state.senderName)) {
+                    responsibleNamesList.push(state.senderName);
+                    saveStoredNamesList(RESPONSIBLE_NAMES_KEY, responsibleNamesList);
                 }
 
-                availableSenders.forEach(person => {
-                    const isSelected = state.senderName === person;
+                badge.textContent = state.senderName ? state.senderName : 'لم يتم الاختيار بعد';
+
+                responsibleNamesList.forEach(personName => {
+                    const isChosen = state.senderName === personName;
                     const btn = document.createElement('button');
                     btn.type = 'button';
-                    btn.className = 'select-tile' + (isSelected ? ' active' : '');
+                    btn.className = 'select-tile' + (isChosen ? ' active' : '');
                     btn.innerHTML = `
-                        <span class="radio-dot-visual"></span>
-                        <span>${escapeHtml(person)}</span>
+                        <span class="radio-dot"></span>
+                        <span>${escapeHtml(personName)}</span>
                     `;
                     btn.addEventListener('click', () => {
-                        state.senderName = isSelected ? '' : person;
+                        state.senderName = personName;
                         markUnsaved();
-                        renderSenderOptions();
+                        renderResponsibleNames();
                         updateProgress();
                     });
                     grid.appendChild(btn);
                 });
-
-                $('selectedSenderDisplay').textContent = state.senderName
-                    ? `المختار حالياً: ${state.senderName}`
-                    : 'المختار حالياً: لم يتم التحديد';
             }
 
-            /* عرض أسماء "منو أرسلي هذا المشروع" */
-            function renderProjectFromOptions() {
-                const grid = $('projectFromOptionsGrid');
-                grid.innerHTML = '';
+            /* =========================================================
+               رسم خانة مُرسل هذا المشروع مع فصل كل اسم بروحه
+               ========================================================= */
+            function addStandaloneForwarder(rawName) {
+                const clean = String(rawName || '').trim();
+                if (!clean) return;
 
-                if (state.receivedFromName && !availableFromNames.includes(state.receivedFromName)) {
-                    availableFromNames.push(state.receivedFromName);
-                    saveFromNamesList(availableFromNames);
+                if (!forwarderNamesList.includes(clean)) {
+                    forwarderNamesList.push(clean);
+                    saveStoredNamesList(FORWARDER_NAMES_KEY, forwarderNamesList);
                 }
 
-                availableFromNames.forEach(person => {
-                    const isSelected = state.receivedFromName === person;
+                if (!state.projectForwarders.includes(clean)) {
+                    state.projectForwarders.push(clean);
+                }
+
+                markUnsaved();
+                renderProjectForwarders();
+            }
+
+            function renderProjectForwarders() {
+                const grid = $('projectForwardersGrid');
+                const standaloneBox = $('selectedForwardersStandaloneList');
+                grid.innerHTML = '';
+                standaloneBox.innerHTML = '';
+
+                if (!Array.isArray(state.projectForwarders)) {
+                    state.projectForwarders = [];
+                }
+
+                state.projectForwarders.forEach(name => {
+                    if (name && !forwarderNamesList.includes(name)) {
+                        forwarderNamesList.push(name);
+                    }
+                });
+
+                forwarderNamesList.forEach(personName => {
+                    const isSelected = state.projectForwarders.includes(personName);
                     const btn = document.createElement('button');
                     btn.type = 'button';
                     btn.className = 'select-tile' + (isSelected ? ' active' : '');
                     btn.innerHTML = `
-                        <span class="radio-dot-visual"></span>
-                        <span>${escapeHtml(person)}</span>
+                        <span class="check-box-visual">${isSelected ? '✓' : ''}</span>
+                        <span>${escapeHtml(personName)}</span>
                     `;
                     btn.addEventListener('click', () => {
-                        state.receivedFromName = isSelected ? '' : person;
-                        $('customFromNameInput').value = state.receivedFromName;
+                        if (state.projectForwarders.includes(personName)) {
+                            state.projectForwarders = state.projectForwarders.filter(n => n !== personName);
+                        } else {
+                            state.projectForwarders.push(personName);
+                        }
                         markUnsaved();
-                        renderProjectFromOptions();
+                        renderProjectForwarders();
                     });
                     grid.appendChild(btn);
                 });
+
+                if (state.projectForwarders.length === 0) {
+                    standaloneBox.innerHTML = `<span style="font-size:12px; color:var(--text-muted); font-weight:700;">لم يتم اختيار أو إضافة أسماء بعد</span>`;
+                } else {
+                    state.projectForwarders.forEach((personName, idx) => {
+                        const chip = document.createElement('div');
+                        chip.className = 'standalone-person-badge';
+                        chip.innerHTML = `
+                            <span>👤 ${escapeHtml(personName)}</span>
+                            <button type="button" class="standalone-remove-btn" title="إزالة الاسم" data-rm-fwd="${idx}">✕</button>
+                        `;
+                        chip.querySelector('[data-rm-fwd]').addEventListener('click', () => {
+                            state.projectForwarders.splice(idx, 1);
+                            markUnsaved();
+                            renderProjectForwarders();
+                        });
+                        standaloneBox.appendChild(chip);
+                    });
+                }
             }
 
             function renderWorkTypes() {
@@ -1859,7 +1920,6 @@
             function syncInputsFromState() {
                 $('projectName').value = state.projectName;
                 $('companyName').value = state.companyName;
-                $('customFromNameInput').value = state.receivedFromName;
                 $('requestDate').value = state.requestDate;
                 $('locationSearch').value = state.locationArea;
                 $('locationDetails').value = state.locationDetails;
@@ -1880,8 +1940,8 @@
                     $('urgentPill').textContent = 'عادي';
                 }
 
-                renderSenderOptions();
-                renderProjectFromOptions();
+                renderResponsibleNames();
+                renderProjectForwarders();
                 renderWorkTypes();
                 renderPricingOptions();
                 renderAttachments();
@@ -1898,7 +1958,7 @@
                     companyName: "",
                     isUrgent: false,
                     senderName: "",
-                    receivedFromName: "",
+                    projectForwarders: [],
                     requestDate: new Date().toISOString().split('T')[0],
                     locationArea: "",
                     locationDetails: "",
@@ -1950,6 +2010,10 @@
                     `).join('')
                     : `<div style="font-size:13px; color:var(--text-muted); font-weight:700;">لا توجد أرقام تواصل مسجلة</div>`;
 
+                const forwardersStandaloneHtml = (projectObj.projectForwarders && projectObj.projectForwarders.length > 0)
+                    ? projectObj.projectForwarders.map(fn => `<span class="invoice-tag" style="background:rgba(13,148,136,0.12); border-color:rgba(13,148,136,0.35); color:#0f766e;">👤 ${escapeHtml(fn)}</span>`).join('')
+                    : `<span style="color:var(--text-muted); font-size:12px; font-weight:700;">غير محدد</span>`;
+
                 const worksHtml = (projectObj.selectedWorkTypes && projectObj.selectedWorkTypes.length > 0)
                     ? projectObj.selectedWorkTypes.map(w => `<span class="invoice-tag">✓ ${escapeHtml(w)}</span>`).join('')
                     : `<span style="color:var(--text-muted); font-size:13px;">لم يتم تحديد بنود أعمال</span>`;
@@ -1976,12 +2040,11 @@
                         <div style="font-size:11px; font-weight:800; color:var(--text-muted); margin-bottom:4px;">اسم المشروع</div>
                         <div style="font-size:18px; font-weight:900; color:var(--text-main); margin-bottom:10px;">${escapeHtml(projectObj.projectName)}</div>
                         <div style="font-size:13px; font-weight:900; color:var(--primary);">🏢 الجهة / الشركة المالكة: ${escapeHtml(projectObj.companyName || 'غير محدد')}</div>
-                        ${projectObj.receivedFromName ? `<div style="font-size:12px; font-weight:800; color:#059669; margin-top:6px;">📥 مستلم من: ${escapeHtml(projectObj.receivedFromName)}</div>` : ''}
                     </div>
 
                     <div class="invoice-grid-meta">
                         <div style="background:var(--bg-input); border:1px solid var(--border-color); border-radius:12px; padding:12px;">
-                            <div class="invoice-meta-label">اسم المسؤول / المُرسل</div>
+                            <div class="invoice-meta-label">اسم المسؤول / مُرسل الطلب (شخص واحد)</div>
                             <div class="invoice-meta-val">${escapeHtml(projectObj.senderName)}</div>
                         </div>
                         <div style="background:var(--bg-input); border:1px solid var(--border-color); border-radius:12px; padding:12px;">
@@ -1999,13 +2062,18 @@
                     </div>
 
                     <div>
+                        <div class="invoice-section-heading">👥 مُرسلو هذا المشروع (كل اسم منفصل)</div>
+                        <div class="invoice-tags-wrap">${forwardersStandaloneHtml}</div>
+                    </div>
+
+                    <div>
                         <div class="invoice-section-heading">🛠️ بنود الأعمال المطلوبة</div>
                         <div class="invoice-tags-wrap">${worksHtml}</div>
                         <div style="margin-top:8px; font-size:12px; font-weight:800; color:var(--text-muted);">طريقة التسعير: <span style="color:var(--text-main);">${escapeHtml(pricingText)}</span></div>
                     </div>
 
                     <div>
-                        <div class="invoice-section-heading">📝 المواصفات والتفاصيل الفنية والملاحظات</div>
+                        <div class="invoice-section-heading">📝 المواصفات والتفاصيل الفنية</div>
                         <div class="invoice-specs-content">${escapeHtml(projectObj.specifications)}</div>
                     </div>
 
@@ -2039,7 +2107,7 @@
                     companyName: projectObj.companyName || "",
                     isUrgent: Boolean(projectObj.isUrgent),
                     senderName: projectObj.senderName || "",
-                    receivedFromName: projectObj.receivedFromName || "",
+                    projectForwarders: Array.isArray(projectObj.projectForwarders) ? [...projectObj.projectForwarders] : [],
                     requestDate: projectObj.requestDate || new Date().toISOString().split('T')[0],
                     locationArea: projectObj.locationArea || "",
                     locationDetails: projectObj.locationDetails || "",
@@ -2074,7 +2142,7 @@
                     return null;
                 }
                 if (!state.senderName.trim()) {
-                    showToast('⚠️ يرجى اختيار اسم المسؤول / مُرسل الطلب (شخص واحد فقط)', 'error');
+                    showToast('⚠️ يرجى اختيار شخص واحد فقط في اسم المسؤول / مُرسل الطلب', 'error');
                     return null;
                 }
                 if (!state.locationArea.trim()) {
@@ -2088,17 +2156,14 @@
                     return null;
                 }
 
-                /* التحقق الإلزامي الصارم من خانة أشخاص التواصل وأرقام الهواتف */
-                const hasIncompleteOrEmptyContact = state.contacts.some(c => !c.name.trim() || !c.phone.trim());
-                if (state.contacts.length === 0 || hasIncompleteOrEmptyContact) {
-                    showToast('⛔ ممنوع الحفظ: يرجى تعبئة اسم ورقم هاتف أشخاص التواصل لأنها ضرورية جداً', 'error');
+                // التحقق الصارم من تعبئة أشخاص التواصل وأرقام الهواتف
+                const hasCompleteContact = (state.contacts || []).some(
+                    c => c && String(c.name || '').trim() !== '' && String(c.phone || '').trim() !== ''
+                );
+                if (!hasCompleteContact) {
+                    showToast('⚠️ ممنوع الحفظ: يرجى تعبئة اسم شخص التواصل ورقم الهاتف أولاً لأنها ضرورية جداً', 'error');
                     const firstNameInp = document.querySelector('.contact-name-inp');
-                    const firstPhoneInp = document.querySelector('.contact-phone-inp');
-                    if (firstNameInp && !firstNameInp.value.trim()) {
-                        firstNameInp.focus();
-                    } else if (firstPhoneInp && !firstPhoneInp.value.trim()) {
-                        firstPhoneInp.focus();
-                    }
+                    if (firstNameInp) firstNameInp.focus();
                     return null;
                 }
 
@@ -2113,7 +2178,7 @@
                     companyName: state.companyName.trim(),
                     isUrgent: state.isUrgent,
                     senderName: state.senderName.trim(),
-                    receivedFromName: state.receivedFromName.trim(),
+                    projectForwarders: [...state.projectForwarders],
                     requestDate: state.requestDate,
                     locationArea: state.locationArea.trim(),
                     locationDetails: state.locationDetails.trim(),
@@ -2122,7 +2187,9 @@
                     pricingMode: state.pricingMode,
                     specifications: state.specifications.trim(),
                     selectedAttachments: [...state.selectedAttachments],
-                    contacts: state.contacts.map(c => ({ name: c.name.trim(), phone: c.phone.trim() })),
+                    contacts: state.contacts
+                        .filter(c => String(c.name || '').trim() !== '' || String(c.phone || '').trim() !== '')
+                        .map(c => ({ name: c.name.trim(), phone: c.phone.trim() })),
                     clientEmail: state.clientEmail.trim(),
                     deadlineDate: state.deadlineDate
                 };
@@ -2145,6 +2212,9 @@
                 return record;
             }
 
+            /* =========================================================
+               تشفير بيانات الطلب بدقة وموثوقية لربطها بنظام إدارة المشاريع
+               ========================================================= */
             function encodeSyncPayload(p) {
                 try {
                     const syncData = {
@@ -2153,7 +2223,7 @@
                         cn: (p.companyName || '').trim(),
                         ur: Boolean(p.isUrgent),
                         sn: (p.senderName || '').trim(),
-                        rf: (p.receivedFromName || '').trim(),
+                        pf: Array.isArray(p.projectForwarders) ? [...p.projectForwarders] : [],
                         rd: (p.requestDate || '').trim(),
                         la: (p.locationArea || '').trim(),
                         ld: (p.locationDetails || '').trim(),
@@ -2191,9 +2261,10 @@
                 }
                 lines.push(`• اسم المشروع: ${p.projectName}`);
                 lines.push(`• اسم الشركة: ${p.companyName}`);
-                lines.push(`• مُرسل الطلب: ${p.senderName}`);
-                if (p.receivedFromName) {
-                    lines.push(`• مستلم من: ${p.receivedFromName}`);
+                lines.push(`• المسؤول / مُرسل الطلب: ${p.senderName}`);
+                if (p.projectForwarders && p.projectForwarders.length > 0) {
+                    lines.push('• مُرسلو هذا المشروع (كل اسم منفصل):');
+                    p.projectForwarders.forEach(fn => lines.push(`  - ${fn}`));
                 }
                 lines.push(`• تاريخ الطلب: ${p.requestDate || '-'}`);
                 if (p.deadlineDate) {
@@ -2211,7 +2282,7 @@
                     lines.push('  - حسب المواصفات المرفقة');
                 }
                 lines.push('');
-                lines.push('• المواصفات والتفاصيل الفنية والملاحظات:');
+                lines.push('• المواصفات والتفاصيل الفنية:');
                 lines.push(p.specifications);
                 lines.push('');
                 if (p.selectedAttachments && p.selectedAttachments.length > 0) {
@@ -2269,6 +2340,9 @@
                 const p = proj || state;
                 const container = $('printReportContainer');
                 const validContacts = (p.contacts || []).filter(c => c.name || c.phone);
+                const forwardersLine = (p.projectForwarders && p.projectForwarders.length > 0)
+                    ? p.projectForwarders.map(escapeHtml).join(' | ')
+                    : 'غير محدد';
 
                 container.innerHTML = `
                     <div style="font-family:'Cairo',sans-serif; direction:rtl; color:#0f172a; border:2px solid #0284c7; border-radius:14px; padding:20px;">
@@ -2290,9 +2364,11 @@
                             <div style="font-size:14px; font-weight:800; color:#0369a1; margin-bottom:6px;">الشركة / الجهة: ${escapeHtml(p.companyName)}</div>
                             <div style="font-size:13px; color:#334155;">
                                 <strong>الموقع:</strong> ${escapeHtml(p.locationArea)} ${p.locationDetails ? ' - ' + escapeHtml(p.locationDetails) : ''} &nbsp;|&nbsp;
-                                <strong>مُرسل الطلب:</strong> ${escapeHtml(p.senderName)}
-                                ${p.receivedFromName ? ` &nbsp;|&nbsp; <strong>مستلم من:</strong> ${escapeHtml(p.receivedFromName)}` : ''}
+                                <strong>المسؤول:</strong> ${escapeHtml(p.senderName)}
                                 ${p.deadlineDate ? ` &nbsp;|&nbsp; <strong>آخر موعد:</strong> ${escapeHtml(p.deadlineDate)}` : ''}
+                            </div>
+                            <div style="font-size:12px; color:#334155; margin-top:6px;">
+                                <strong>مُرسلو المشروع:</strong> ${forwardersLine}
                             </div>
                         </div>
 
@@ -2304,7 +2380,7 @@
                         </div>
 
                         <div style="margin-bottom:14px;">
-                            <h3 style="margin:0 0 8px 0; font-size:14px; color:#0284c7;">المواصفات والتفاصيل الفنية والملاحظات:</h3>
+                            <h3 style="margin:0 0 8px 0; font-size:14px; color:#0284c7;">المواصفات والتفاصيل الفنية:</h3>
                             <div style="font-size:13px; line-height:1.8; white-space:pre-wrap; border:1px solid #cbd5e1; padding:12px; border-radius:8px;">${escapeHtml(p.specifications)}</div>
                         </div>
 
@@ -2391,95 +2467,41 @@
                 updateProgress();
             });
 
-            /* إضافة اسم مسؤول جديد واختياره مباشرة */
-            $('btnAddNewSender').addEventListener('click', () => {
-                const nameVal = $('newSenderInput').value.trim();
-                if (!nameVal) {
-                    showToast('⚠️ اكتب اسم المسؤول أولاً', 'warning');
-                    $('newSenderInput').focus();
-                    return;
+            $('btnAddResponsibleName').addEventListener('click', () => {
+                const raw = $('newResponsibleNameInput').value.trim();
+                if (!raw) return;
+                if (!responsibleNamesList.includes(raw)) {
+                    responsibleNamesList.push(raw);
+                    saveStoredNamesList(RESPONSIBLE_NAMES_KEY, responsibleNamesList);
                 }
-                if (!availableSenders.includes(nameVal)) {
-                    availableSenders.push(nameVal);
-                    saveSendersList(availableSenders);
-                }
-                state.senderName = nameVal;
-                $('newSenderInput').value = '';
+                state.senderName = raw;
+                $('newResponsibleNameInput').value = '';
                 markUnsaved();
-                renderSenderOptions();
+                renderResponsibleNames();
                 updateProgress();
-                showToast(`✅ تم إضافة واختيار: ${nameVal}`, 'success');
+                showToast(`✅ تم إضافة "${raw}" واختياره`, 'success');
             });
 
-            /* إضافة اسم في خانة "منو أرسلي هذا المشروع" */
-            $('btnAddCustomFrom').addEventListener('click', () => {
-                const fromVal = $('customFromNameInput').value.trim();
-                if (!fromVal) {
-                    showToast('⚠️ اكتب اسم الشخص المرسل أولاً', 'warning');
-                    $('customFromNameInput').focus();
-                    return;
+            $('newResponsibleNameInput').addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    $('btnAddResponsibleName').click();
                 }
-                if (!availableFromNames.includes(fromVal)) {
-                    availableFromNames.push(fromVal);
-                    saveFromNamesList(availableFromNames);
-                }
-                state.receivedFromName = fromVal;
-                markUnsaved();
-                renderProjectFromOptions();
-                showToast(`✅ تم تحديد المرسل: ${fromVal}`, 'success');
             });
 
-            $('customFromNameInput').addEventListener('input', (e) => {
-                state.receivedFromName = e.target.value;
-                markUnsaved();
-                renderProjectFromOptions();
+            $('btnAddForwarderName').addEventListener('click', () => {
+                const raw = $('newForwarderNameInput').value.trim();
+                if (!raw) return;
+                addStandaloneForwarder(raw);
+                $('newForwarderNameInput').value = '';
+                showToast(`✅ تم إضافة "${raw}" كاسم مستقل`, 'success');
             });
 
-            /* زر استيراد واتساب: يضع "تم استلام هذا المشروع من ( )" تلقائياً في الملاحظات */
-            $('btnImportWhatsapp').addEventListener('click', async () => {
-                const typedFrom = $('customFromNameInput').value.trim();
-                const personName = typedFrom || state.receivedFromName.trim() || 'غير محدد';
-                if (typedFrom && !availableFromNames.includes(typedFrom)) {
-                    availableFromNames.push(typedFrom);
-                    saveFromNamesList(availableFromNames);
-                    state.receivedFromName = typedFrom;
-                    renderProjectFromOptions();
+            $('newForwarderNameInput').addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    $('btnAddForwarderName').click();
                 }
-
-                const receivedSentence = `تم استلام هذا المشروع من ( ${personName} )`;
-                let clipText = '';
-
-                if (navigator.clipboard && navigator.clipboard.readText) {
-                    try {
-                        const rawClip = await navigator.clipboard.readText();
-                        if (rawClip && rawClip.trim() && !rawClip.includes('[ALRAI_SYNC:')) {
-                            clipText = rawClip.trim();
-                        }
-                    } catch (err) {
-                        // في حال عدم توفر صلاحية قراءة الحافظة نكمل مباشرة
-                    }
-                }
-
-                const currentSpecs = $('specificationsText').value.trim();
-                const cleanExisting = currentSpecs
-                    .split('\n')
-                    .filter(line => !line.trim().startsWith('تم استلام هذا المشروع من ('))
-                    .join('\n')
-                    .trim();
-
-                let combined = receivedSentence;
-                if (clipText) {
-                    combined += `\n\nنص رسالة الواتساب:\n${clipText}`;
-                }
-                if (cleanExisting) {
-                    combined += `\n\n${cleanExisting}`;
-                }
-
-                state.specifications = combined;
-                $('specificationsText').value = combined;
-                markUnsaved();
-                updateProgress();
-                showToast(`💬 تم إضافة: ${receivedSentence}`, 'success');
             });
 
             $('requestDate').addEventListener('change', (e) => {
@@ -2596,7 +2618,7 @@
                 if (currentViewedProject) handleCopyReport(currentViewedProject);
             });
 
-            /* أزرار الهيدر والسجل والمظهر */
+            /* أزرار الهيدر والسجل */
             $('btnNewProject').addEventListener('click', resetToNewProject);
 
             $('btnCancelEdit').addEventListener('click', resetToNewProject);
@@ -2619,11 +2641,10 @@
             $('btnToggleTheme').addEventListener('click', () => {
                 const html = document.documentElement;
                 html.classList.toggle('dark');
-                const isDark = html.classList.contains('dark');
-                $('btnToggleTheme').textContent = isDark ? '☀️' : '🌙';
+                $('btnToggleTheme').textContent = html.classList.contains('dark') ? '☀️' : '🌙';
             });
 
-            /* التهيئة الأولية (الصفحة تبدأ باللون الأبيض الفاتح افتراضياً) */
+            /* التهيئة الأولية */
             updateHistoryBadge();
             syncInputsFromState();
         })();
