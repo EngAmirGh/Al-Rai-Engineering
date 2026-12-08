@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" class="dark">
+<html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
@@ -409,7 +409,7 @@
             color: #fff;
         }
 
-        /* القائمة المنسدلة للمناطق والأسماء */
+        /* القائمة المنسدلة للمناطق */
         .area-dropdown {
             position: absolute;
             top: calc(100% + 4px);
@@ -668,57 +668,6 @@
             background: rgba(14, 165, 233, 0.3);
         }
 
-        .export-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 10px;
-        }
-
-        @media (min-width: 600px) {
-            .export-grid {
-                grid-template-columns: 1fr 1fr 1fr;
-            }
-        }
-
-        .btn-export {
-            min-height: 48px;
-            padding: 10px 14px;
-            border-radius: 14px;
-            border: none;
-            font-family: inherit;
-            font-size: 13px;
-            font-weight: 900;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            transition: all 0.2s;
-        }
-
-        .btn-export.locked {
-            opacity: 0.4;
-            filter: grayscale(70%);
-            cursor: not-allowed;
-        }
-
-        .btn-email {
-            background: #0078d4;
-            color: #fff;
-            box-shadow: 0 4px 12px rgba(0, 120, 212, 0.35);
-        }
-
-        .btn-pdf {
-            background: #0ea5e9;
-            color: #fff;
-        }
-
-        .btn-copy {
-            background: rgba(255, 255, 255, 0.14);
-            color: #fff;
-            border: 1px solid rgba(255, 255, 255, 0.25);
-        }
-
         /* =========================================================
            صفحة / واجهة عرض الفاتورة الاحترافية (Invoice / Project View)
            ========================================================= */
@@ -835,6 +784,10 @@
             background: rgba(14, 165, 233, 0.15);
             color: #38bdf8;
             border: 1px solid rgba(56, 189, 248, 0.35);
+        }
+
+        html:not(.dark) .invoice-status-pill.normal {
+            color: #0284c7;
         }
 
         .invoice-status-pill.urgent {
@@ -1104,7 +1057,7 @@
                 <button type="button" id="btnOpenHistory" class="icon-btn" title="سجل الطلبات المحفوظة">
                     📜 السجل <span id="historyCountBadge" class="history-badge-count">0</span>
                 </button>
-                <button type="button" id="btnToggleTheme" class="icon-btn" title="تغيير المظهر">☀️</button>
+                <button type="button" id="btnToggleTheme" class="icon-btn" title="تغيير المظهر (أبيض / أسود)">🌙</button>
             </div>
         </div>
     </header>
@@ -1200,13 +1153,14 @@
             </div>
 
             <div class="grid-2">
-                <div class="field-group" id="senderFieldWrapper">
-                    <label class="field-label" for="senderName">اسم المسؤول / مُرسل الطلب <span class="req">*</span></label>
+                <div class="field-group" style="grid-column: 1 / -1;">
+                    <label class="field-label" for="senderName">اسم المسؤول / مُرسل الطلب (اختر من القائمة أو أضف اسماً جديداً) <span class="req">*</span></label>
+                    <div id="sendersChipsGrid" class="chips-grid" style="margin-bottom:4px;"></div>
                     <div class="inline-add-row">
-                        <input type="text" id="senderName" class="input-control" placeholder="اختر من القائمة أو اكتب اسماً جديداً..." autocomplete="off">
-                        <button type="button" id="btnShowAllSenders" class="btn-solid" style="background:#334155;">القائمة ▼</button>
+                        <input type="text" id="customSenderInput" class="input-control" placeholder="إضافة اسم مسؤول جديد...">
+                        <button type="button" id="btnAddCustomSender" class="btn-solid">+ إضافة اسم</button>
                     </div>
-                    <div id="senderDropdown" class="area-dropdown hidden"></div>
+                    <input type="text" id="senderName" class="input-control" placeholder="المسؤولون المختارون أو اكتب الاسم يدوياً...">
                 </div>
 
                 <div class="field-group">
@@ -1286,6 +1240,10 @@
                 <button type="button" id="btnAddContact" class="btn-solid" style="min-height:36px; padding:0 12px; background:#0d9488;">+ إضافة شخص</button>
             </div>
 
+            <div style="font-size:11px; font-weight:800; color:#e11d48;">
+                ⚠️ إلزامي: يجب تعبئة اسم ورقم هاتف جهة التواصل ولا يُسمح بالحفظ بدونها.
+            </div>
+
             <div id="contactsWrapper" style="display:flex; flex-direction:column; gap:10px;"></div>
 
             <div class="grid-2">
@@ -1336,6 +1294,7 @@
             'use strict';
 
             const STORAGE_KEY = 'alrai_pricing_requests_v2';
+            const CUSTOM_SENDERS_KEY = 'alrai_custom_senders_v1';
 
             const DEFAULT_SENDERS = [
                 "م.أمير",
@@ -1395,6 +1354,23 @@
                 { id: "itemized", label: "تسعير تفصيلي منفصل لكل بند" }
             ];
 
+            function getSavedCustomSenders() {
+                try {
+                    const raw = localStorage.getItem(CUSTOM_SENDERS_KEY);
+                    return raw ? JSON.parse(raw) : [];
+                } catch (e) {
+                    return [];
+                }
+            }
+
+            function saveCustomSenderToStorage(name) {
+                const list = getSavedCustomSenders();
+                if (!DEFAULT_SENDERS.includes(name) && !list.includes(name)) {
+                    list.push(name);
+                    localStorage.setItem(CUSTOM_SENDERS_KEY, JSON.stringify(list));
+                }
+            }
+
             let state = {
                 editingId: null,
                 isSaved: false,
@@ -1402,6 +1378,8 @@
                 companyName: "",
                 isUrgent: false,
                 senderName: "",
+                selectedSenders: [],
+                customSenders: getSavedCustomSenders(),
                 requestDate: new Date().toISOString().split('T')[0],
                 locationArea: "",
                 locationDetails: "",
@@ -1502,17 +1480,49 @@
 
             function updateProgress() {
                 let score = 0;
-                const total = 6;
+                const total = 7;
                 if (state.projectName.trim()) score++;
                 if (state.companyName.trim()) score++;
                 if (state.senderName.trim()) score++;
                 if (state.locationArea.trim()) score++;
                 if (state.selectedWorkTypes.length > 0) score++;
                 if (state.specifications.trim()) score++;
+                const hasValidContact = state.contacts.some(c => c.name.trim() && c.phone.trim());
+                if (hasValidContact) score++;
 
                 const pct = Math.round((score / total) * 100);
                 $('progressPercent').textContent = pct + '%';
                 $('progressFill').style.width = pct + '%';
+            }
+
+            function renderSendersChips() {
+                const grid = $('sendersChipsGrid');
+                grid.innerHTML = '';
+                const allSenders = [...DEFAULT_SENDERS, ...state.customSenders];
+
+                allSenders.forEach(person => {
+                    const isSelected = state.selectedSenders.includes(person);
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'select-tile' + (isSelected ? ' active' : '');
+                    btn.innerHTML = `
+                        <span class="check-box-visual">${isSelected ? '✓' : ''}</span>
+                        <span>${escapeHtml(person)}</span>
+                    `;
+                    btn.addEventListener('click', () => {
+                        if (state.selectedSenders.includes(person)) {
+                            state.selectedSenders = state.selectedSenders.filter(s => s !== person);
+                        } else {
+                            state.selectedSenders.push(person);
+                        }
+                        state.senderName = state.selectedSenders.join('، ');
+                        $('senderName').value = state.senderName;
+                        markUnsaved();
+                        renderSendersChips();
+                        updateProgress();
+                    });
+                    grid.appendChild(btn);
+                });
             }
 
             function renderWorkTypes() {
@@ -1607,12 +1617,12 @@
                     card.className = 'contact-card';
                     card.innerHTML = `
                         <div class="contact-card-top">
-                            <span>جهة التواصل رقم (${idx + 1})</span>
+                            <span>جهة التواصل رقم (${idx + 1}) <span class="req">*</span></span>
                             ${state.contacts.length > 1 ? `<button type="button" class="btn-danger-sm" data-del-idx="${idx}">حذف</button>` : ''}
                         </div>
                         <div class="grid-2">
-                            <input type="text" class="input-control contact-name-inp" data-idx="${idx}" placeholder="الاسم / الصفة (مثال: م. أحمد - مدير المشروع)" value="${escapeAttr(c.name)}">
-                            <input type="tel" class="input-control num-en contact-phone-inp" data-idx="${idx}" placeholder="رقم الهاتف (مثال: 99001122)" value="${escapeAttr(c.phone)}">
+                            <input type="text" class="input-control contact-name-inp" data-idx="${idx}" placeholder="الاسم / الصفة (مثال: م. أحمد - مدير المشروع) *" value="${escapeAttr(c.name)}">
+                            <input type="tel" class="input-control num-en contact-phone-inp" data-idx="${idx}" placeholder="رقم الهاتف (مثال: 99001122) *" value="${escapeAttr(c.phone)}">
                         </div>
                     `;
                     wrap.appendChild(card);
@@ -1623,6 +1633,7 @@
                         const i = Number(e.target.dataset.idx);
                         state.contacts[i].name = e.target.value;
                         markUnsaved();
+                        updateProgress();
                     });
                 });
 
@@ -1631,6 +1642,7 @@
                         const i = Number(e.target.dataset.idx);
                         state.contacts[i].phone = e.target.value;
                         markUnsaved();
+                        updateProgress();
                     });
                 });
 
@@ -1640,38 +1652,9 @@
                         state.contacts.splice(i, 1);
                         markUnsaved();
                         renderContacts();
-                    });
-                });
-            }
-
-            function renderSenderDropdown(filterText = '') {
-                const dd = $('senderDropdown');
-                const q = filterText.trim();
-                const filtered = q
-                    ? DEFAULT_SENDERS.filter(s => s.includes(q))
-                    : DEFAULT_SENDERS;
-
-                if (filtered.length === 0) {
-                    dd.classList.add('hidden');
-                    return;
-                }
-
-                dd.innerHTML = '';
-                filtered.forEach(sender => {
-                    const btn = document.createElement('button');
-                    btn.type = 'button';
-                    btn.className = 'area-item';
-                    btn.textContent = sender;
-                    btn.addEventListener('click', () => {
-                        state.senderName = sender;
-                        $('senderName').value = sender;
-                        dd.classList.add('hidden');
-                        markUnsaved();
                         updateProgress();
                     });
-                    dd.appendChild(btn);
                 });
-                dd.classList.remove('hidden');
             }
 
             function renderAreaDropdown(filterText = '') {
@@ -1741,6 +1724,7 @@
                     $('urgentPill').textContent = 'عادي';
                 }
 
+                renderSendersChips();
                 renderWorkTypes();
                 renderPricingOptions();
                 renderAttachments();
@@ -1757,6 +1741,8 @@
                     companyName: "",
                     isUrgent: false,
                     senderName: "",
+                    selectedSenders: [],
+                    customSenders: getSavedCustomSenders(),
                     requestDate: new Date().toISOString().split('T')[0],
                     locationArea: "",
                     locationDetails: "",
@@ -1835,7 +1821,7 @@
                     <div class="invoice-title-section">
                         <div style="font-size:11px; font-weight:800; color:var(--text-muted); margin-bottom:4px;">اسم المشروع</div>
                         <div style="font-size:18px; font-weight:900; color:var(--text-main); margin-bottom:10px;">${escapeHtml(projectObj.projectName)}</div>
-                        <div style="font-size:13px; font-weight:900; color:#38bdf8;">🏢 الجهة / الشركة المالكة: ${escapeHtml(projectObj.companyName || 'غير محدد')}</div>
+                        <div style="font-size:13px; font-weight:900; color:var(--primary);">🏢 الجهة / الشركة المالكة: ${escapeHtml(projectObj.companyName || 'غير محدد')}</div>
                     </div>
 
                     <!-- تفاصيل الجدول الإداري -->
@@ -1896,6 +1882,12 @@
             }
 
             function loadProjectIntoEditor(projectObj) {
+                const allKnown = [...DEFAULT_SENDERS, ...getSavedCustomSenders()];
+                const parsedSenders = (projectObj.senderName || '')
+                    .split(/،|,/)
+                    .map(s => s.trim())
+                    .filter(s => s && allKnown.includes(s));
+
                 state = {
                     editingId: projectObj.id,
                     isSaved: true,
@@ -1903,6 +1895,8 @@
                     companyName: projectObj.companyName || "",
                     isUrgent: Boolean(projectObj.isUrgent),
                     senderName: projectObj.senderName || "",
+                    selectedSenders: parsedSenders,
+                    customSenders: getSavedCustomSenders(),
                     requestDate: projectObj.requestDate || new Date().toISOString().split('T')[0],
                     locationArea: projectObj.locationArea || "",
                     locationDetails: projectObj.locationDetails || "",
@@ -1937,7 +1931,7 @@
                     return null;
                 }
                 if (!state.senderName.trim()) {
-                    showToast('⚠️ يرجى إدخال اسم المسؤول / مُرسل الطلب', 'error');
+                    showToast('⚠️ يرجى اختيار أو إدخال اسم المسؤول / مُرسل الطلب', 'error');
                     $('senderName').focus();
                     return null;
                 }
@@ -1952,17 +1946,23 @@
                     return null;
                 }
 
-                const hasValidContact = state.contacts.some(c => c.name.trim() !== '' && c.phone.trim() !== '');
-                if (!hasValidContact) {
-                    showToast('⚠️ يرجى إدخال اسم جهة التواصل ورقم الهاتف قبل الحفظ', 'error');
-                    const firstEmptyName = document.querySelector('.contact-name-inp');
-                    const firstEmptyPhone = document.querySelector('.contact-phone-inp');
-                    if (firstEmptyName && !firstEmptyName.value.trim()) {
-                        firstEmptyName.focus();
-                    } else if (firstEmptyPhone) {
-                        firstEmptyPhone.focus();
+                // التحقق الإلزامي من خانة أشخاص التواصل وأرقام الهواتف
+                const nameInputs = document.querySelectorAll('.contact-name-inp');
+                const phoneInputs = document.querySelectorAll('.contact-phone-inp');
+
+                for (let i = 0; i < state.contacts.length; i++) {
+                    const cName = (state.contacts[i].name || '').trim();
+                    const cPhone = (state.contacts[i].phone || '').trim();
+                    if (!cName) {
+                        showToast(`⚠️ ممنوع الحفظ: يرجى تعبئة اسم جهة التواصل رقم (${i + 1})`, 'error');
+                        if (nameInputs[i]) nameInputs[i].focus();
+                        return null;
                     }
-                    return null;
+                    if (!cPhone) {
+                        showToast(`⚠️ ممنوع الحفظ: يرجى تعبئة رقم هاتف جهة التواصل رقم (${i + 1})`, 'error');
+                        if (phoneInputs[i]) phoneInputs[i].focus();
+                        return null;
+                    }
                 }
 
                 const list = getHistoryList();
@@ -2206,7 +2206,7 @@
                         <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
                             <div>
                                 <div style="font-size:14px; font-weight:900;">${escapeHtml(item.projectName)}</div>
-                                <div style="font-size:12px; font-weight:800; color:#38bdf8; margin-top:2px;">🏢 ${escapeHtml(item.companyName || 'بدون اسم شركة')}</div>
+                                <div style="font-size:12px; font-weight:800; color:var(--primary); margin-top:2px;">🏢 ${escapeHtml(item.companyName || 'بدون اسم شركة')}</div>
                                 <div style="font-size:11px; color:var(--text-muted); margin-top:3px;">📍 ${escapeHtml(item.locationArea)} • 📅 ${escapeHtml(item.requestDate || '')}</div>
                             </div>
                             ${item.isUrgent ? '<span style="background:#e11d48; color:#fff; font-size:10px; font-weight:900; padding:3px 8px; border-radius:99px;">مستعجل</span>' : ''}
@@ -2255,19 +2255,29 @@
                 state.senderName = e.target.value;
                 markUnsaved();
                 updateProgress();
-                renderSenderDropdown(e.target.value);
             });
 
-            $('senderName').addEventListener('focus', (e) => {
-                renderSenderDropdown(e.target.value);
+            $('btnAddCustomSender').addEventListener('click', () => {
+                const val = $('customSenderInput').value.trim();
+                if (!val) return;
+                saveCustomSenderToStorage(val);
+                state.customSenders = getSavedCustomSenders();
+                if (!state.selectedSenders.includes(val)) {
+                    state.selectedSenders.push(val);
+                }
+                state.senderName = state.selectedSenders.join('، ');
+                $('senderName').value = state.senderName;
+                $('customSenderInput').value = '';
+                markUnsaved();
+                renderSendersChips();
+                updateProgress();
+                showToast('✅ تم إضافة اسم المسؤول للقائمة واختياره', 'success');
             });
 
-            $('btnShowAllSenders').addEventListener('click', () => {
-                const dd = $('senderDropdown');
-                if (dd.classList.contains('hidden')) {
-                    renderSenderDropdown('');
-                } else {
-                    dd.classList.add('hidden');
+            $('customSenderInput').addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    $('btnAddCustomSender').click();
                 }
             });
 
@@ -2306,9 +2316,6 @@
                 if (!$('areaFieldWrapper').contains(e.target)) {
                     $('areaDropdown').classList.add('hidden');
                 }
-                if (!$('senderFieldWrapper').contains(e.target)) {
-                    $('senderDropdown').classList.add('hidden');
-                }
             });
 
             $('locationDetails').addEventListener('input', (e) => {
@@ -2342,6 +2349,7 @@
                 state.contacts.push({ name: "", phone: "" });
                 markUnsaved();
                 renderContacts();
+                updateProgress();
             });
 
             $('clientEmail').addEventListener('input', (e) => {
