@@ -59,6 +59,7 @@
             -webkit-text-size-adjust: 100%;
             touch-action: manipulation;
             padding-bottom: calc(24px + env(safe-area-inset-bottom));
+            transition: background-color 0.2s ease, color 0.2s ease;
         }
 
         .num-en {
@@ -72,17 +73,17 @@
             position: sticky;
             top: 0;
             z-index: 50;
-            background: rgba(15, 23, 42, 0.94);
+            background: rgba(255, 255, 255, 0.95);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
             border-bottom: 1px solid var(--border-color);
             padding-top: env(safe-area-inset-top);
-            color: #fff;
+            color: #0f172a;
         }
 
-        html:not(.dark) .app-header {
-            background: rgba(255, 255, 255, 0.95);
-            color: #0f172a;
+        html.dark .app-header {
+            background: rgba(15, 23, 42, 0.94);
+            color: #fff;
         }
 
         .header-inner {
@@ -130,12 +131,12 @@
         .brand-sub {
             font-size: 11px;
             font-weight: 700;
-            color: #38bdf8;
+            color: #0284c7;
             margin: 2px 0 0 0;
         }
 
-        html:not(.dark) .brand-sub {
-            color: #0284c7;
+        html.dark .brand-sub {
+            color: #38bdf8;
         }
 
         .header-actions {
@@ -217,7 +218,7 @@
 
         /* شارة وضع التعديل النشط */
         .edit-mode-banner {
-            background: rgba(245, 158, 11, 0.15);
+            background: rgba(245, 158, 11, 0.12);
             border: 1.5px solid #f59e0b;
             border-radius: 14px;
             padding: 10px 14px;
@@ -227,12 +228,12 @@
             gap: 10px;
             font-size: 13px;
             font-weight: 800;
-            color: #fbbf24;
+            color: #b45309;
         }
 
-        html:not(.dark) .edit-mode-banner {
-            color: #b45309;
-            background: rgba(245, 158, 11, 0.12);
+        html.dark .edit-mode-banner {
+            color: #fbbf24;
+            background: rgba(245, 158, 11, 0.15);
         }
 
         /* شريط التقدم */
@@ -300,7 +301,7 @@
             height: 28px;
             border-radius: 8px;
             background: rgba(14, 165, 233, 0.15);
-            color: #38bdf8;
+            color: #0284c7;
             font-weight: 900;
             font-size: 13px;
             display: flex;
@@ -308,8 +309,8 @@
             justify-content: center;
         }
 
-        html:not(.dark) .step-badge {
-            color: #0284c7;
+        html.dark .step-badge {
+            color: #38bdf8;
         }
 
         .card-title {
@@ -400,6 +401,11 @@
             border-radius: 99px;
             font-size: 12px;
             font-weight: 900;
+            background: #e2e8f0;
+            color: #1e293b;
+        }
+
+        html.dark .urgent-pill {
             background: #334155;
             color: #e2e8f0;
         }
@@ -420,7 +426,7 @@
             background: var(--bg-card);
             border: 1.5px solid var(--primary);
             border-radius: 14px;
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
             z-index: 60;
         }
 
@@ -501,6 +507,66 @@
             background: #ffffff;
             border-color: #ffffff;
             color: #0284c7;
+        }
+
+        /* دائرة اختيار شخص واحد فقط (Radio Tile) */
+        .radio-dot-visual {
+            width: 18px;
+            height: 18px;
+            border-radius: 99px;
+            border: 2px solid #64748b;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .select-tile.active .radio-dot-visual {
+            border-color: #ffffff;
+            background: #ffffff;
+        }
+
+        .select-tile.active .radio-dot-visual::after {
+            content: '';
+            width: 8px;
+            height: 8px;
+            border-radius: 99px;
+            background: #0284c7;
+        }
+
+        /* صندوق استيراد واتساب ومرسل المشروع */
+        .incoming-box {
+            background: var(--bg-input);
+            border: 1.5px dashed var(--primary);
+            border-radius: 16px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .btn-whatsapp-import {
+            padding: 0 16px;
+            min-height: 46px;
+            border-radius: 12px;
+            border: none;
+            background: linear-gradient(135deg, #16a34a, #15803d);
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 900;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(22, 163, 74, 0.28);
+            transition: all 0.15s ease;
+        }
+
+        .btn-whatsapp-import:active {
+            transform: scale(0.97);
         }
 
         /* شبكة المرفقات */
@@ -587,11 +653,15 @@
             border-radius: 8px;
             border: none;
             background: rgba(244, 63, 94, 0.18);
-            color: #fb7185;
+            color: #e11d48;
             font-family: inherit;
             font-size: 11px;
             font-weight: 800;
             cursor: pointer;
+        }
+
+        html.dark .btn-danger-sm {
+            color: #fb7185;
         }
 
         /* قسم الاعتماد والحفظ والإرسال */
@@ -604,7 +674,7 @@
             display: flex;
             flex-direction: column;
             gap: 16px;
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
         }
 
         .step-panel {
@@ -782,18 +852,23 @@
 
         .invoice-status-pill.normal {
             background: rgba(14, 165, 233, 0.15);
-            color: #38bdf8;
-            border: 1px solid rgba(56, 189, 248, 0.35);
+            color: #0284c7;
+            border: 1px solid rgba(2, 132, 199, 0.35);
         }
 
-        html:not(.dark) .invoice-status-pill.normal {
-            color: #0284c7;
+        html.dark .invoice-status-pill.normal {
+            color: #38bdf8;
+            border-color: rgba(56, 189, 248, 0.35);
         }
 
         .invoice-status-pill.urgent {
-            background: rgba(244, 63, 94, 0.2);
-            color: #fb7185;
+            background: rgba(244, 63, 94, 0.18);
+            color: #e11d48;
             border: 1px solid rgba(244, 63, 94, 0.4);
+        }
+
+        html.dark .invoice-status-pill.urgent {
+            color: #fb7185;
         }
 
         .invoice-title-section {
@@ -855,13 +930,13 @@
             border-radius: 10px;
             background: rgba(14, 165, 233, 0.12);
             border: 1px solid rgba(14, 165, 233, 0.3);
-            color: #38bdf8;
+            color: #0284c7;
             font-size: 12px;
             font-weight: 800;
         }
 
-        html:not(.dark) .invoice-tag {
-            color: #0284c7;
+        html.dark .invoice-tag {
+            color: #38bdf8;
         }
 
         .invoice-specs-content {
@@ -879,7 +954,7 @@
         .history-modal-backdrop {
             position: fixed;
             inset: 0;
-            background: rgba(2, 6, 23, 0.78);
+            background: rgba(2, 6, 23, 0.65);
             backdrop-filter: blur(6px);
             -webkit-backdrop-filter: blur(6px);
             z-index: 120;
@@ -898,7 +973,7 @@
             max-height: 82vh;
             display: flex;
             flex-direction: column;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
             overflow: hidden;
         }
 
@@ -967,11 +1042,15 @@
             border-radius: 10px;
             border: none;
             background: rgba(244, 63, 94, 0.16);
-            color: #fb7185;
+            color: #e11d48;
             font-family: inherit;
             font-size: 12px;
             font-weight: 800;
             cursor: pointer;
+        }
+
+        html.dark .btn-history-del {
+            color: #fb7185;
         }
 
         /* الإشعارات المنبثقة */
@@ -1083,7 +1162,6 @@
          صفحة عرض الفاتورة / تفاصيل المشروع المحفوظ (مع أزرار إرسال علوية سريعة)
          ========================================================= -->
     <section id="projectDetailView" class="project-view-page hidden no-print">
-        <!-- شريط علوي للفاتورة يضم كافة أزرار الإرسال والتعديل فوراً بدون تمرير -->
         <div class="view-top-bar">
             <button type="button" id="btnBackToForm" class="icon-btn">
                 ← العودة للنموذج
@@ -1096,7 +1174,6 @@
             </div>
         </div>
 
-        <!-- بطاقة الفاتورة الهندسية الرسمية -->
         <div id="invoiceCardContent" class="invoice-card"></div>
     </section>
 
@@ -1115,7 +1192,7 @@
         <div class="progress-bar-card">
             <div class="progress-top">
                 <span>اكتمال البيانات الأساسية للطلب</span>
-                <span id="progressPercent" class="num-en" style="color:#0ea5e9;">0%</span>
+                <span id="progressPercent" class="num-en" style="color:#0284c7;">0%</span>
             </div>
             <div class="progress-track">
                 <div id="progressFill" class="progress-fill"></div>
@@ -1152,21 +1229,41 @@
                 </button>
             </div>
 
-            <div class="grid-2">
-                <div class="field-group" style="grid-column: 1 / -1;">
-                    <label class="field-label" for="senderName">اسم المسؤول / مُرسل الطلب (اختر من القائمة أو أضف اسماً جديداً) <span class="req">*</span></label>
-                    <div id="sendersChipsGrid" class="chips-grid" style="margin-bottom:4px;"></div>
-                    <div class="inline-add-row">
-                        <input type="text" id="customSenderInput" class="input-control" placeholder="إضافة اسم مسؤول جديد...">
-                        <button type="button" id="btnAddCustomSender" class="btn-solid">+ إضافة اسم</button>
-                    </div>
-                    <input type="text" id="senderName" class="input-control" placeholder="المسؤولون المختارون أو اكتب الاسم يدوياً...">
+            <!-- اسم المسؤول / مرسل الطلب (اختيار شخص واحد فقط من الأسماء الثابتة أو إضافة اسم جديد) -->
+            <div class="field-group">
+                <label class="field-label">اسم المسؤول / مُرسل الطلب (اختيار شخص واحد فقط) <span class="req">*</span></label>
+                <div id="senderOptionsGrid" class="chips-grid"></div>
+                <div class="inline-add-row" style="margin-top:4px;">
+                    <input type="text" id="newSenderInput" class="input-control" placeholder="إضافة اسم مسؤول جديد...">
+                    <button type="button" id="btnAddNewSender" class="btn-solid">+ إضافة اسم</button>
+                </div>
+                <div id="selectedSenderDisplay" style="font-size:12px; font-weight:800; color:var(--primary); margin-top:2px;">
+                    المختار حالياً: لم يتم التحديد
+                </div>
+            </div>
+
+            <!-- خانة منو أرسلي هذا المشروع + زر استيراد واتساب -->
+            <div class="incoming-box">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                    <label class="field-label" style="color:var(--text-main); font-size:13px;">
+                        📥 منو أرسلي هذا المشروع؟
+                    </label>
+                    <button type="button" id="btnImportWhatsapp" class="btn-whatsapp-import" title="إدراج ملاحظة استلام المشروع من الشخص المحدد مع استيراد نص الواتساب إن وجد">
+                        💬 استيراد واتساب
+                    </button>
                 </div>
 
-                <div class="field-group">
-                    <label class="field-label" for="requestDate">تاريخ إرسال الطلب</label>
-                    <input type="date" id="requestDate" class="input-control num-en">
+                <div id="projectFromOptionsGrid" class="chips-grid"></div>
+
+                <div class="inline-add-row">
+                    <input type="text" id="customFromNameInput" class="input-control" placeholder="اكتب اسم الشخص المرسل أو أضف اسماً جديداً...">
+                    <button type="button" id="btnAddCustomFrom" class="btn-solid">+ إضافة</button>
                 </div>
+            </div>
+
+            <div class="field-group">
+                <label class="field-label" for="requestDate">تاريخ إرسال الطلب</label>
+                <input type="date" id="requestDate" class="input-control num-en">
             </div>
         </section>
 
@@ -1215,12 +1312,12 @@
 
             <!-- خيار طريقة التسعير عند اختيار أكثر من بند -->
             <div id="pricingPreferenceBox" class="pricing-box hidden">
-                <div style="font-size:12px; font-weight:900; color:#38bdf8;">طريقة عرض السعر المطلوبة للبنود:</div>
+                <div style="font-size:12px; font-weight:900; color:#0284c7;">طريقة عرض السعر المطلوبة للبنود:</div>
                 <div class="grid-2" id="pricingOptionsGrid"></div>
             </div>
 
             <div class="field-group">
-                <label class="field-label" for="specificationsText">المواصفات والتفاصيل الفنية المطلوبة <span class="req">*</span></label>
+                <label class="field-label" for="specificationsText">المواصفات والتفاصيل الفنية والملاحظات <span class="req">*</span></label>
                 <textarea id="specificationsText" class="input-control" placeholder="اكتب كافة المواصفات، المساحات، الكميات، أو أي شروط خاصة للتسعير..."></textarea>
             </div>
 
@@ -1230,7 +1327,7 @@
             </div>
         </section>
 
-        <!-- القسم 4: بيانات التواصل -->
+        <!-- القسم 4: بيانات التواصل (إلزامية جداً) -->
         <section class="card">
             <div class="card-header">
                 <div class="card-title-wrap">
@@ -1240,8 +1337,8 @@
                 <button type="button" id="btnAddContact" class="btn-solid" style="min-height:36px; padding:0 12px; background:#0d9488;">+ إضافة شخص</button>
             </div>
 
-            <div style="font-size:11px; font-weight:800; color:#e11d48;">
-                ⚠️ إلزامي: يجب تعبئة اسم ورقم هاتف جهة التواصل ولا يُسمح بالحفظ بدونها.
+            <div style="font-size:12px; font-weight:800; color:#e11d48; background:rgba(225,29,72,0.08); border:1px solid rgba(225,29,72,0.25); padding:8px 12px; border-radius:10px;">
+                ⚠️ ضروري جداً: لا يُسمح بحفظ الطلب إلا بعد تعبئة اسم ورقم هاتف جهة التواصل.
             </div>
 
             <div id="contactsWrapper" style="display:flex; flex-direction:column; gap:10px;"></div>
@@ -1294,9 +1391,10 @@
             'use strict';
 
             const STORAGE_KEY = 'alrai_pricing_requests_v2';
-            const CUSTOM_SENDERS_KEY = 'alrai_custom_senders_v1';
+            const SENDERS_STORAGE_KEY = 'alrai_fixed_senders_v1';
+            const FROM_STORAGE_KEY = 'alrai_project_from_names_v1';
 
-            const DEFAULT_SENDERS = [
+            const INITIAL_SENDERS = [
                 "م.أمير",
                 "م.محمد حمدي",
                 "م.وليد",
@@ -1304,6 +1402,11 @@
                 "ابوسعد",
                 "ايمن محمود اليماني",
                 "م.عمري موسي",
+                "أميرة",
+                "عالية"
+            ];
+
+            const INITIAL_FROM_NAMES = [
                 "أميرة",
                 "عالية"
             ];
@@ -1354,22 +1457,44 @@
                 { id: "itemized", label: "تسعير تفصيلي منفصل لكل بند" }
             ];
 
-            function getSavedCustomSenders() {
+            function loadSendersList() {
                 try {
-                    const raw = localStorage.getItem(CUSTOM_SENDERS_KEY);
-                    return raw ? JSON.parse(raw) : [];
+                    const saved = JSON.parse(localStorage.getItem(SENDERS_STORAGE_KEY) || 'null');
+                    if (!Array.isArray(saved) || saved.length === 0) return [...INITIAL_SENDERS];
+                    const merged = [...INITIAL_SENDERS];
+                    saved.forEach(s => {
+                        if (s && !merged.includes(s)) merged.push(s);
+                    });
+                    return merged;
                 } catch (e) {
-                    return [];
+                    return [...INITIAL_SENDERS];
                 }
             }
 
-            function saveCustomSenderToStorage(name) {
-                const list = getSavedCustomSenders();
-                if (!DEFAULT_SENDERS.includes(name) && !list.includes(name)) {
-                    list.push(name);
-                    localStorage.setItem(CUSTOM_SENDERS_KEY, JSON.stringify(list));
+            function saveSendersList(list) {
+                localStorage.setItem(SENDERS_STORAGE_KEY, JSON.stringify(list));
+            }
+
+            function loadFromNamesList() {
+                try {
+                    const saved = JSON.parse(localStorage.getItem(FROM_STORAGE_KEY) || 'null');
+                    if (!Array.isArray(saved) || saved.length === 0) return [...INITIAL_FROM_NAMES];
+                    const merged = [...INITIAL_FROM_NAMES];
+                    saved.forEach(n => {
+                        if (n && !merged.includes(n)) merged.push(n);
+                    });
+                    return merged;
+                } catch (e) {
+                    return [...INITIAL_FROM_NAMES];
                 }
             }
+
+            function saveFromNamesList(list) {
+                localStorage.setItem(FROM_STORAGE_KEY, JSON.stringify(list));
+            }
+
+            let availableSenders = loadSendersList();
+            let availableFromNames = loadFromNamesList();
 
             let state = {
                 editingId: null,
@@ -1378,8 +1503,7 @@
                 companyName: "",
                 isUrgent: false,
                 senderName: "",
-                selectedSenders: [],
-                customSenders: getSavedCustomSenders(),
+                receivedFromName: "",
                 requestDate: new Date().toISOString().split('T')[0],
                 locationArea: "",
                 locationDetails: "",
@@ -1495,31 +1619,63 @@
                 $('progressFill').style.width = pct + '%';
             }
 
-            function renderSendersChips() {
-                const grid = $('sendersChipsGrid');
+            /* عرض الأسماء الثابتة للمسؤول / مرسل الطلب (اختيار شخص واحد فقط) */
+            function renderSenderOptions() {
+                const grid = $('senderOptionsGrid');
                 grid.innerHTML = '';
-                const allSenders = [...DEFAULT_SENDERS, ...state.customSenders];
 
-                allSenders.forEach(person => {
-                    const isSelected = state.selectedSenders.includes(person);
+                if (state.senderName && !availableSenders.includes(state.senderName)) {
+                    availableSenders.push(state.senderName);
+                    saveSendersList(availableSenders);
+                }
+
+                availableSenders.forEach(person => {
+                    const isSelected = state.senderName === person;
                     const btn = document.createElement('button');
                     btn.type = 'button';
                     btn.className = 'select-tile' + (isSelected ? ' active' : '');
                     btn.innerHTML = `
-                        <span class="check-box-visual">${isSelected ? '✓' : ''}</span>
+                        <span class="radio-dot-visual"></span>
                         <span>${escapeHtml(person)}</span>
                     `;
                     btn.addEventListener('click', () => {
-                        if (state.selectedSenders.includes(person)) {
-                            state.selectedSenders = state.selectedSenders.filter(s => s !== person);
-                        } else {
-                            state.selectedSenders.push(person);
-                        }
-                        state.senderName = state.selectedSenders.join('، ');
-                        $('senderName').value = state.senderName;
+                        state.senderName = isSelected ? '' : person;
                         markUnsaved();
-                        renderSendersChips();
+                        renderSenderOptions();
                         updateProgress();
+                    });
+                    grid.appendChild(btn);
+                });
+
+                $('selectedSenderDisplay').textContent = state.senderName
+                    ? `المختار حالياً: ${state.senderName}`
+                    : 'المختار حالياً: لم يتم التحديد';
+            }
+
+            /* عرض أسماء "منو أرسلي هذا المشروع" */
+            function renderProjectFromOptions() {
+                const grid = $('projectFromOptionsGrid');
+                grid.innerHTML = '';
+
+                if (state.receivedFromName && !availableFromNames.includes(state.receivedFromName)) {
+                    availableFromNames.push(state.receivedFromName);
+                    saveFromNamesList(availableFromNames);
+                }
+
+                availableFromNames.forEach(person => {
+                    const isSelected = state.receivedFromName === person;
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'select-tile' + (isSelected ? ' active' : '');
+                    btn.innerHTML = `
+                        <span class="radio-dot-visual"></span>
+                        <span>${escapeHtml(person)}</span>
+                    `;
+                    btn.addEventListener('click', () => {
+                        state.receivedFromName = isSelected ? '' : person;
+                        $('customFromNameInput').value = state.receivedFromName;
+                        markUnsaved();
+                        renderProjectFromOptions();
                     });
                     grid.appendChild(btn);
                 });
@@ -1703,7 +1859,7 @@
             function syncInputsFromState() {
                 $('projectName').value = state.projectName;
                 $('companyName').value = state.companyName;
-                $('senderName').value = state.senderName;
+                $('customFromNameInput').value = state.receivedFromName;
                 $('requestDate').value = state.requestDate;
                 $('locationSearch').value = state.locationArea;
                 $('locationDetails').value = state.locationDetails;
@@ -1724,7 +1880,8 @@
                     $('urgentPill').textContent = 'عادي';
                 }
 
-                renderSendersChips();
+                renderSenderOptions();
+                renderProjectFromOptions();
                 renderWorkTypes();
                 renderPricingOptions();
                 renderAttachments();
@@ -1741,8 +1898,7 @@
                     companyName: "",
                     isUrgent: false,
                     senderName: "",
-                    selectedSenders: [],
-                    customSenders: getSavedCustomSenders(),
+                    receivedFromName: "",
                     requestDate: new Date().toISOString().split('T')[0],
                     locationArea: "",
                     locationDetails: "",
@@ -1789,7 +1945,7 @@
                                 <div style="font-size:11px; color:var(--text-muted); font-weight:800;">جهة تواصل #${i + 1}</div>
                                 <div style="font-size:13px; font-weight:900;">${escapeHtml(c.name || 'غير محدد')}</div>
                             </div>
-                            ${c.phone ? `<a href="tel:${escapeAttr(c.phone)}" class="num-en" style="background:rgba(14,165,233,0.16); color:#38bdf8; padding:5px 12px; border-radius:10px; font-weight:800; text-decoration:none; font-size:12px;">📞 ${escapeHtml(c.phone)}</a>` : ''}
+                            ${c.phone ? `<a href="tel:${escapeAttr(c.phone)}" class="num-en" style="background:rgba(14,165,233,0.16); color:#0284c7; padding:5px 12px; border-radius:10px; font-weight:800; text-decoration:none; font-size:12px;">📞 ${escapeHtml(c.phone)}</a>` : ''}
                         </div>
                     `).join('')
                     : `<div style="font-size:13px; color:var(--text-muted); font-weight:700;">لا توجد أرقام تواصل مسجلة</div>`;
@@ -1799,11 +1955,10 @@
                     : `<span style="color:var(--text-muted); font-size:13px;">لم يتم تحديد بنود أعمال</span>`;
 
                 const attachmentsHtml = (projectObj.selectedAttachments && projectObj.selectedAttachments.length > 0)
-                    ? projectObj.selectedAttachments.map(a => `<span class="invoice-tag" style="background:rgba(16,185,129,0.14); border-color:rgba(16,185,129,0.35); color:#34d399;">📎 ${escapeHtml(a)}</span>`).join('')
+                    ? projectObj.selectedAttachments.map(a => `<span class="invoice-tag" style="background:rgba(16,185,129,0.14); border-color:rgba(16,185,129,0.35); color:#059669;">📎 ${escapeHtml(a)}</span>`).join('')
                     : `<span style="color:var(--text-muted); font-size:13px;">لا توجد مرفقات محددة</span>`;
 
                 $('invoiceCardContent').innerHTML = `
-                    <!-- هيدر الفاتورة الداخلي -->
                     <div class="invoice-header-row">
                         <div class="invoice-company-info">
                             <h2>شركة الراي الهندسية</h2>
@@ -1817,14 +1972,13 @@
                         </div>
                     </div>
 
-                    <!-- معلومات المشروع الأساسية -->
                     <div class="invoice-title-section">
                         <div style="font-size:11px; font-weight:800; color:var(--text-muted); margin-bottom:4px;">اسم المشروع</div>
                         <div style="font-size:18px; font-weight:900; color:var(--text-main); margin-bottom:10px;">${escapeHtml(projectObj.projectName)}</div>
                         <div style="font-size:13px; font-weight:900; color:var(--primary);">🏢 الجهة / الشركة المالكة: ${escapeHtml(projectObj.companyName || 'غير محدد')}</div>
+                        ${projectObj.receivedFromName ? `<div style="font-size:12px; font-weight:800; color:#059669; margin-top:6px;">📥 مستلم من: ${escapeHtml(projectObj.receivedFromName)}</div>` : ''}
                     </div>
 
-                    <!-- تفاصيل الجدول الإداري -->
                     <div class="invoice-grid-meta">
                         <div style="background:var(--bg-input); border:1px solid var(--border-color); border-radius:12px; padding:12px;">
                             <div class="invoice-meta-label">اسم المسؤول / المُرسل</div>
@@ -1844,26 +1998,22 @@
                         </div>
                     </div>
 
-                    <!-- بنود الأعمال -->
                     <div>
                         <div class="invoice-section-heading">🛠️ بنود الأعمال المطلوبة</div>
                         <div class="invoice-tags-wrap">${worksHtml}</div>
                         <div style="margin-top:8px; font-size:12px; font-weight:800; color:var(--text-muted);">طريقة التسعير: <span style="color:var(--text-main);">${escapeHtml(pricingText)}</span></div>
                     </div>
 
-                    <!-- المواصفات والفنيات -->
                     <div>
-                        <div class="invoice-section-heading">📝 المواصفات والتفاصيل الفنية</div>
+                        <div class="invoice-section-heading">📝 المواصفات والتفاصيل الفنية والملاحظات</div>
                         <div class="invoice-specs-content">${escapeHtml(projectObj.specifications)}</div>
                     </div>
 
-                    <!-- المرفقات -->
                     <div>
                         <div class="invoice-section-heading">📎 المرفقات المتوفرة</div>
                         <div class="invoice-tags-wrap">${attachmentsHtml}</div>
                     </div>
 
-                    <!-- التواصل والبريد -->
                     <div>
                         <div class="invoice-section-heading">📞 بيانات التواصل للعميل / الموقع</div>
                         <div style="display:flex; flex-direction:column; gap:8px;">
@@ -1882,12 +2032,6 @@
             }
 
             function loadProjectIntoEditor(projectObj) {
-                const allKnown = [...DEFAULT_SENDERS, ...getSavedCustomSenders()];
-                const parsedSenders = (projectObj.senderName || '')
-                    .split(/،|,/)
-                    .map(s => s.trim())
-                    .filter(s => s && allKnown.includes(s));
-
                 state = {
                     editingId: projectObj.id,
                     isSaved: true,
@@ -1895,8 +2039,7 @@
                     companyName: projectObj.companyName || "",
                     isUrgent: Boolean(projectObj.isUrgent),
                     senderName: projectObj.senderName || "",
-                    selectedSenders: parsedSenders,
-                    customSenders: getSavedCustomSenders(),
+                    receivedFromName: projectObj.receivedFromName || "",
                     requestDate: projectObj.requestDate || new Date().toISOString().split('T')[0],
                     locationArea: projectObj.locationArea || "",
                     locationDetails: projectObj.locationDetails || "",
@@ -1931,8 +2074,7 @@
                     return null;
                 }
                 if (!state.senderName.trim()) {
-                    showToast('⚠️ يرجى اختيار أو إدخال اسم المسؤول / مُرسل الطلب', 'error');
-                    $('senderName').focus();
+                    showToast('⚠️ يرجى اختيار اسم المسؤول / مُرسل الطلب (شخص واحد فقط)', 'error');
                     return null;
                 }
                 if (!state.locationArea.trim()) {
@@ -1946,23 +2088,18 @@
                     return null;
                 }
 
-                // التحقق الإلزامي من خانة أشخاص التواصل وأرقام الهواتف
-                const nameInputs = document.querySelectorAll('.contact-name-inp');
-                const phoneInputs = document.querySelectorAll('.contact-phone-inp');
-
-                for (let i = 0; i < state.contacts.length; i++) {
-                    const cName = (state.contacts[i].name || '').trim();
-                    const cPhone = (state.contacts[i].phone || '').trim();
-                    if (!cName) {
-                        showToast(`⚠️ ممنوع الحفظ: يرجى تعبئة اسم جهة التواصل رقم (${i + 1})`, 'error');
-                        if (nameInputs[i]) nameInputs[i].focus();
-                        return null;
+                /* التحقق الإلزامي الصارم من خانة أشخاص التواصل وأرقام الهواتف */
+                const hasIncompleteOrEmptyContact = state.contacts.some(c => !c.name.trim() || !c.phone.trim());
+                if (state.contacts.length === 0 || hasIncompleteOrEmptyContact) {
+                    showToast('⛔ ممنوع الحفظ: يرجى تعبئة اسم ورقم هاتف أشخاص التواصل لأنها ضرورية جداً', 'error');
+                    const firstNameInp = document.querySelector('.contact-name-inp');
+                    const firstPhoneInp = document.querySelector('.contact-phone-inp');
+                    if (firstNameInp && !firstNameInp.value.trim()) {
+                        firstNameInp.focus();
+                    } else if (firstPhoneInp && !firstPhoneInp.value.trim()) {
+                        firstPhoneInp.focus();
                     }
-                    if (!cPhone) {
-                        showToast(`⚠️ ممنوع الحفظ: يرجى تعبئة رقم هاتف جهة التواصل رقم (${i + 1})`, 'error');
-                        if (phoneInputs[i]) phoneInputs[i].focus();
-                        return null;
-                    }
+                    return null;
                 }
 
                 const list = getHistoryList();
@@ -1976,6 +2113,7 @@
                     companyName: state.companyName.trim(),
                     isUrgent: state.isUrgent,
                     senderName: state.senderName.trim(),
+                    receivedFromName: state.receivedFromName.trim(),
                     requestDate: state.requestDate,
                     locationArea: state.locationArea.trim(),
                     locationDetails: state.locationDetails.trim(),
@@ -2007,9 +2145,6 @@
                 return record;
             }
 
-            /* =========================================================
-               تشفير بيانات الطلب بدقة وموثوقية لربطها بنظام إدارة المشاريع
-               ========================================================= */
             function encodeSyncPayload(p) {
                 try {
                     const syncData = {
@@ -2018,6 +2153,7 @@
                         cn: (p.companyName || '').trim(),
                         ur: Boolean(p.isUrgent),
                         sn: (p.senderName || '').trim(),
+                        rf: (p.receivedFromName || '').trim(),
                         rd: (p.requestDate || '').trim(),
                         la: (p.locationArea || '').trim(),
                         ld: (p.locationDetails || '').trim(),
@@ -2056,6 +2192,9 @@
                 lines.push(`• اسم المشروع: ${p.projectName}`);
                 lines.push(`• اسم الشركة: ${p.companyName}`);
                 lines.push(`• مُرسل الطلب: ${p.senderName}`);
+                if (p.receivedFromName) {
+                    lines.push(`• مستلم من: ${p.receivedFromName}`);
+                }
                 lines.push(`• تاريخ الطلب: ${p.requestDate || '-'}`);
                 if (p.deadlineDate) {
                     lines.push(`• آخر موعد للتسعير: ${p.deadlineDate}`);
@@ -2072,7 +2211,7 @@
                     lines.push('  - حسب المواصفات المرفقة');
                 }
                 lines.push('');
-                lines.push('• المواصفات والتفاصيل الفنية:');
+                lines.push('• المواصفات والتفاصيل الفنية والملاحظات:');
                 lines.push(p.specifications);
                 lines.push('');
                 if (p.selectedAttachments && p.selectedAttachments.length > 0) {
@@ -2152,6 +2291,7 @@
                             <div style="font-size:13px; color:#334155;">
                                 <strong>الموقع:</strong> ${escapeHtml(p.locationArea)} ${p.locationDetails ? ' - ' + escapeHtml(p.locationDetails) : ''} &nbsp;|&nbsp;
                                 <strong>مُرسل الطلب:</strong> ${escapeHtml(p.senderName)}
+                                ${p.receivedFromName ? ` &nbsp;|&nbsp; <strong>مستلم من:</strong> ${escapeHtml(p.receivedFromName)}` : ''}
                                 ${p.deadlineDate ? ` &nbsp;|&nbsp; <strong>آخر موعد:</strong> ${escapeHtml(p.deadlineDate)}` : ''}
                             </div>
                         </div>
@@ -2164,7 +2304,7 @@
                         </div>
 
                         <div style="margin-bottom:14px;">
-                            <h3 style="margin:0 0 8px 0; font-size:14px; color:#0284c7;">المواصفات والتفاصيل الفنية:</h3>
+                            <h3 style="margin:0 0 8px 0; font-size:14px; color:#0284c7;">المواصفات والتفاصيل الفنية والملاحظات:</h3>
                             <div style="font-size:13px; line-height:1.8; white-space:pre-wrap; border:1px solid #cbd5e1; padding:12px; border-radius:8px;">${escapeHtml(p.specifications)}</div>
                         </div>
 
@@ -2251,34 +2391,95 @@
                 updateProgress();
             });
 
-            $('senderName').addEventListener('input', (e) => {
-                state.senderName = e.target.value;
+            /* إضافة اسم مسؤول جديد واختياره مباشرة */
+            $('btnAddNewSender').addEventListener('click', () => {
+                const nameVal = $('newSenderInput').value.trim();
+                if (!nameVal) {
+                    showToast('⚠️ اكتب اسم المسؤول أولاً', 'warning');
+                    $('newSenderInput').focus();
+                    return;
+                }
+                if (!availableSenders.includes(nameVal)) {
+                    availableSenders.push(nameVal);
+                    saveSendersList(availableSenders);
+                }
+                state.senderName = nameVal;
+                $('newSenderInput').value = '';
                 markUnsaved();
+                renderSenderOptions();
                 updateProgress();
+                showToast(`✅ تم إضافة واختيار: ${nameVal}`, 'success');
             });
 
-            $('btnAddCustomSender').addEventListener('click', () => {
-                const val = $('customSenderInput').value.trim();
-                if (!val) return;
-                saveCustomSenderToStorage(val);
-                state.customSenders = getSavedCustomSenders();
-                if (!state.selectedSenders.includes(val)) {
-                    state.selectedSenders.push(val);
+            /* إضافة اسم في خانة "منو أرسلي هذا المشروع" */
+            $('btnAddCustomFrom').addEventListener('click', () => {
+                const fromVal = $('customFromNameInput').value.trim();
+                if (!fromVal) {
+                    showToast('⚠️ اكتب اسم الشخص المرسل أولاً', 'warning');
+                    $('customFromNameInput').focus();
+                    return;
                 }
-                state.senderName = state.selectedSenders.join('، ');
-                $('senderName').value = state.senderName;
-                $('customSenderInput').value = '';
+                if (!availableFromNames.includes(fromVal)) {
+                    availableFromNames.push(fromVal);
+                    saveFromNamesList(availableFromNames);
+                }
+                state.receivedFromName = fromVal;
                 markUnsaved();
-                renderSendersChips();
-                updateProgress();
-                showToast('✅ تم إضافة اسم المسؤول للقائمة واختياره', 'success');
+                renderProjectFromOptions();
+                showToast(`✅ تم تحديد المرسل: ${fromVal}`, 'success');
             });
 
-            $('customSenderInput').addEventListener('keydown', (e) => {
-                if (e.key === 'Enter') {
-                    e.preventDefault();
-                    $('btnAddCustomSender').click();
+            $('customFromNameInput').addEventListener('input', (e) => {
+                state.receivedFromName = e.target.value;
+                markUnsaved();
+                renderProjectFromOptions();
+            });
+
+            /* زر استيراد واتساب: يضع "تم استلام هذا المشروع من ( )" تلقائياً في الملاحظات */
+            $('btnImportWhatsapp').addEventListener('click', async () => {
+                const typedFrom = $('customFromNameInput').value.trim();
+                const personName = typedFrom || state.receivedFromName.trim() || 'غير محدد';
+                if (typedFrom && !availableFromNames.includes(typedFrom)) {
+                    availableFromNames.push(typedFrom);
+                    saveFromNamesList(availableFromNames);
+                    state.receivedFromName = typedFrom;
+                    renderProjectFromOptions();
                 }
+
+                const receivedSentence = `تم استلام هذا المشروع من ( ${personName} )`;
+                let clipText = '';
+
+                if (navigator.clipboard && navigator.clipboard.readText) {
+                    try {
+                        const rawClip = await navigator.clipboard.readText();
+                        if (rawClip && rawClip.trim() && !rawClip.includes('[ALRAI_SYNC:')) {
+                            clipText = rawClip.trim();
+                        }
+                    } catch (err) {
+                        // في حال عدم توفر صلاحية قراءة الحافظة نكمل مباشرة
+                    }
+                }
+
+                const currentSpecs = $('specificationsText').value.trim();
+                const cleanExisting = currentSpecs
+                    .split('\n')
+                    .filter(line => !line.trim().startsWith('تم استلام هذا المشروع من ('))
+                    .join('\n')
+                    .trim();
+
+                let combined = receivedSentence;
+                if (clipText) {
+                    combined += `\n\nنص رسالة الواتساب:\n${clipText}`;
+                }
+                if (cleanExisting) {
+                    combined += `\n\n${cleanExisting}`;
+                }
+
+                state.specifications = combined;
+                $('specificationsText').value = combined;
+                markUnsaved();
+                updateProgress();
+                showToast(`💬 تم إضافة: ${receivedSentence}`, 'success');
             });
 
             $('requestDate').addEventListener('change', (e) => {
@@ -2395,7 +2596,7 @@
                 if (currentViewedProject) handleCopyReport(currentViewedProject);
             });
 
-            /* أزرار الهيدر والسجل */
+            /* أزرار الهيدر والسجل والمظهر */
             $('btnNewProject').addEventListener('click', resetToNewProject);
 
             $('btnCancelEdit').addEventListener('click', resetToNewProject);
@@ -2418,10 +2619,11 @@
             $('btnToggleTheme').addEventListener('click', () => {
                 const html = document.documentElement;
                 html.classList.toggle('dark');
-                $('btnToggleTheme').textContent = html.classList.contains('dark') ? '☀️' : '🌙';
+                const isDark = html.classList.contains('dark');
+                $('btnToggleTheme').textContent = isDark ? '☀️' : '🌙';
             });
 
-            /* التهيئة الأولية */
+            /* التهيئة الأولية (الصفحة تبدأ باللون الأبيض الفاتح افتراضياً) */
             updateHistoryBadge();
             syncInputsFromState();
         })();
