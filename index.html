@@ -409,7 +409,7 @@
             color: #fff;
         }
 
-        /* القائمة المنسدلة للمناطق */
+        /* القائمة المنسدلة للمناطق والأسماء */
         .area-dropdown {
             position: absolute;
             top: calc(100% + 4px);
@@ -668,6 +668,57 @@
             background: rgba(14, 165, 233, 0.3);
         }
 
+        .export-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        @media (min-width: 600px) {
+            .export-grid {
+                grid-template-columns: 1fr 1fr 1fr;
+            }
+        }
+
+        .btn-export {
+            min-height: 48px;
+            padding: 10px 14px;
+            border-radius: 14px;
+            border: none;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 900;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+
+        .btn-export.locked {
+            opacity: 0.4;
+            filter: grayscale(70%);
+            cursor: not-allowed;
+        }
+
+        .btn-email {
+            background: #0078d4;
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(0, 120, 212, 0.35);
+        }
+
+        .btn-pdf {
+            background: #0ea5e9;
+            color: #fff;
+        }
+
+        .btn-copy {
+            background: rgba(255, 255, 255, 0.14);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
         /* =========================================================
            صفحة / واجهة عرض الفاتورة الاحترافية (Invoice / Project View)
            ========================================================= */
@@ -809,6 +860,12 @@
             .invoice-grid-meta {
                 grid-template-columns: 1fr 1fr;
             }
+        }
+
+        .invoice-meta-item {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
         }
 
         .invoice-meta-label {
@@ -1143,25 +1200,19 @@
             </div>
 
             <div class="grid-2">
-                <div class="field-group">
-                    <label class="field-label" for="senderName1">المسؤول / مُرسل الطلب (1) <span class="req">*</span></label>
-                    <select id="senderName1" class="input-control"></select>
+                <div class="field-group" id="senderFieldWrapper">
+                    <label class="field-label" for="senderName">اسم المسؤول / مُرسل الطلب <span class="req">*</span></label>
+                    <div class="inline-add-row">
+                        <input type="text" id="senderName" class="input-control" placeholder="اختر من القائمة أو اكتب اسماً جديداً..." autocomplete="off">
+                        <button type="button" id="btnShowAllSenders" class="btn-solid" style="background:#334155;">القائمة ▼</button>
+                    </div>
+                    <div id="senderDropdown" class="area-dropdown hidden"></div>
                 </div>
 
                 <div class="field-group">
-                    <label class="field-label" for="senderName2">المسؤول / مُرسل الطلب (2) <span class="req">*</span></label>
-                    <select id="senderName2" class="input-control"></select>
+                    <label class="field-label" for="requestDate">تاريخ إرسال الطلب</label>
+                    <input type="date" id="requestDate" class="input-control num-en">
                 </div>
-            </div>
-
-            <div class="inline-add-row">
-                <input type="text" id="customSenderInput" class="input-control" placeholder="إضافة اسم مسؤول جديد للقائمة...">
-                <button type="button" id="btnAddCustomSender" class="btn-solid">+ إضافة اسم</button>
-            </div>
-
-            <div class="field-group">
-                <label class="field-label" for="requestDate">تاريخ إرسال الطلب</label>
-                <input type="date" id="requestDate" class="input-control num-en">
             </div>
         </section>
 
@@ -1285,7 +1336,6 @@
             'use strict';
 
             const STORAGE_KEY = 'alrai_pricing_requests_v2';
-            const SENDERS_STORAGE_KEY = 'alrai_custom_senders_v1';
 
             const DEFAULT_SENDERS = [
                 "م.أمير",
@@ -1351,9 +1401,6 @@
                 projectName: "",
                 companyName: "",
                 isUrgent: false,
-                senderName1: "",
-                senderName2: "",
-                senderNamesList: [],
                 senderName: "",
                 requestDate: new Date().toISOString().split('T')[0],
                 locationArea: "",
@@ -1390,85 +1437,6 @@
                     el.style.transition = 'opacity 0.25s';
                     setTimeout(() => el.remove(), 250);
                 }, 2800);
-            }
-
-            function getCustomSenders() {
-                try {
-                    const raw = localStorage.getItem(SENDERS_STORAGE_KEY);
-                    const parsed = raw ? JSON.parse(raw) : [];
-                    return Array.isArray(parsed) ? parsed.filter(n => n && !n.includes('،') && !n.includes('/')) : [];
-                } catch (e) {
-                    return [];
-                }
-            }
-
-            function saveCustomSenders(list) {
-                const cleanList = (Array.isArray(list) ? list : [])
-                    .map(n => (n || '').trim())
-                    .filter(n => n && !n.includes('،') && !n.includes('/'));
-                localStorage.setItem(SENDERS_STORAGE_KEY, JSON.stringify(cleanList));
-            }
-
-            function getAllSendersList() {
-                const custom = getCustomSenders();
-                const merged = [...DEFAULT_SENDERS];
-                custom.forEach(name => {
-                    if (name && !merged.includes(name)) {
-                        merged.push(name);
-                    }
-                });
-                if (state.senderName1 && !merged.includes(state.senderName1)) merged.push(state.senderName1);
-                if (state.senderName2 && !merged.includes(state.senderName2)) merged.push(state.senderName2);
-                return merged;
-            }
-
-            function renderSenderSelects() {
-                const allSenders = getAllSendersList();
-                const s1 = $('senderName1');
-                const s2 = $('senderName2');
-
-                const buildOptions = (selectedVal, placeholderText) => {
-                    let html = `<option value="">${placeholderText}</option>`;
-                    allSenders.forEach(name => {
-                        const sel = (name === selectedVal) ? 'selected' : '';
-                        html += `<option value="${escapeAttr(name)}" ${sel}>${escapeHtml(name)}</option>`;
-                    });
-                    return html;
-                };
-
-                s1.innerHTML = buildOptions(state.senderName1, '-- اختر الاسم الأول --');
-                s2.innerHTML = buildOptions(state.senderName2, '-- اختر الاسم الثاني --');
-            }
-
-            function getIndividualManagers(p) {
-                const src = p || state;
-                const list = [];
-                const pushClean = (val) => {
-                    if (!val) return;
-                    String(val)
-                        .split(/[،,/|]+/)
-                        .map(s => s.trim())
-                        .filter(Boolean)
-                        .forEach(name => {
-                            if (!list.includes(name)) list.push(name);
-                        });
-                };
-
-                if (Array.isArray(src.senderNamesList)) {
-                    src.senderNamesList.forEach(pushClean);
-                }
-                pushClean(src.senderName1);
-                pushClean(src.senderName2);
-                if (list.length === 0) {
-                    pushClean(src.senderName);
-                }
-                return list;
-            }
-
-            function syncCombinedSenderName() {
-                const uniqueList = getIndividualManagers(state);
-                state.senderNamesList = uniqueList;
-                state.senderName = uniqueList.join(' - ');
             }
 
             function getHistoryList() {
@@ -1534,14 +1502,13 @@
 
             function updateProgress() {
                 let score = 0;
-                const total = 7;
+                const total = 6;
                 if (state.projectName.trim()) score++;
                 if (state.companyName.trim()) score++;
-                if (state.senderName1.trim() && state.senderName2.trim()) score++;
+                if (state.senderName.trim()) score++;
                 if (state.locationArea.trim()) score++;
                 if (state.selectedWorkTypes.length > 0) score++;
                 if (state.specifications.trim()) score++;
-                if (state.contacts.some(c => c.name.trim() && c.phone.trim())) score++;
 
                 const pct = Math.round((score / total) * 100);
                 $('progressPercent').textContent = pct + '%';
@@ -1640,7 +1607,7 @@
                     card.className = 'contact-card';
                     card.innerHTML = `
                         <div class="contact-card-top">
-                            <span>جهة التواصل رقم (${idx + 1}) <span class="req">*</span></span>
+                            <span>جهة التواصل رقم (${idx + 1})</span>
                             ${state.contacts.length > 1 ? `<button type="button" class="btn-danger-sm" data-del-idx="${idx}">حذف</button>` : ''}
                         </div>
                         <div class="grid-2">
@@ -1656,7 +1623,6 @@
                         const i = Number(e.target.dataset.idx);
                         state.contacts[i].name = e.target.value;
                         markUnsaved();
-                        updateProgress();
                     });
                 });
 
@@ -1665,7 +1631,6 @@
                         const i = Number(e.target.dataset.idx);
                         state.contacts[i].phone = e.target.value;
                         markUnsaved();
-                        updateProgress();
                     });
                 });
 
@@ -1675,9 +1640,38 @@
                         state.contacts.splice(i, 1);
                         markUnsaved();
                         renderContacts();
-                        updateProgress();
                     });
                 });
+            }
+
+            function renderSenderDropdown(filterText = '') {
+                const dd = $('senderDropdown');
+                const q = filterText.trim();
+                const filtered = q
+                    ? DEFAULT_SENDERS.filter(s => s.includes(q))
+                    : DEFAULT_SENDERS;
+
+                if (filtered.length === 0) {
+                    dd.classList.add('hidden');
+                    return;
+                }
+
+                dd.innerHTML = '';
+                filtered.forEach(sender => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'area-item';
+                    btn.textContent = sender;
+                    btn.addEventListener('click', () => {
+                        state.senderName = sender;
+                        $('senderName').value = sender;
+                        dd.classList.add('hidden');
+                        markUnsaved();
+                        updateProgress();
+                    });
+                    dd.appendChild(btn);
+                });
+                dd.classList.remove('hidden');
             }
 
             function renderAreaDropdown(filterText = '') {
@@ -1726,7 +1720,7 @@
             function syncInputsFromState() {
                 $('projectName').value = state.projectName;
                 $('companyName').value = state.companyName;
-                renderSenderSelects();
+                $('senderName').value = state.senderName;
                 $('requestDate').value = state.requestDate;
                 $('locationSearch').value = state.locationArea;
                 $('locationDetails').value = state.locationDetails;
@@ -1762,9 +1756,6 @@
                     projectName: "",
                     companyName: "",
                     isUrgent: false,
-                    senderName1: "",
-                    senderName2: "",
-                    senderNamesList: [],
                     senderName: "",
                     requestDate: new Date().toISOString().split('T')[0],
                     locationArea: "",
@@ -1825,11 +1816,6 @@
                     ? projectObj.selectedAttachments.map(a => `<span class="invoice-tag" style="background:rgba(16,185,129,0.14); border-color:rgba(16,185,129,0.35); color:#34d399;">📎 ${escapeHtml(a)}</span>`).join('')
                     : `<span style="color:var(--text-muted); font-size:13px;">لا توجد مرفقات محددة</span>`;
 
-                const managersList = getIndividualManagers(projectObj);
-                const senderTagsHtml = managersList.length > 0
-                    ? managersList.map(s => `<span class="invoice-tag">${escapeHtml(s)}</span>`).join(' ')
-                    : escapeHtml(projectObj.senderName);
-
                 $('invoiceCardContent').innerHTML = `
                     <!-- هيدر الفاتورة الداخلي -->
                     <div class="invoice-header-row">
@@ -1855,8 +1841,8 @@
                     <!-- تفاصيل الجدول الإداري -->
                     <div class="invoice-grid-meta">
                         <div style="background:var(--bg-input); border:1px solid var(--border-color); border-radius:12px; padding:12px;">
-                            <div class="invoice-meta-label">المسؤولون / مُرسلو الطلب</div>
-                            <div class="invoice-meta-val" style="margin-top:4px; display:flex; flex-wrap:wrap; gap:6px;">${senderTagsHtml}</div>
+                            <div class="invoice-meta-label">اسم المسؤول / المُرسل</div>
+                            <div class="invoice-meta-val">${escapeHtml(projectObj.senderName)}</div>
                         </div>
                         <div style="background:var(--bg-input); border:1px solid var(--border-color); border-radius:12px; padding:12px;">
                             <div class="invoice-meta-label">تاريخ إرسال الطلب</div>
@@ -1910,20 +1896,13 @@
             }
 
             function loadProjectIntoEditor(projectObj) {
-                const managers = getIndividualManagers(projectObj);
-                const s1 = managers[0] || "";
-                const s2 = managers[1] || managers[0] || "";
-
                 state = {
                     editingId: projectObj.id,
                     isSaved: true,
                     projectName: projectObj.projectName || "",
                     companyName: projectObj.companyName || "",
                     isUrgent: Boolean(projectObj.isUrgent),
-                    senderName1: s1,
-                    senderName2: s2,
-                    senderNamesList: [],
-                    senderName: "",
+                    senderName: projectObj.senderName || "",
                     requestDate: projectObj.requestDate || new Date().toISOString().split('T')[0],
                     locationArea: projectObj.locationArea || "",
                     locationDetails: projectObj.locationDetails || "",
@@ -1939,7 +1918,6 @@
                     deadlineDate: projectObj.deadlineDate || ""
                 };
 
-                syncCombinedSenderName();
                 currentViewedProject = projectObj;
                 showFormView();
                 syncInputsFromState();
@@ -1958,14 +1936,9 @@
                     $('companyName').focus();
                     return null;
                 }
-                if (!state.senderName1.trim()) {
-                    showToast('⚠️ يرجى اختيار اسم المسؤول / مُرسل الطلب (1)', 'error');
-                    $('senderName1').focus();
-                    return null;
-                }
-                if (!state.senderName2.trim()) {
-                    showToast('⚠️ يرجى اختيار اسم المسؤول / مُرسل الطلب (2)', 'error');
-                    $('senderName2').focus();
+                if (!state.senderName.trim()) {
+                    showToast('⚠️ يرجى إدخال اسم المسؤول / مُرسل الطلب', 'error');
+                    $('senderName').focus();
                     return null;
                 }
                 if (!state.locationArea.trim()) {
@@ -1979,22 +1952,18 @@
                     return null;
                 }
 
-                // التحقق الإلزامي من أشخاص التواصل وأرقام الهواتف
-                const hasCompleteContact = state.contacts.some(c => c.name.trim() && c.phone.trim());
-                if (!hasCompleteContact) {
-                    showToast('⚠️ يرجى تعبئة اسم شخص التواصل ورقم الهاتف (ضروري جداً)', 'error');
-                    const firstContact = state.contacts[0];
-                    if (firstContact && !firstContact.name.trim()) {
-                        const nameInp = document.querySelector('.contact-name-inp[data-idx="0"]');
-                        if (nameInp) nameInp.focus();
-                    } else {
-                        const phoneInp = document.querySelector('.contact-phone-inp[data-idx="0"]');
-                        if (phoneInp) phoneInp.focus();
+                const hasValidContact = state.contacts.some(c => c.name.trim() !== '' && c.phone.trim() !== '');
+                if (!hasValidContact) {
+                    showToast('⚠️ يرجى إدخال اسم جهة التواصل ورقم الهاتف قبل الحفظ', 'error');
+                    const firstEmptyName = document.querySelector('.contact-name-inp');
+                    const firstEmptyPhone = document.querySelector('.contact-phone-inp');
+                    if (firstEmptyName && !firstEmptyName.value.trim()) {
+                        firstEmptyName.focus();
+                    } else if (firstEmptyPhone) {
+                        firstEmptyPhone.focus();
                     }
                     return null;
                 }
-
-                syncCombinedSenderName();
 
                 const list = getHistoryList();
                 const nowIso = new Date().toISOString();
@@ -2006,9 +1975,6 @@
                     projectName: state.projectName.trim(),
                     companyName: state.companyName.trim(),
                     isUrgent: state.isUrgent,
-                    senderName1: state.senderName1.trim(),
-                    senderName2: state.senderName2.trim(),
-                    senderNamesList: [...state.senderNamesList],
                     senderName: state.senderName.trim(),
                     requestDate: state.requestDate,
                     locationArea: state.locationArea.trim(),
@@ -2042,19 +2008,16 @@
             }
 
             /* =========================================================
-               تشفير بيانات الطلب بدقة بحيث يصل كل مسؤول كعنصر مستقل
+               تشفير بيانات الطلب بدقة وموثوقية لربطها بنظام إدارة المشاريع
                ========================================================= */
             function encodeSyncPayload(p) {
                 try {
-                    const separateManagers = getIndividualManagers(p);
-
                     const syncData = {
-                        v: 3,
+                        v: 1,
                         pn: (p.projectName || '').trim(),
                         cn: (p.companyName || '').trim(),
                         ur: Boolean(p.isUrgent),
-                        sn: separateManagers,
-                        managers: separateManagers,
+                        sn: (p.senderName || '').trim(),
                         rd: (p.requestDate || '').trim(),
                         la: (p.locationArea || '').trim(),
                         ld: (p.locationDetails || '').trim(),
@@ -2082,7 +2045,6 @@
 
             function buildPlainTextReport(proj) {
                 const p = proj || state;
-                const managers = getIndividualManagers(p);
                 const lines = [];
                 lines.push('====================================');
                 lines.push('شركة الراي الهندسية لتشييد وتشطيب المباني');
@@ -2093,13 +2055,7 @@
                 }
                 lines.push(`• اسم المشروع: ${p.projectName}`);
                 lines.push(`• اسم الشركة: ${p.companyName}`);
-                if (managers.length > 0) {
-                    managers.forEach(m => {
-                        lines.push(`• مسؤول المشروع: ${m}`);
-                    });
-                } else if (p.senderName) {
-                    lines.push(`• مسؤول المشروع: ${p.senderName}`);
-                }
+                lines.push(`• مُرسل الطلب: ${p.senderName}`);
                 lines.push(`• تاريخ الطلب: ${p.requestDate || '-'}`);
                 if (p.deadlineDate) {
                     lines.push(`• آخر موعد للتسعير: ${p.deadlineDate}`);
@@ -2172,7 +2128,6 @@
 
             function handlePrintPdf(proj) {
                 const p = proj || state;
-                const managers = getIndividualManagers(p);
                 const container = $('printReportContainer');
                 const validContacts = (p.contacts || []).filter(c => c.name || c.phone);
 
@@ -2196,7 +2151,7 @@
                             <div style="font-size:14px; font-weight:800; color:#0369a1; margin-bottom:6px;">الشركة / الجهة: ${escapeHtml(p.companyName)}</div>
                             <div style="font-size:13px; color:#334155;">
                                 <strong>الموقع:</strong> ${escapeHtml(p.locationArea)} ${p.locationDetails ? ' - ' + escapeHtml(p.locationDetails) : ''} &nbsp;|&nbsp;
-                                <strong>المسؤولون:</strong> ${escapeHtml(managers.join(' ، ') || p.senderName)}
+                                <strong>مُرسل الطلب:</strong> ${escapeHtml(p.senderName)}
                                 ${p.deadlineDate ? ` &nbsp;|&nbsp; <strong>آخر موعد:</strong> ${escapeHtml(p.deadlineDate)}` : ''}
                             </div>
                         </div>
@@ -2296,47 +2251,24 @@
                 updateProgress();
             });
 
-            $('senderName1').addEventListener('change', (e) => {
-                state.senderName1 = e.target.value;
-                syncCombinedSenderName();
+            $('senderName').addEventListener('input', (e) => {
+                state.senderName = e.target.value;
                 markUnsaved();
                 updateProgress();
+                renderSenderDropdown(e.target.value);
             });
 
-            $('senderName2').addEventListener('change', (e) => {
-                state.senderName2 = e.target.value;
-                syncCombinedSenderName();
-                markUnsaved();
-                updateProgress();
+            $('senderName').addEventListener('focus', (e) => {
+                renderSenderDropdown(e.target.value);
             });
 
-            $('btnAddCustomSender').addEventListener('click', () => {
-                const newName = $('customSenderInput').value.trim();
-                if (!newName) return;
-
-                const cleanSingleName = newName.replace(/[،,/|]+/g, ' ').trim();
-                if (!cleanSingleName) return;
-
-                const customList = getCustomSenders();
-                if (!DEFAULT_SENDERS.includes(cleanSingleName) && !customList.includes(cleanSingleName)) {
-                    customList.push(cleanSingleName);
-                    saveCustomSenders(customList);
-                }
-
-                if (!state.senderName1) {
-                    state.senderName1 = cleanSingleName;
-                } else if (!state.senderName2) {
-                    state.senderName2 = cleanSingleName;
+            $('btnShowAllSenders').addEventListener('click', () => {
+                const dd = $('senderDropdown');
+                if (dd.classList.contains('hidden')) {
+                    renderSenderDropdown('');
                 } else {
-                    state.senderName1 = cleanSingleName;
+                    dd.classList.add('hidden');
                 }
-
-                syncCombinedSenderName();
-                $('customSenderInput').value = '';
-                renderSenderSelects();
-                markUnsaved();
-                updateProgress();
-                showToast(`✅ تم إضافة "${cleanSingleName}" إلى قائمة المسؤولين`, 'success');
             });
 
             $('requestDate').addEventListener('change', (e) => {
@@ -2373,6 +2305,9 @@
             document.addEventListener('click', (e) => {
                 if (!$('areaFieldWrapper').contains(e.target)) {
                     $('areaDropdown').classList.add('hidden');
+                }
+                if (!$('senderFieldWrapper').contains(e.target)) {
+                    $('senderDropdown').classList.add('hidden');
                 }
             });
 
