@@ -4,14 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="format-detection" content="telephone=no">
     <title>شركة الراي الهندسية | نموذج طلب تسعير مشروع</title>
     <link rel="icon" type="image/png" sizes="32x32" href="logo.png">
-    <link rel="icon" type="image/png" sizes="192x192" href="logo.png">
     <link rel="apple-touch-icon" sizes="180x180" href="logo.png">
-    
-    <!-- خطوط جوجل -->
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
@@ -25,13 +22,8 @@
             --text-main: #0f172a;
             --text-muted: #475569;
             --primary: #0284c7;
-            --primary-dark: #0369a1;
-            --accent-amber: #f59e0b;
-            --accent-emerald: #059669;
-            --accent-rose: #e11d48;
             --shadow-card: 0 4px 20px rgba(15, 23, 42, 0.06);
         }
-
         html.dark {
             --bg-body: #020617;
             --bg-card: #0f172a;
@@ -40,1266 +32,302 @@
             --text-main: #f8fafc;
             --text-muted: #94a3b8;
             --primary: #0ea5e9;
-            --primary-dark: #0284c7;
             --shadow-card: 0 8px 30px rgba(0, 0, 0, 0.45);
         }
-
-        * {
-            box-sizing: border-box;
-            -webkit-tap-highlight-color: transparent;
-        }
-
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
         html, body {
-            margin: 0;
-            padding: 0;
+            margin: 0; padding: 0;
             font-family: 'Cairo', -apple-system, BlinkMacSystemFont, sans-serif;
-            background-color: var(--bg-body);
-            color: var(--text-main);
-            overflow-x: hidden;
-            -webkit-text-size-adjust: 100%;
-            touch-action: manipulation;
-            padding-bottom: calc(24px + env(safe-area-inset-bottom));
-            transition: background-color 0.2s ease, color 0.2s ease;
+            background-color: var(--bg-body); color: var(--text-main);
+            overflow-x: hidden; padding-bottom: calc(24px + env(safe-area-inset-bottom));
         }
-
-        .num-en {
-            font-family: 'JetBrains Mono', monospace;
-            direction: ltr;
-            display: inline-block;
-        }
-
-        /* الهيدر العلوي */
+        .num-en { font-family: 'JetBrains Mono', monospace; direction: ltr; display: inline-block; }
         .app-header {
-            position: sticky;
-            top: 0;
-            z-index: 50;
-            background: rgba(255, 255, 255, 0.96);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border-bottom: 1px solid var(--border-color);
-            padding-top: env(safe-area-inset-top);
-            color: #0f172a;
+            position: sticky; top: 0; z-index: 50;
+            background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border-color); padding-top: env(safe-area-inset-top);
         }
-
-        html.dark .app-header {
-            background: rgba(15, 23, 42, 0.94);
-            color: #fff;
-        }
-
+        html.dark .app-header { background: rgba(15, 23, 42, 0.94); color: #fff; }
         .header-inner {
-            max-width: 780px;
-            margin: 0 auto;
-            padding: 12px 16px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            flex-wrap: wrap;
+            max-width: 780px; margin: 0 auto; padding: 12px 16px;
+            display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
         }
-
-        .brand-box {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            min-width: 0;
-        }
-
+        .brand-box { display: flex; align-items: center; gap: 10px; }
         .brand-logo {
-            width: 42px;
-            height: 42px;
-            border-radius: 12px;
+            width: 42px; height: 42px; border-radius: 12px;
             background: linear-gradient(135deg, #0ea5e9, #1d4ed8);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #fff;
-            font-weight: 900;
-            font-size: 18px;
-            flex-shrink: 0;
-            box-shadow: 0 4px 12px rgba(14, 165, 233, 0.35);
+            display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 900;
         }
-
-        .brand-title {
-            font-size: 14px;
-            font-weight: 900;
-            margin: 0;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .brand-sub {
-            font-size: 11px;
-            font-weight: 700;
-            color: #0284c7;
-            margin: 2px 0 0 0;
-        }
-
-        html.dark .brand-sub {
-            color: #38bdf8;
-        }
-
-        .header-actions {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-shrink: 0;
-        }
-
+        .brand-title { font-size: 14px; font-weight: 900; margin: 0; }
+        .brand-sub { font-size: 11px; font-weight: 700; color: #0284c7; margin: 2px 0 0 0; }
+        .header-actions { display: flex; align-items: center; gap: 8px; }
         .icon-btn {
-            height: 38px;
-            padding: 0 12px;
-            border-radius: 10px;
-            border: 1px solid var(--border-color);
-            background: var(--bg-input);
-            color: var(--text-main);
-            font-family: inherit;
-            font-size: 12px;
-            font-weight: 800;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            transition: transform 0.15s, background 0.2s;
+            height: 38px; padding: 0 12px; border-radius: 10px;
+            border: 1px solid var(--border-color); background: var(--bg-input); color: var(--text-main);
+            font-family: inherit; font-size: 12px; font-weight: 800; cursor: pointer;
+            display: inline-flex; align-items: center; gap: 6px;
         }
-
-        .icon-btn:active {
-            transform: scale(0.96);
-        }
-
-        /* زر مشروع جديد الاحترافي في الهيدر */
         .btn-new-project {
-            height: 42px;
-            padding: 0 16px;
-            border-radius: 12px;
-            border: none;
-            background: linear-gradient(135deg, #0284c7, #0ea5e9);
-            color: #ffffff;
-            font-family: inherit;
-            font-size: 13px;
-            font-weight: 900;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 7px;
-            box-shadow: 0 4px 14px rgba(14, 165, 233, 0.35);
-            transition: all 0.2s ease;
+            height: 42px; padding: 0 16px; border-radius: 12px; border: none;
+            background: linear-gradient(135deg, #0284c7, #0ea5e9); color: #fff;
+            font-family: inherit; font-size: 13px; font-weight: 900; cursor: pointer;
         }
-
-        .btn-new-project:hover {
-            filter: brightness(1.06);
-        }
-
-        .btn-new-project:active {
-            transform: scale(0.96);
-        }
-
         .history-badge-count {
-            background: var(--primary);
-            color: #fff;
-            font-size: 11px;
-            font-weight: 900;
-            padding: 1px 6px;
-            border-radius: 99px;
-            font-family: 'JetBrains Mono', monospace;
+            background: var(--primary); color: #fff; font-size: 11px; font-weight: 900;
+            padding: 1px 6px; border-radius: 99px; font-family: 'JetBrains Mono', monospace;
         }
-
-        /* الحاوية الرئيسية */
-        .container {
-            max-width: 780px;
-            margin: 0 auto;
-            padding: 16px 14px;
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
+        .container, .project-view-page {
+            max-width: 780px; margin: 0 auto; padding: 16px 14px 40px;
+            display: flex; flex-direction: column; gap: 16px;
         }
-
-        /* شارة وضع التعديل النشط */
         .edit-mode-banner {
-            background: rgba(245, 158, 11, 0.12);
-            border: 1.5px solid #f59e0b;
-            border-radius: 14px;
-            padding: 10px 14px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            font-size: 13px;
-            font-weight: 800;
-            color: #b45309;
+            background: rgba(245, 158, 11, 0.14); border: 1.5px solid #f59e0b; border-radius: 14px;
+            padding: 10px 14px; display: flex; align-items: center; justify-content: space-between;
+            font-size: 13px; font-weight: 800; color: #b45309;
         }
-
-        html.dark .edit-mode-banner {
-            color: #fbbf24;
-            background: rgba(245, 158, 11, 0.15);
+        .progress-bar-card, .card, .invoice-card, .view-top-bar {
+            background: var(--bg-card); border: 1px solid var(--border-color);
+            border-radius: 20px; padding: 18px 16px; box-shadow: var(--shadow-card);
+            display: flex; flex-direction: column; gap: 14px;
         }
-
-        /* شريط التقدم */
-        .progress-bar-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 12px 16px;
-            box-shadow: var(--shadow-card);
-        }
-
-        .progress-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 12px;
-            font-weight: 800;
-            margin-bottom: 8px;
-        }
-
-        .progress-track {
-            width: 100%;
-            height: 8px;
-            background: var(--bg-input);
-            border-radius: 99px;
-            overflow: hidden;
-        }
-
-        .progress-fill {
-            height: 100%;
-            width: 0%;
-            background: linear-gradient(90deg, #0ea5e9, #10b981);
-            border-radius: 99px;
-            transition: width 0.3s ease;
-        }
-
-        /* البطاقات الهندسية */
-        .card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 20px;
-            padding: 18px 16px;
-            box-shadow: var(--shadow-card);
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-        }
-
-        .card-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            border-bottom: 1px solid var(--border-color);
-            padding-bottom: 10px;
-        }
-
-        .card-title-wrap {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
+        .progress-top { display: flex; justify-content: space-between; font-size: 12px; font-weight: 800; }
+        .progress-track { width: 100%; height: 8px; background: var(--bg-input); border-radius: 99px; overflow: hidden; }
+        .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #0ea5e9, #10b981); transition: width 0.3s; }
+        .card-header { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border-color); padding-bottom: 10px; }
+        .card-title-wrap { display: flex; align-items: center; gap: 10px; }
         .step-badge {
-            width: 28px;
-            height: 28px;
-            border-radius: 8px;
-            background: rgba(14, 165, 233, 0.15);
-            color: #0284c7;
-            font-weight: 900;
-            font-size: 13px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            width: 28px; height: 28px; border-radius: 8px; background: rgba(14, 165, 233, 0.15);
+            color: #0284c7; font-weight: 900; font-size: 13px; display: flex; align-items: center; justify-content: center;
         }
-
-        html.dark .step-badge {
-            color: #38bdf8;
-        }
-
-        .card-title {
-            font-size: 15px;
-            font-weight: 900;
-            margin: 0;
-        }
-
-        /* الحقول */
-        .field-group {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            position: relative;
-        }
-
-        .field-label {
-            font-size: 12px;
-            font-weight: 800;
-            color: var(--text-muted);
-        }
-
-        .req {
-            color: #f43f5e;
-            font-weight: 900;
-        }
-
+        .card-title { font-size: 15px; font-weight: 900; margin: 0; }
+        .field-group { display: flex; flex-direction: column; gap: 6px; position: relative; }
+        .field-label { font-size: 12px; font-weight: 800; color: var(--text-muted); }
+        .req { color: #f43f5e; font-weight: 900; }
         .input-control {
-            width: 100%;
-            padding: 12px 14px;
-            border-radius: 12px;
-            border: 1.5px solid var(--border-color);
-            background: var(--bg-input);
-            color: var(--text-main);
-            font-family: inherit;
-            font-size: 16px !important;
-            font-weight: 700;
-            outline: none;
-            transition: border-color 0.2s;
+            width: 100%; padding: 12px 14px; border-radius: 12px;
+            border: 1.5px solid var(--border-color); background: var(--bg-input); color: var(--text-main);
+            font-family: inherit; font-size: 15px; font-weight: 700; outline: none;
         }
-
-        .input-control:focus {
-            border-color: var(--primary);
+        .input-control:focus { border-color: var(--primary); }
+        .input-control.invalid { border-color: #e11d48; background: rgba(244, 63, 94, 0.06); }
+        textarea.input-control { resize: vertical; min-height: 110px; line-height: 1.7; }
+        .grid-2 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+        @media (min-width: 600px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+        .person-selector-box, .separated-names-box, .pricing-box {
+            background: var(--bg-input); border: 1.5px solid var(--border-color); border-radius: 14px;
+            padding: 12px; display: flex; flex-direction: column; gap: 10px;
         }
-
-        textarea.input-control {
-            resize: vertical;
-            min-height: 110px;
-            line-height: 1.7;
-        }
-
-        .grid-2 {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 12px;
-        }
-
-        @media (min-width: 600px) {
-            .grid-2 {
-                grid-template-columns: 1fr 1fr;
-            }
-        }
-
-        /* حاوية اختيار الاسم الثابت (شخص واحد فقط) */
-        .person-selector-box {
-            background: var(--bg-input);
-            border: 1.5px solid var(--border-color);
-            border-radius: 14px;
-            padding: 12px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
         .person-selected-preview {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            padding: 8px 12px;
-            border-radius: 10px;
-            background: var(--bg-card);
-            border: 1px dashed var(--primary);
-            font-size: 13px;
-            font-weight: 800;
+            display: flex; justify-content: space-between; padding: 8px 12px; border-radius: 10px;
+            background: var(--bg-card); border: 1px dashed var(--primary); font-size: 13px; font-weight: 800;
         }
-
-        .radio-dot {
-            width: 18px;
-            height: 18px;
-            border-radius: 99px;
-            border: 2px solid #64748b;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-
-        .select-tile.active .radio-dot {
-            border-color: #ffffff;
-            background: #ffffff;
-        }
-
-        .select-tile.active .radio-dot::after {
-            content: '';
-            width: 8px;
-            height: 8px;
-            border-radius: 99px;
-            background: #0284c7;
-        }
-
-        /* عرض الأسماء المنفصلة للمُرسلين */
-        .separated-names-box {
-            background: var(--bg-input);
-            border: 1.5px solid var(--border-color);
-            border-radius: 14px;
-            padding: 12px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .separated-chips-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .standalone-person-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 7px 12px;
-            border-radius: 11px;
-            background: var(--bg-card);
-            border: 1.5px solid var(--primary);
-            color: var(--text-main);
-            font-size: 13px;
-            font-weight: 900;
-            box-shadow: 0 2px 8px rgba(2, 132, 199, 0.12);
-        }
-
-        .standalone-remove-btn {
-            border: none;
-            background: rgba(244, 63, 94, 0.14);
-            color: #e11d48;
-            width: 20px;
-            height: 20px;
-            border-radius: 6px;
-            font-size: 11px;
-            font-weight: 900;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            line-height: 1;
-        }
-
-        /* زر الأولوية المستعجلة */
-        .urgent-toggle-btn {
-            width: 100%;
-            padding: 14px 16px;
-            border-radius: 14px;
-            border: 2px solid var(--border-color);
-            background: var(--bg-input);
-            color: var(--text-main);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            cursor: pointer;
-            font-family: inherit;
-            text-align: right;
-            transition: all 0.2s;
-        }
-
-        .urgent-toggle-btn.is-urgent {
-            border-color: #f43f5e;
-            background: rgba(244, 63, 94, 0.14);
-        }
-
-        .urgent-pill {
-            padding: 5px 12px;
-            border-radius: 99px;
-            font-size: 12px;
-            font-weight: 900;
-            background: #334155;
-            color: #e2e8f0;
-        }
-
-        .urgent-toggle-btn.is-urgent .urgent-pill {
-            background: #e11d48;
-            color: #fff;
-        }
-
-        /* القائمة المنسدلة للمناطق */
-        .area-dropdown {
-            position: absolute;
-            top: calc(100% + 4px);
-            left: 0;
-            right: 0;
-            max-height: 220px;
-            overflow-y: auto;
-            background: var(--bg-card);
-            border: 1.5px solid var(--primary);
-            border-radius: 14px;
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
-            z-index: 60;
-        }
-
-        .area-item {
-            width: 100%;
-            padding: 12px 14px;
-            border: none;
-            border-bottom: 1px solid var(--border-color);
-            background: transparent;
-            color: var(--text-main);
-            font-family: inherit;
-            font-size: 14px;
-            font-weight: 700;
-            text-align: right;
-            cursor: pointer;
-            display: block;
-        }
-
-        .area-item:last-child {
-            border-bottom: none;
-        }
-
-        .area-item:active, .area-item:hover {
-            background: var(--primary);
-            color: #fff;
-        }
-
-        /* أزرار الاختيار المربعية */
-        .chips-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
+        .chips-grid, .separated-chips-list, .invoice-tags-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
         .select-tile {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 10px 14px;
-            border-radius: 12px;
-            border: 2px solid var(--border-color);
-            background: var(--bg-input);
-            color: var(--text-main);
-            font-family: inherit;
-            font-size: 13px;
-            font-weight: 800;
-            cursor: pointer;
-            user-select: none;
-            transition: all 0.15s ease;
+            display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 12px;
+            border: 2px solid var(--border-color); background: var(--bg-input); color: var(--text-main);
+            font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer;
         }
-
-        .select-tile:active {
-            transform: scale(0.97);
+        .select-tile.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
+        .radio-dot, .check-box-visual {
+            width: 18px; height: 18px; border-radius: 6px; border: 2px solid #64748b;
+            display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 900;
         }
-
-        .select-tile.active {
-            background: #0284c7;
-            border-color: #38bdf8;
-            color: #ffffff;
-            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
+        .radio-dot { border-radius: 99px; }
+        .select-tile.active .check-box-visual, .select-tile.active .radio-dot { background: #fff; border-color: #fff; color: #0284c7; }
+        .standalone-person-badge {
+            display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 11px;
+            background: var(--bg-card); border: 1.5px solid var(--primary); font-size: 13px; font-weight: 900;
         }
-
-        .check-box-visual {
-            width: 20px;
-            height: 20px;
-            border-radius: 6px;
-            border: 2px solid #64748b;
-            background: transparent;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 13px;
-            font-weight: 900;
-            flex-shrink: 0;
+        .standalone-remove-btn {
+            border: none; background: rgba(244, 63, 94, 0.14); color: #e11d48;
+            width: 20px; height: 20px; border-radius: 6px; font-weight: 900; cursor: pointer;
         }
-
-        .select-tile.active .check-box-visual {
-            background: #ffffff;
-            border-color: #ffffff;
-            color: #0284c7;
+        .urgent-toggle-btn {
+            width: 100%; padding: 14px 16px; border-radius: 14px; border: 2px solid var(--border-color);
+            background: var(--bg-input); color: var(--text-main); display: flex; align-items: center;
+            justify-content: space-between; cursor: pointer; font-family: inherit; text-align: right;
         }
-
-        /* شبكة المرفقات */
-        .attachments-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 8px;
+        .urgent-toggle-btn.is-urgent { border-color: #f43f5e; background: rgba(244, 63, 94, 0.14); }
+        .urgent-pill { padding: 5px 12px; border-radius: 99px; font-size: 12px; font-weight: 900; background: #334155; color: #e2e8f0; }
+        .urgent-toggle-btn.is-urgent .urgent-pill { background: #e11d48; color: #fff; }
+        .area-dropdown {
+            position: absolute; top: calc(100% + 4px); left: 0; right: 0; max-height: 220px; overflow-y: auto;
+            background: var(--bg-card); border: 1.5px solid var(--primary); border-radius: 14px; z-index: 60;
         }
-
-        @media (min-width: 520px) {
-            .attachments-grid {
-                grid-template-columns: 1fr 1fr;
-            }
+        .area-item {
+            width: 100%; padding: 12px 14px; border: none; border-bottom: 1px solid var(--border-color);
+            background: transparent; color: var(--text-main); font-family: inherit; font-size: 14px; font-weight: 700; text-align: right; cursor: pointer;
         }
-
-        .attachments-grid .select-tile {
-            width: 100%;
-            justify-content: flex-start;
-            padding: 12px 14px;
-        }
-
-        /* أزرار طريقة التسعير */
-        .pricing-box {
-            padding: 14px;
-            border-radius: 14px;
-            background: rgba(14, 165, 233, 0.1);
-            border: 1.5px solid rgba(14, 165, 233, 0.35);
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        /* صف الإضافة المخصصة */
-        .inline-add-row {
-            display: flex;
-            gap: 8px;
-            align-items: stretch;
-        }
-
+        .area-item:hover { background: var(--primary); color: #fff; }
+        .attachments-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+        @media (min-width: 520px) { .attachments-grid { grid-template-columns: 1fr 1fr; } }
+        .inline-add-row { display: flex; gap: 8px; align-items: stretch; }
         .btn-solid {
-            padding: 0 16px;
-            min-height: 46px;
-            border-radius: 12px;
-            border: none;
-            background: var(--primary);
-            color: #fff;
-            font-family: inherit;
-            font-size: 13px;
-            font-weight: 900;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            flex-shrink: 0;
+            padding: 0 16px; min-height: 46px; border-radius: 12px; border: none; background: var(--primary);
+            color: #fff; font-family: inherit; font-size: 13px; font-weight: 900; cursor: pointer; flex-shrink: 0;
         }
-
-        .btn-solid:active {
-            transform: scale(0.97);
-        }
-
-        /* بطاقة جهة الاتصال */
-        .contact-card {
-            padding: 12px;
-            border-radius: 14px;
-            background: var(--bg-input);
-            border: 1px solid var(--border-color);
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .contact-card-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 11px;
-            font-weight: 800;
-            color: var(--text-muted);
-        }
-
-        .btn-danger-sm {
-            padding: 4px 10px;
-            border-radius: 8px;
-            border: none;
-            background: rgba(244, 63, 94, 0.18);
-            color: #e11d48;
-            font-family: inherit;
-            font-size: 11px;
-            font-weight: 800;
-            cursor: pointer;
-        }
-
-        /* قسم الاعتماد والحفظ والإرسال */
+        .contact-card { padding: 12px; border-radius: 14px; background: var(--bg-input); border: 1px solid var(--border-color); display: flex; flex-direction: column; gap: 8px; }
+        .contact-card-top { display: flex; justify-content: space-between; font-size: 11px; font-weight: 800; color: var(--text-muted); }
+        .btn-danger-sm { padding: 4px 10px; border-radius: 8px; border: none; background: rgba(244, 63, 94, 0.18); color: #e11d48; font-weight: 800; cursor: pointer; }
         .action-hub {
-            background: linear-gradient(145deg, #0f172a, #1e293b, #0c4a6e);
-            border: 1.5px solid #334155;
-            border-radius: 22px;
-            padding: 18px 16px;
-            color: #fff;
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+            background: linear-gradient(145deg, #0f172a, #1e293b, #0c4a6e); border-radius: 22px; padding: 18px 16px; color: #fff;
         }
-
-        .step-panel {
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            border-radius: 16px;
-            padding: 14px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
         .btn-save-main {
-            width: 100%;
-            min-height: 52px;
-            border-radius: 14px;
-            border: none;
-            background: #f59e0b;
-            color: #020617;
-            font-family: inherit;
-            font-size: 15px;
-            font-weight: 900;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            box-shadow: 0 6px 20px rgba(245, 158, 11, 0.35);
-            transition: all 0.2s;
+            width: 100%; min-height: 52px; border-radius: 14px; border: none; background: #f59e0b; color: #020617;
+            font-family: inherit; font-size: 15px; font-weight: 900; cursor: pointer;
         }
-
-        .btn-save-main.saved {
-            background: #10b981;
-            color: #022c22;
-            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.35);
-        }
-
-        .btn-save-main:active {
-            transform: scale(0.98);
-        }
-
+        .btn-save-main.saved { background: #10b981; color: #022c22; }
         .btn-view-saved {
-            width: 100%;
-            min-height: 48px;
-            border-radius: 14px;
-            border: 1.5px solid #38bdf8;
-            background: rgba(14, 165, 233, 0.18);
-            color: #e0f2fe;
-            font-family: inherit;
-            font-size: 14px;
-            font-weight: 900;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            transition: all 0.2s;
+            width: 100%; min-height: 48px; border-radius: 14px; border: 1.5px solid #38bdf8;
+            background: rgba(14, 165, 233, 0.18); color: #e0f2fe; font-family: inherit; font-size: 14px; font-weight: 900; cursor: pointer; margin-top: 10px;
         }
-
-        .btn-view-saved:hover {
-            background: rgba(14, 165, 233, 0.3);
-        }
-
-        /* =========================================================
-           صفحة / واجهة عرض الفاتورة الاحترافية (Invoice / Project View)
-           ========================================================= */
-        .project-view-page {
-            max-width: 780px;
-            margin: 0 auto;
-            padding: 16px 14px 40px;
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
-
-        .view-top-bar {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 18px;
-            padding: 12px 16px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            flex-wrap: wrap;
-            box-shadow: var(--shadow-card);
-            position: sticky;
-            top: 65px;
-            z-index: 45;
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-        }
-
-        .invoice-actions-group {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .btn-invoice-action {
-            height: 38px;
-            padding: 0 14px;
-            border-radius: 10px;
-            border: none;
-            font-family: inherit;
-            font-size: 12px;
-            font-weight: 900;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            transition: all 0.15s;
-        }
-
-        .btn-invoice-action:active {
-            transform: scale(0.96);
-        }
-
+        .view-top-bar { flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; position: sticky; top: 68px; z-index: 45; }
+        .invoice-actions-group { display: flex; gap: 8px; flex-wrap: wrap; }
+        .btn-invoice-action { height: 38px; padding: 0 14px; border-radius: 10px; border: none; font-family: inherit; font-size: 12px; font-weight: 900; cursor: pointer; }
         .btn-inv-email { background: #0078d4; color: #fff; }
         .btn-inv-pdf { background: #0ea5e9; color: #fff; }
         .btn-inv-copy { background: var(--bg-input); color: var(--text-main); border: 1px solid var(--border-color); }
-        .btn-inv-edit { background: linear-gradient(135deg, #f59e0b, #d97706); color: #020617; }
-
-        /* تصميم الفاتورة الرسمي */
-        .invoice-card {
-            background: var(--bg-card);
-            border: 1.5px solid var(--border-color);
-            border-radius: 22px;
-            padding: 24px 20px;
-            box-shadow: var(--shadow-card);
-            display: flex;
-            flex-direction: column;
-            gap: 18px;
-        }
-
-        .invoice-header-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            border-bottom: 2px dashed var(--border-color);
-            padding-bottom: 16px;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-
-        .invoice-company-info h2 {
-            margin: 0;
-            font-size: 18px;
-            font-weight: 900;
-            color: var(--primary);
-        }
-
-        .invoice-company-info p {
-            margin: 4px 0 0 0;
-            font-size: 12px;
-            font-weight: 700;
-            color: var(--text-muted);
-        }
-
-        .invoice-badge-box {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-end;
-            gap: 6px;
-        }
-
-        .invoice-status-pill {
-            padding: 5px 14px;
-            border-radius: 99px;
-            font-size: 11px;
-            font-weight: 900;
-        }
-
-        .invoice-status-pill.normal {
-            background: rgba(14, 165, 233, 0.15);
-            color: #0284c7;
-            border: 1px solid rgba(2, 132, 199, 0.35);
-        }
-
-        html.dark .invoice-status-pill.normal {
-            color: #38bdf8;
-            border-color: rgba(56, 189, 248, 0.35);
-        }
-
-        .invoice-status-pill.urgent {
-            background: rgba(244, 63, 94, 0.16);
-            color: #e11d48;
-            border: 1px solid rgba(244, 63, 94, 0.4);
-        }
-
-        .invoice-title-section {
-            background: var(--bg-input);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 16px;
-        }
-
-        .invoice-grid-meta {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 12px;
-        }
-
-        @media (min-width: 560px) {
-            .invoice-grid-meta {
-                grid-template-columns: 1fr 1fr;
-            }
-        }
-
-        .invoice-meta-item {
-            display: flex;
-            flex-direction: column;
-            gap: 3px;
-        }
-
-        .invoice-meta-label {
-            font-size: 11px;
-            font-weight: 800;
-            color: var(--text-muted);
-        }
-
-        .invoice-meta-val {
-            font-size: 14px;
-            font-weight: 900;
-            color: var(--text-main);
-            word-break: break-word;
-        }
-
-        .invoice-section-heading {
-            font-size: 13px;
-            font-weight: 900;
-            color: var(--primary);
-            margin: 0 0 8px 0;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .invoice-tags-wrap {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .invoice-tag {
-            padding: 6px 12px;
-            border-radius: 10px;
-            background: rgba(14, 165, 233, 0.12);
-            border: 1px solid rgba(14, 165, 233, 0.3);
-            color: #0284c7;
-            font-size: 12px;
-            font-weight: 800;
-        }
-
-        html.dark .invoice-tag {
-            color: #38bdf8;
-        }
-
-        .invoice-specs-content {
-            background: var(--bg-input);
-            border: 1px solid var(--border-color);
-            border-radius: 14px;
-            padding: 14px;
-            font-size: 13px;
-            font-weight: 700;
-            line-height: 1.8;
-            white-space: pre-wrap;
-        }
-
-        /* نافذة السجل (History Modal) */
-        .history-modal-backdrop {
-            position: fixed;
-            inset: 0;
-            background: rgba(2, 6, 23, 0.65);
-            backdrop-filter: blur(6px);
-            -webkit-backdrop-filter: blur(6px);
-            z-index: 120;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-        }
-
-        .history-modal-box {
-            background: var(--bg-card);
-            border: 1.5px solid var(--border-color);
-            border-radius: 22px;
-            width: 100%;
-            max-width: 620px;
-            max-height: 82vh;
-            display: flex;
-            flex-direction: column;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
-            overflow: hidden;
-        }
-
-        .history-modal-header {
-            padding: 16px 18px;
-            border-bottom: 1px solid var(--border-color);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-        }
-
-        .history-modal-body {
-            padding: 16px;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .history-item-card {
-            background: var(--bg-input);
-            border: 1px solid var(--border-color);
-            border-radius: 14px;
-            padding: 14px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .history-item-actions {
-            display: flex;
-            gap: 8px;
-            margin-top: 4px;
-            flex-wrap: wrap;
-        }
-
-        .btn-history-view {
-            flex: 1;
-            padding: 9px 12px;
-            border-radius: 10px;
-            border: none;
-            background: #059669;
-            color: #fff;
-            font-family: inherit;
-            font-size: 12px;
-            font-weight: 800;
-            cursor: pointer;
-        }
-
-        .btn-history-load {
-            flex: 1;
-            padding: 9px 12px;
-            border-radius: 10px;
-            border: none;
-            background: var(--primary);
-            color: #fff;
-            font-family: inherit;
-            font-size: 12px;
-            font-weight: 800;
-            cursor: pointer;
-        }
-
-        .btn-history-del {
-            padding: 9px 12px;
-            border-radius: 10px;
-            border: none;
-            background: rgba(244, 63, 94, 0.16);
-            color: #e11d48;
-            font-family: inherit;
-            font-size: 12px;
-            font-weight: 800;
-            cursor: pointer;
-        }
-
-        /* الإشعارات المنبثقة */
-        .toast-wrap {
-            position: fixed;
-            top: calc(68px + env(safe-area-inset-top));
-            left: 14px;
-            right: 14px;
-            z-index: 999;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 8px;
-            pointer-events: none;
-        }
-
-        .toast-msg {
-            padding: 12px 18px;
-            border-radius: 14px;
-            font-size: 13px;
-            font-weight: 800;
-            color: #fff;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
-            max-width: 440px;
-            width: 100%;
-            text-align: center;
-            animation: slideDown 0.2s ease;
-        }
-
-        @keyframes slideDown {
-            from { opacity: 0; transform: translateY(-10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .hidden {
-            display: none !important;
-        }
-
-        /* تنسيق الطباعة و PDF */
-        #printReportContainer {
-            display: none;
-        }
-
+        .btn-inv-edit { background: #f59e0b; color: #020617; }
+        .invoice-header-row { display: flex; justify-content: space-between; border-bottom: 2px dashed var(--border-color); padding-bottom: 14px; flex-wrap: wrap; gap: 10px; }
+        .invoice-grid-meta { display: grid; grid-template-columns: 1fr; gap: 12px; }
+        @media (min-width: 560px) { .invoice-grid-meta { grid-template-columns: 1fr 1fr; } }
+        .invoice-meta-label { font-size: 11px; font-weight: 800; color: var(--text-muted); }
+        .invoice-meta-val { font-size: 14px; font-weight: 900; word-break: break-word; }
+        .invoice-tag { padding: 6px 12px; border-radius: 10px; background: rgba(14, 165, 233, 0.12); color: #0284c7; font-size: 12px; font-weight: 800; }
+        .invoice-specs-content { background: var(--bg-input); border: 1px solid var(--border-color); border-radius: 14px; padding: 14px; font-size: 13px; font-weight: 700; white-space: pre-wrap; }
+        .history-modal-backdrop { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.65); z-index: 120; display: flex; align-items: center; justify-content: center; padding: 16px; }
+        .history-modal-box { background: var(--bg-card); border: 1.5px solid var(--border-color); border-radius: 22px; width: 100%; max-width: 620px; max-height: 82vh; display: flex; flex-direction: column; overflow: hidden; }
+        .history-modal-header { padding: 16px 18px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; }
+        .history-modal-body { padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+        .history-item-card { background: var(--bg-input); border: 1px solid var(--border-color); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+        .history-item-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+        .btn-history-view { flex: 1; padding: 9px; border-radius: 10px; border: none; background: #059669; color: #fff; font-weight: 800; cursor: pointer; }
+        .btn-history-load { flex: 1; padding: 9px; border-radius: 10px; border: none; background: var(--primary); color: #fff; font-weight: 800; cursor: pointer; }
+        .btn-history-del { padding: 9px 12px; border-radius: 10px; border: none; background: rgba(244, 63, 94, 0.16); color: #e11d48; font-weight: 800; cursor: pointer; }
+        .toast-wrap { position: fixed; top: 70px; left: 14px; right: 14px; z-index: 999; display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: none; }
+        .toast-msg { padding: 12px 18px; border-radius: 14px; font-size: 13px; font-weight: 800; color: #fff; max-width: 440px; width: 100%; text-align: center; }
+        .hidden { display: none !important; }
+        #printReportContainer { display: none; }
         @media print {
-            body {
-                background: #ffffff !important;
-                color: #0f172a !important;
-                padding: 0 !important;
-            }
-            .no-print {
-                display: none !important;
-            }
-            #printReportContainer {
-                display: block !important;
-                width: 100% !important;
-                padding: 10px !important;
-            }
-            @page {
-                size: A4 portrait;
-                margin: 12mm;
-            }
+            .no-print { display: none !important; }
+            #printReportContainer { display: block !important; }
         }
     </style>
 </head>
 <body>
-
     <div id="toastWrap" class="toast-wrap no-print"></div>
 
-    <!-- الهيدر -->
     <header class="app-header no-print">
         <div class="header-inner">
             <div class="brand-box">
                 <div class="brand-logo">الراي</div>
-                <div style="min-width:0;">
+                <div>
                     <h1 class="brand-title">شركة الراي الهندسية لتشييد و تشطيب المباني</h1>
-                    <p class="brand-sub">نموذج طلب تسعير مشروع • قسم الدراسات (م. أمير)</p>
+                    <p class="brand-sub">نموذج طلب تسعير مشروع • قسم التسويق</p>
                 </div>
             </div>
             <div class="header-actions">
-                <button type="button" id="btnNewProject" class="btn-new-project" title="إنشاء طلب تسعير مشروع جديد">
-                    ➕ مشروع جديد
-                </button>
-                <button type="button" id="btnOpenHistory" class="icon-btn" title="سجل الطلبات المحفوظة">
-                    📜 السجل <span id="historyCountBadge" class="history-badge-count">0</span>
-                </button>
-                <button type="button" id="btnToggleTheme" class="icon-btn" title="تغيير المظهر">🌙</button>
+                <button type="button" id="btnNewProject" class="btn-new-project">➕ مشروع جديد</button>
+                <button type="button" id="btnOpenHistory" class="icon-btn">📜 السجل <span id="historyCountBadge" class="history-badge-count">0</span></button>
+                <button type="button" id="btnToggleTheme" class="icon-btn">🌙</button>
             </div>
         </div>
     </header>
 
-    <!-- نافذة السجل (History) -->
     <div id="historyModal" class="history-modal-backdrop hidden no-print">
         <div class="history-modal-box">
             <div class="history-modal-header">
-                <div style="display:flex; align-items:center; gap:8px;">
-                    <span style="font-size:18px;">📜</span>
-                    <div>
-                        <h3 style="margin:0; font-size:15px; font-weight:900;">سجل الطلبات المحفوظة</h3>
-                        <p style="margin:2px 0 0 0; font-size:11px; color:var(--text-muted);">اختر أي مشروع لعرض تفاصيله بالكامل أو تعديله</p>
-                    </div>
-                </div>
-                <button type="button" id="btnCloseHistory" class="icon-btn" style="padding:0 10px;">✕ إغلاق</button>
+                <h3 style="margin:0; font-size:15px; font-weight:900;">سجل الطلبات المحفوظة</h3>
+                <button type="button" id="btnCloseHistory" class="icon-btn">✕ إغلاق</button>
             </div>
             <div id="historyListContainer" class="history-modal-body"></div>
         </div>
     </div>
 
-    <!-- =========================================================
-         صفحة عرض الفاتورة / تفاصيل المشروع المحفوظ
-         ========================================================= -->
     <section id="projectDetailView" class="project-view-page hidden no-print">
         <div class="view-top-bar">
-            <button type="button" id="btnBackToForm" class="icon-btn">
-                ← العودة للنموذج
-            </button>
+            <button type="button" id="btnBackToForm" class="icon-btn">← العودة للنموذج</button>
             <div class="invoice-actions-group">
-                <button type="button" id="btnViewEmail" class="btn-invoice-action btn-inv-email" title="إرسال عبر الإيميل">✉️ إيميل</button>
-                <button type="button" id="btnViewPdf" class="btn-invoice-action btn-inv-pdf" title="طباعة أو حفظ PDF">📄 PDF</button>
-                <button type="button" id="btnViewCopy" class="btn-invoice-action btn-inv-copy" title="نسخ التقرير للنص">📋 نسخ</button>
-                <button type="button" id="btnEditFromView" class="btn-invoice-action btn-inv-edit" title="تعديل البيانات">✏️ تعديل</button>
+                <button type="button" id="btnViewEmail" class="btn-invoice-action btn-inv-email">✉️ إيميل</button>
+                <button type="button" id="btnViewPdf" class="btn-invoice-action btn-inv-pdf">📄 PDF</button>
+                <button type="button" id="btnViewCopy" class="btn-invoice-action btn-inv-copy">📋 نسخ للاستيراد</button>
+                <button type="button" id="btnEditFromView" class="btn-invoice-action btn-inv-edit">✏️ تعديل</button>
             </div>
         </div>
-
         <div id="invoiceCardContent" class="invoice-card"></div>
     </section>
 
-    <!-- =========================================================
-         واجهة إدخال وتعديل البيانات (النموذج الرئيسي)
-         ========================================================= -->
     <main id="mainFormContainer" class="container no-print">
-
-        <!-- تنبيه وضع التعديل -->
         <div id="editModeBanner" class="edit-mode-banner hidden">
             <span>✏️ أنت الآن في وضع تعديل مشروع محفوظ مسبقاً</span>
-            <button type="button" id="btnCancelEdit" class="icon-btn" style="height:32px; font-size:11px;">إلغاء التعديل</button>
+            <button type="button" id="btnCancelEdit" class="icon-btn">إلغاء التعديل</button>
         </div>
 
-        <!-- شريط اكتمال البيانات -->
         <div class="progress-bar-card">
             <div class="progress-top">
                 <span>اكتمال البيانات الأساسية للطلب</span>
                 <span id="progressPercent" class="num-en" style="color:#0284c7;">0%</span>
             </div>
-            <div class="progress-track">
-                <div id="progressFill" class="progress-fill"></div>
-            </div>
+            <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
         </div>
 
-        <!-- القسم 1: البيانات الأساسية -->
         <section class="card">
             <div class="card-header">
-                <div class="card-title-wrap">
-                    <span class="step-badge num-en">1</span>
-                    <h2 class="card-title">البيانات الأساسية وأولوية المشروع</h2>
-                </div>
+                <div class="card-title-wrap"><span class="step-badge num-en">1</span><h2 class="card-title">البيانات الأساسية وأولوية المشروع</h2></div>
             </div>
-
             <div class="field-group">
                 <label class="field-label" for="projectName">اسم المشروع <span class="req">*</span></label>
                 <input type="text" id="projectName" class="input-control" placeholder="مثال: إنشاء وتشطيب مبنى إداري - قطعة 3">
             </div>
-
             <div class="field-group">
                 <label class="field-label" for="companyName">اسم الشركة / الجهة المالكة <span class="req">*</span></label>
                 <input type="text" id="companyName" class="input-control" placeholder="مثال: شركة الخليج للتجارة والمقاولات العامة">
             </div>
-
             <div class="field-group">
                 <label class="field-label">أولوية التسعير</label>
                 <button type="button" id="urgentBtn" class="urgent-toggle-btn">
                     <div>
                         <div id="urgentTitle" style="font-size:14px; font-weight:900;">مشروع عادي</div>
-                        <div id="urgentSub" style="font-size:11px; color:var(--text-muted); margin-top:2px;">اضغط هنا لتفعيل وضع المستعجل جداً</div>
+                        <div id="urgentSub" style="font-size:11px; color:var(--text-muted);">اضغط هنا لتفعيل وضع المستعجل جداً</div>
                     </div>
                     <span id="urgentPill" class="urgent-pill">عادي</span>
                 </button>
             </div>
-
-            <!-- اسم المسؤول / مرسل الطلب (اختيار شخص واحد فقط + إضافة اسم جديد) -->
             <div class="field-group">
                 <label class="field-label">اسم المسؤول / مُرسل الطلب (اختيار شخص واحد فقط) <span class="req">*</span></label>
                 <div class="person-selector-box">
                     <div class="person-selected-preview">
-                        <span style="color:var(--text-muted); font-size:12px;">الشخص المختار حالياً:</span>
-                        <span id="selectedResponsibleBadge" style="color:var(--primary); font-weight:900;">لم يتم الاختيار بعد</span>
+                        <span>الشخص المختار حالياً:</span>
+                        <span id="selectedResponsibleBadge" style="color:var(--primary);">لم يتم الاختيار بعد</span>
                     </div>
-
                     <div id="responsibleNamesGrid" class="chips-grid"></div>
-
                     <div class="inline-add-row">
                         <input type="text" id="newResponsibleNameInput" class="input-control" placeholder="إضافة اسم مسؤول جديد...">
                         <button type="button" id="btnAddResponsibleName" class="btn-solid">+ إضافة اسم</button>
                     </div>
                 </div>
             </div>
-
-            <!-- خانة مستقلة لمن أرسل هذا المشروع (أميرة / عالية / إضافة اسم جديد) مع فصل كل اسم بروحه -->
             <div class="field-group">
-                <label class="field-label">مُرسل هذا المشروع (أميرة / عالية / إضافة اسم جديد — كل اسم منفصل)</label>
+                <label class="field-label">مُرسل هذا المشروع (أميرة / عالية / إضافة اسم جديد)</label>
                 <div class="separated-names-box">
                     <div id="projectForwardersGrid" class="chips-grid"></div>
-
                     <div class="inline-add-row">
                         <input type="text" id="newForwarderNameInput" class="input-control" placeholder="اكتب اسم جديد لإضافته كاسم مستقل...">
                         <button type="button" id="btnAddForwarderName" class="btn-solid" style="background:#0d9488;">+ إضافة</button>
                     </div>
-
-                    <div>
-                        <div style="font-size:11px; font-weight:800; color:var(--text-muted); margin-bottom:6px;">
-                            الأسماء المحددة لهذا المشروع (كل اسم منفصل بذاته):
-                        </div>
-                        <div id="selectedForwardersStandaloneList" class="separated-chips-list"></div>
-                    </div>
+                    <div id="selectedForwardersStandaloneList" class="separated-chips-list"></div>
                 </div>
             </div>
-
             <div class="field-group">
                 <label class="field-label" for="requestDate">تاريخ إرسال الطلب</label>
                 <input type="date" id="requestDate" class="input-control num-en">
             </div>
         </section>
 
-        <!-- القسم 2: موقع المشروع -->
         <section class="card">
             <div class="card-header">
-                <div class="card-title-wrap">
-                    <span class="step-badge num-en">2</span>
-                    <h2 class="card-title">موقع المشروع (مناطق الكويت)</h2>
-                </div>
+                <div class="card-title-wrap"><span class="step-badge num-en">2</span><h2 class="card-title">موقع المشروع (مناطق الكويت + رابط Google Map)</h2></div>
             </div>
-
             <div class="field-group" id="areaFieldWrapper">
                 <label class="field-label" for="locationSearch">المنطقة <span class="req">*</span></label>
                 <div class="inline-add-row">
@@ -1309,70 +337,53 @@
                 <div id="areaDropdown" class="area-dropdown hidden"></div>
             </div>
 
+            <!-- استبدال الملاحظات الإضافية برابط موقع Google Maps إجباري -->
             <div class="field-group">
-                <label class="field-label" for="locationDetails">تفاصيل إضافية للموقع (قطعة / قسيمة / شارع)</label>
-                <input type="text" id="locationDetails" class="input-control" placeholder="مثال: قطعة 4 - قسيمة 112 - شارع 15">
+                <label class="field-label" for="locationMapUrl">رابط الموقع من Google Maps <span class="req">*</span></label>
+                <input type="url" id="locationMapUrl" dir="ltr" required class="input-control num-en" placeholder="https://maps.google.com/?q=... أو https://maps.app.goo.gl/...">
+                <span style="font-size:11px; color:var(--text-muted); font-weight:700;">
+                    إلزامي: انسخ رابط اللوكيشن من Google Maps مباشرة (يُرحّل تلقائياً إلى حقل اللوكيشن في إدارة المشاريع).
+                </span>
             </div>
         </section>
 
-        <!-- القسم 3: نوع الأعمال والمواصفات -->
         <section class="card">
             <div class="card-header">
-                <div class="card-title-wrap">
-                    <span class="step-badge num-en">3</span>
-                    <h2 class="card-title">نوع الأعمال والمواصفات المطلوبة</h2>
-                </div>
+                <div class="card-title-wrap"><span class="step-badge num-en">3</span><h2 class="card-title">نوع الأعمال والمواصفات المطلوبة</h2></div>
             </div>
-
             <div class="field-group">
-                <label class="field-label">اختر بنود الأعمال (اضغط لاختيار بند أو أكثر):</label>
+                <label class="field-label">اختر بنود الأعمال:</label>
                 <div id="workTypesGrid" class="chips-grid"></div>
             </div>
-
             <div class="inline-add-row">
                 <input type="text" id="customWorkInput" class="input-control" placeholder="إضافة بند عمل مخصص آخر...">
                 <button type="button" id="btnAddCustomWork" class="btn-solid">+ إضافة</button>
             </div>
-
-            <!-- خيار طريقة التسعير عند اختيار أكثر من بند -->
             <div id="pricingPreferenceBox" class="pricing-box hidden">
                 <div style="font-size:12px; font-weight:900; color:#0284c7;">طريقة عرض السعر المطلوبة للبنود:</div>
                 <div class="grid-2" id="pricingOptionsGrid"></div>
             </div>
-
             <div class="field-group">
                 <label class="field-label" for="specificationsText">المواصفات والتفاصيل الفنية المطلوبة <span class="req">*</span></label>
                 <textarea id="specificationsText" class="input-control" placeholder="اكتب كافة المواصفات، المساحات، الكميات، أو أي شروط خاصة للتسعير..."></textarea>
             </div>
-
             <div class="field-group">
-                <label class="field-label">المرفقات المتوفرة مع الطلب (اضغط لتحديد المرفقات):</label>
+                <label class="field-label">المرفقات المتوفرة مع الطلب:</label>
                 <div id="attachmentsGrid" class="attachments-grid"></div>
             </div>
         </section>
 
-        <!-- القسم 4: بيانات التواصل (إلزامية قبل الحفظ) -->
         <section class="card">
             <div class="card-header">
-                <div class="card-title-wrap">
-                    <span class="step-badge num-en">4</span>
-                    <h2 class="card-title">أشخاص التواصل وأرقام الهواتف <span class="req">*</span></h2>
-                </div>
-                <button type="button" id="btnAddContact" class="btn-solid" style="min-height:36px; padding:0 12px; background:#0d9488;">+ إضافة شخص</button>
+                <div class="card-title-wrap"><span class="step-badge num-en">4</span><h2 class="card-title">أشخاص التواصل وأرقام الهواتف <span class="req">*</span></h2></div>
+                <button type="button" id="btnAddContact" class="btn-solid" style="min-height:36px; background:#0d9488;">+ إضافة شخص</button>
             </div>
-
-            <div style="font-size:12px; font-weight:800; color:#e11d48;">
-                ⚠️ ضروري جداً: يُمنع حفظ الطلب إلا بعد تعبئة اسم شخص التواصل ورقم هاتفه.
-            </div>
-
             <div id="contactsWrapper" style="display:flex; flex-direction:column; gap:10px;"></div>
-
             <div class="grid-2">
                 <div class="field-group">
                     <label class="field-label" for="clientEmail">البريد الإلكتروني (اختياري)</label>
                     <input type="email" id="clientEmail" class="input-control num-en" placeholder="client@company.com">
                 </div>
-
                 <div class="field-group">
                     <label class="field-label" for="deadlineDate">آخر موعد لتقديم السعر (إن وجد)</label>
                     <input type="date" id="deadlineDate" class="input-control num-en">
@@ -1380,393 +391,189 @@
             </div>
         </section>
 
-        <!-- القسم 5: الحفظ الإلزامي ثم العرض والإرسال -->
         <section class="action-hub">
-            <div class="step-panel">
-                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-                    <div>
-                        <div style="font-size:15px; font-weight:900;">1. حفظ واعتماد بيانات الطلب</div>
-                        <div id="saveStatusHint" style="font-size:12px; color:#fcd34d; margin-top:3px; font-weight:700;">
-                            🔒 احفظ الطلب لعرضه فوراً كفاتورة رسمية أو إرساله
-                        </div>
-                    </div>
-                    <span id="saveStatusBadge" style="padding:4px 10px; border-radius:8px; background:rgba(245,158,11,0.2); color:#fcd34d; font-size:11px; font-weight:900; flex-shrink:0;">
-                        غير محفوظ
-                    </span>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <div>
+                    <div style="font-size:15px; font-weight:900;">1. حفظ واعتماد بيانات الطلب</div>
+                    <div id="saveStatusHint" style="font-size:12px; color:#fcd34d; font-weight:700;">🔒 احفظ الطلب لعرضه فوراً أو نسخه للاستيراد</div>
                 </div>
-
-                <button type="button" id="btnSaveForm" class="btn-save-main">
-                    💾 حفظ واعتماد وعرض فاتورة المشروع
-                </button>
-
-                <button type="button" id="btnOpenSavedDetail" class="btn-view-saved hidden">
-                    👁️ عرض فاتورة المشروع المحفوظ
-                </button>
+                <span id="saveStatusBadge" style="padding:4px 10px; border-radius:8px; background:rgba(245,158,11,0.2); color:#fcd34d; font-size:11px; font-weight:900;">غير محفوظ</span>
             </div>
+            <button type="button" id="btnSaveForm" class="btn-save-main">💾 حفظ واعتماد وعرض فاتورة المشروع</button>
+            <button type="button" id="btnOpenSavedDetail" class="btn-view-saved hidden">👁️ عرض فاتورة المشروع المحفوظ</button>
         </section>
-
     </main>
 
-    <!-- حاوية الطباعة الرسمية A4 -->
     <div id="printReportContainer"></div>
 
     <script>
         (function () {
             'use strict';
-
             const STORAGE_KEY = 'alrai_pricing_requests_v2';
             const RESPONSIBLE_NAMES_KEY = 'alrai_responsible_names_v1';
             const FORWARDER_NAMES_KEY = 'alrai_forwarder_names_v1';
-
-            const DEFAULT_RESPONSIBLE_NAMES = [
-                "م.أمير",
-                "م.محمد حمدي",
-                "م.وليد",
-                "خلف",
-                "ابوسعد",
-                "ايمن محمود اليماني",
-                "م.عمري موسي",
-                "أميرة",
-                "عالية"
-            ];
-
-            const DEFAULT_FORWARDER_NAMES = [
-                "أميرة",
-                "عالية"
-            ];
-
+            const DEFAULT_RESPONSIBLE = ["م.أمير", "م.محمد حمدي", "م.وليد", "خلف", "ابوسعد", "ايمن محمود اليماني", "م.عمري موسي", "أميرة", "عالية"];
+            const DEFAULT_FORWARDERS = ["أميرة", "عالية"];
             const KUWAIT_AREAS = [
-                "مدينة الكويت", "شرق", "المرقاب", "القبلة", "الصالحية", "بنيد القار", "الدسمة", "الدعية",
-                "المنصورية", "ضاحية عبد الله السالم", "النزهة", "الفيحاء", "الشامية", "الروضة", "العديلية",
-                "الخالدية", "القادسية", "قرطبة", "السرة", "اليرموك", "الشويخ السكنية", "الشويخ الصناعية",
-                "الشويخ التعليمية", "الري", "غرناطة", "الصليبيخات", "الدوحة", "النهضة", "شمال غرب الصليبيخات",
-                "جابر الأحمد", "القيروان", "حولي", "الشعب", "السالمية", "الرميثية", "الجابرية", "مشرف",
-                "بيان", "البدع", "النقرة", "ميدان حولي", "ضاحية مبارك العبد الله", "سلوى", "الزهراء",
-                "الصديق", "حطين", "السلام", "الشهداء", "الفروانية", "خيطان", "الأندلس", "إشبيلية",
-                "جليب الشيوخ", "العمرية", "الرابية", "الرحاب", "الرقعي", "العارضية", "العارضية الحرفية",
-                "صباح الناصر", "الفردوس", "ضاحية عبد الله المبارك", "غرب عبد الله المبارك", "الضجيج",
-                "مطار الكويت الدولي", "الأحمدي", "الفحيحيل", "المنقف", "أبو حليفة", "الصباحية", "الرقة",
-                "هدية", "الظهر", "العقيلة", "المهبولة", "الفنطاس", "جابر العلي", "فهد الأحمد", "علي صباح السالم",
-                "ميناء عبد الله", "الشعيبة الصناعية", "الوفرة", "الخيران", "صباح الأحمد السكنية",
-                "صباح الأحمد البحرية", "الزور", "الجهراء", "الواحة", "العيون", "القصر", "النسيم", "تيماء",
-                "النعيم", "جنوب الجهراء", "سعد العبد الله", "المطلاع", "الصبية", "كبد", "أمغرة",
-                "مبارك الكبير", "القرين", "القصور", "العدان", "المسيلة", "المسايل", "أبو فطيرة",
-                "أبو الحصانية", "صبحان", "الفنيطيس", "غرب أبو فطيرة الحرفية"
+                "مدينة الكويت", "شرق", "المرقاب", "القبلة", "الصالحية", "بنيد القار", "الدسمة", "الدعية", "المنصورية",
+                "ضاحية عبد الله السالم", "النزهة", "الفيحاء", "الشامية", "الروضة", "العديلية", "الخالدية", "القادسية",
+                "قرطبة", "السرة", "اليرموك", "الشويخ السكنية", "الشويخ الصناعية", "الري", "غرناطة", "الصليبيخات",
+                "الدوحة", "النهضة", "جابر الأحمد", "القيروان", "حولي", "السالمية", "الرميثية", "الجابرية", "مشرف",
+                "بيان", "سلوى", "الزهراء", "حطين", "السلام", "الشهداء", "الفروانية", "خيطان", "الأندلس", "إشبيلية",
+                "جليب الشيوخ", "العمرية", "الرابية", "الرحاب", "الرقعي", "العارضية", "صباح الناصر", "الفردوس",
+                "عبد الله المبارك", "الضجيج", "الأحمدي", "الفحيحيل", "المنقف", "أبو حليفة", "الصباحية", "الرقة",
+                "هدية", "الظهر", "العقيلة", "المهبولة", "الفنطاس", "جابر العلي", "صباح الأحمد", "الجهراء",
+                "الواحة", "العيون", "القصر", "النسيم", "تيماء", "سعد العبد الله", "المطلاع", "كبد", "أمغرة",
+                "مبارك الكبير", "القرين", "القصور", "العدان", "المسيلة", "المسايل", "أبو فطيرة", "صبحان", "الفنيطيس"
             ];
+            const DEFAULT_WORK_TYPES = ["هيكل أسود", "تشطيبات داخلية وخارجية", "ترميم وتوسعة", "أعمال ألمنيوم وزجاج", "أعمال حدادة ومظلات", "عزل مائي وحراري", "أعمال كهرباء وصحية", "أعمال ديكور وجبس بورد", "أعمال تكييف وتهوية", "أعمال أرضيات وبورسلان"];
+            const ATTACHMENT_OPTIONS = ["مخططات معمارية (PDF / AutoCAD)", "مخططات إنشائية", "جدول كميات (BOQ)", "صور الموقع الحالي", "كراسة شروط ومواصفات", "رخصة البناء / موافقات البلدية"];
+            const PRICING_MODES = [{ id: "lump_sum", label: "سعر إجمالي مقطوع لجميع البنود" }, { id: "itemized", label: "تسعير تفصيلي منفصل لكل بند" }];
 
-            const DEFAULT_WORK_TYPES = [
-                "هيكل أسود",
-                "تشطيبات داخلية وخارجية",
-                "ترميم وتوسعة",
-                "أعمال ألمنيوم وزجاج",
-                "أعمال حدادة ومظلات",
-                "عزل مائي وحراري",
-                "أعمال كهرباء وصحية",
-                "أعمال ديكور وجبس بورد",
-                "أعمال تكييف وتهوية",
-                "أعمال أرضيات وبورسلان"
-            ];
+            const $ = (id) => document.getElementById(id);
+            const escapeHtml = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+            const escapeAttr = (s) => escapeHtml(s).replace(/'/g, '&#39;');
 
-            const ATTACHMENT_OPTIONS = [
-                "مخططات معمارية (PDF / AutoCAD)",
-                "مخططات إنشائية",
-                "جدول كميات (BOQ)",
-                "صور الموقع الحالي",
-                "كراسة شروط ومواصفات",
-                "رخصة البناء / موافقات البلدية"
-            ];
-
-            const PRICING_MODES = [
-                { id: "lump_sum", label: "سعر إجمالي مقطوع لجميع البنود" },
-                { id: "itemized", label: "تسعير تفصيلي منفصل لكل بند" }
-            ];
-
-            function loadStoredNamesList(key, defaults) {
+            function isValidGoogleMapsUrl(raw) {
+                const v = String(raw || '').trim();
+                if (!/^https?:\/\//i.test(v)) return false;
                 try {
-                    const raw = localStorage.getItem(key);
-                    const parsed = raw ? JSON.parse(raw) : [];
-                    const merged = [...defaults];
-                    if (Array.isArray(parsed)) {
-                        parsed.forEach(item => {
-                            const clean = String(item || '').trim();
-                            if (clean && !merged.includes(clean)) {
-                                merged.push(clean);
-                            }
-                        });
-                    }
-                    return merged;
+                    const u = new URL(v);
+                    const host = u.hostname.toLowerCase();
+                    return host.includes('google.') || host.includes('goo.gl') || host.includes('maps.app.goo.gl') || u.pathname.includes('/maps');
                 } catch (e) {
-                    return [...defaults];
+                    return false;
                 }
             }
 
-            function saveStoredNamesList(key, list) {
+            function loadNames(key, def) {
                 try {
-                    localStorage.setItem(key, JSON.stringify(list));
-                } catch (e) {}
+                    const p = JSON.parse(localStorage.getItem(key) || '[]');
+                    return [...new Set([...def, ...(Array.isArray(p) ? p : [])])];
+                } catch (e) { return [...def]; }
             }
 
-            let responsibleNamesList = loadStoredNamesList(RESPONSIBLE_NAMES_KEY, DEFAULT_RESPONSIBLE_NAMES);
-            let forwarderNamesList = loadStoredNamesList(FORWARDER_NAMES_KEY, DEFAULT_FORWARDER_NAMES);
+            let responsibleNamesList = loadNames(RESPONSIBLE_NAMES_KEY, DEFAULT_RESPONSIBLE);
+            let forwarderNamesList = loadNames(FORWARDER_NAMES_KEY, DEFAULT_FORWARDERS);
 
             let state = {
-                editingId: null,
-                isSaved: false,
-                projectName: "",
-                companyName: "",
-                isUrgent: false,
-                senderName: "", // شخص واحد فقط
-                projectForwarders: [], // كل اسم محفوظ بشكل منفصل بذاته
-                requestDate: new Date().toISOString().split('T')[0],
-                locationArea: "",
-                locationDetails: "",
-                selectedWorkTypes: [],
-                customWorkTypes: [],
-                pricingMode: "itemized",
-                specifications: "",
-                selectedAttachments: [],
-                contacts: [{ name: "", phone: "" }],
-                clientEmail: "",
-                deadlineDate: ""
+                editingId: null, isSaved: false, projectName: "", companyName: "", isUrgent: false,
+                senderName: "", projectForwarders: [], requestDate: new Date().toISOString().split('T')[0],
+                locationArea: "", locationMapUrl: "", selectedWorkTypes: [], customWorkTypes: [],
+                pricingMode: "itemized", specifications: "", selectedAttachments: [],
+                contacts: [{ name: "", phone: "" }], clientEmail: "", deadlineDate: ""
             };
-
             let currentViewedProject = null;
 
-            const $ = (id) => document.getElementById(id);
-
             function showToast(msg, type = 'info') {
-                const wrap = $('toastWrap');
+                const colors = { success: '#059669', error: '#e11d48', warning: '#d97706', info: '#0284c7' };
                 const el = document.createElement('div');
                 el.className = 'toast-msg';
-                const colors = {
-                    success: '#059669',
-                    error: '#e11d48',
-                    warning: '#d97706',
-                    info: '#0284c7'
-                };
                 el.style.background = colors[type] || colors.info;
                 el.textContent = msg;
-                wrap.appendChild(el);
-                setTimeout(() => {
-                    el.style.opacity = '0';
-                    el.style.transition = 'opacity 0.25s';
-                    setTimeout(() => el.remove(), 250);
-                }, 2800);
+                $('toastWrap').appendChild(el);
+                setTimeout(() => el.remove(), 2800);
             }
 
             function getHistoryList() {
-                try {
-                    const raw = localStorage.getItem(STORAGE_KEY);
-                    return raw ? JSON.parse(raw) : [];
-                } catch (e) {
-                    return [];
-                }
+                try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch (e) { return []; }
             }
-
             function saveHistoryList(list) {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-                updateHistoryBadge();
-            }
-
-            function updateHistoryBadge() {
-                const list = getHistoryList();
                 $('historyCountBadge').textContent = list.length;
             }
-
-            function markUnsaved() {
-                if (state.isSaved) {
-                    state.isSaved = false;
-                    syncSaveUI();
-                }
-            }
+            function markUnsaved() { if (state.isSaved) { state.isSaved = false; syncSaveUI(); } }
 
             function syncSaveUI() {
                 const btnSave = $('btnSaveForm');
                 const badge = $('saveStatusBadge');
                 const hint = $('saveStatusHint');
                 const btnView = $('btnOpenSavedDetail');
-
                 if (state.isSaved) {
                     btnSave.classList.add('saved');
-                    btnSave.innerHTML = '✅ تم الحفظ والاعتماد (اضغط للتحديث)';
+                    btnSave.textContent = '✅ تم الحفظ والاعتماد (اضغط للتحديث)';
                     badge.textContent = 'محفوظ ومعتمد';
-                    badge.style.background = 'rgba(16, 185, 129, 0.22)';
                     badge.style.color = '#6ee7b7';
-                    hint.textContent = '✔️ الطلب محفوظ الآن — يمكنك عرضه كفاتورة أو تعديله';
-                    hint.style.color = '#6ee7b7';
+                    hint.textContent = '✔️ الطلب محفوظ — يمكنك نسخه للاستيراد في إدارة المشاريع';
                     btnView.classList.remove('hidden');
                 } else {
                     btnSave.classList.remove('saved');
-                    btnSave.innerHTML = state.editingId
-                        ? '💾 حفظ التعديلات وعرض فاتورة المشروع'
-                        : '💾 حفظ واعتماد وعرض فاتورة المشروع';
+                    btnSave.textContent = state.editingId ? '💾 حفظ التعديلات وعرض فاتورة المشروع' : '💾 حفظ واعتماد وعرض فاتورة المشروع';
                     badge.textContent = 'غير محفوظ';
-                    badge.style.background = 'rgba(245, 158, 11, 0.2)';
                     badge.style.color = '#fcd34d';
-                    hint.textContent = '🔒 احفظ الطلب لعرضه فوراً كفاتورة رسمية أو إرساله';
-                    hint.style.color = '#fcd34d';
+                    hint.textContent = '🔒 احفظ الطلب لعرضه فوراً أو نسخه للاستيراد';
                     btnView.classList.add('hidden');
                 }
-
-                if (state.editingId) {
-                    $('editModeBanner').classList.remove('hidden');
-                } else {
-                    $('editModeBanner').classList.add('hidden');
-                }
+                $('editModeBanner').classList.toggle('hidden', !state.editingId);
             }
 
             function updateProgress() {
-                let score = 0;
-                const total = 7;
-                if (state.projectName.trim()) score++;
-                if (state.companyName.trim()) score++;
-                if (state.senderName.trim()) score++;
-                if (state.locationArea.trim()) score++;
-                if (state.selectedWorkTypes.length > 0) score++;
-                if (state.specifications.trim()) score++;
-                if (state.contacts.some(c => c.name.trim() && c.phone.trim())) score++;
-
-                const pct = Math.round((score / total) * 100);
+                let s = 0;
+                if (state.projectName.trim()) s++;
+                if (state.companyName.trim()) s++;
+                if (state.senderName.trim()) s++;
+                if (state.locationArea.trim()) s++;
+                if (isValidGoogleMapsUrl(state.locationMapUrl)) s++;
+                if (state.selectedWorkTypes.length > 0) s++;
+                if (state.specifications.trim()) s++;
+                if (state.contacts.some(c => c.name.trim() && c.phone.trim())) s++;
+                const pct = Math.round((s / 8) * 100);
                 $('progressPercent').textContent = pct + '%';
                 $('progressFill').style.width = pct + '%';
             }
 
-            /* =========================================================
-               رسم قائمة اسم المسؤول (اختيار شخص واحد فقط)
-               ========================================================= */
             function renderResponsibleNames() {
                 const grid = $('responsibleNamesGrid');
-                const badge = $('selectedResponsibleBadge');
                 grid.innerHTML = '';
-
-                if (state.senderName && !responsibleNamesList.includes(state.senderName)) {
-                    responsibleNamesList.push(state.senderName);
-                    saveStoredNamesList(RESPONSIBLE_NAMES_KEY, responsibleNamesList);
-                }
-
-                badge.textContent = state.senderName ? state.senderName : 'لم يتم الاختيار بعد';
-
-                responsibleNamesList.forEach(personName => {
-                    const isChosen = state.senderName === personName;
+                $('selectedResponsibleBadge').textContent = state.senderName || 'لم يتم الاختيار بعد';
+                responsibleNamesList.forEach(name => {
                     const btn = document.createElement('button');
                     btn.type = 'button';
-                    btn.className = 'select-tile' + (isChosen ? ' active' : '');
-                    btn.innerHTML = `
-                        <span class="radio-dot"></span>
-                        <span>${escapeHtml(personName)}</span>
-                    `;
-                    btn.addEventListener('click', () => {
-                        state.senderName = personName;
-                        markUnsaved();
-                        renderResponsibleNames();
-                        updateProgress();
-                    });
+                    btn.className = 'select-tile' + (state.senderName === name ? ' active' : '');
+                    btn.innerHTML = `<span class="radio-dot"></span><span>${escapeHtml(name)}</span>`;
+                    btn.onclick = () => { state.senderName = name; markUnsaved(); renderResponsibleNames(); updateProgress(); };
                     grid.appendChild(btn);
                 });
-            }
-
-            /* =========================================================
-               رسم خانة مُرسل هذا المشروع مع فصل كل اسم بروحه
-               ========================================================= */
-            function addStandaloneForwarder(rawName) {
-                const clean = String(rawName || '').trim();
-                if (!clean) return;
-
-                if (!forwarderNamesList.includes(clean)) {
-                    forwarderNamesList.push(clean);
-                    saveStoredNamesList(FORWARDER_NAMES_KEY, forwarderNamesList);
-                }
-
-                if (!state.projectForwarders.includes(clean)) {
-                    state.projectForwarders.push(clean);
-                }
-
-                markUnsaved();
-                renderProjectForwarders();
             }
 
             function renderProjectForwarders() {
                 const grid = $('projectForwardersGrid');
-                const standaloneBox = $('selectedForwardersStandaloneList');
-                grid.innerHTML = '';
-                standaloneBox.innerHTML = '';
-
-                if (!Array.isArray(state.projectForwarders)) {
-                    state.projectForwarders = [];
-                }
-
-                state.projectForwarders.forEach(name => {
-                    if (name && !forwarderNamesList.includes(name)) {
-                        forwarderNamesList.push(name);
-                    }
-                });
-
-                forwarderNamesList.forEach(personName => {
-                    const isSelected = state.projectForwarders.includes(personName);
+                const box = $('selectedForwardersStandaloneList');
+                grid.innerHTML = ''; box.innerHTML = '';
+                forwarderNamesList.forEach(name => {
+                    const active = state.projectForwarders.includes(name);
                     const btn = document.createElement('button');
                     btn.type = 'button';
-                    btn.className = 'select-tile' + (isSelected ? ' active' : '');
-                    btn.innerHTML = `
-                        <span class="check-box-visual">${isSelected ? '✓' : ''}</span>
-                        <span>${escapeHtml(personName)}</span>
-                    `;
-                    btn.addEventListener('click', () => {
-                        if (state.projectForwarders.includes(personName)) {
-                            state.projectForwarders = state.projectForwarders.filter(n => n !== personName);
-                        } else {
-                            state.projectForwarders.push(personName);
-                        }
-                        markUnsaved();
-                        renderProjectForwarders();
-                    });
+                    btn.className = 'select-tile' + (active ? ' active' : '');
+                    btn.innerHTML = `<span class="check-box-visual">${active ? '✓' : ''}</span><span>${escapeHtml(name)}</span>`;
+                    btn.onclick = () => {
+                        state.projectForwarders = active ? state.projectForwarders.filter(n => n !== name) : [...state.projectForwarders, name];
+                        markUnsaved(); renderProjectForwarders();
+                    };
                     grid.appendChild(btn);
                 });
-
-                if (state.projectForwarders.length === 0) {
-                    standaloneBox.innerHTML = `<span style="font-size:12px; color:var(--text-muted); font-weight:700;">لم يتم اختيار أو إضافة أسماء بعد</span>`;
-                } else {
-                    state.projectForwarders.forEach((personName, idx) => {
-                        const chip = document.createElement('div');
-                        chip.className = 'standalone-person-badge';
-                        chip.innerHTML = `
-                            <span>👤 ${escapeHtml(personName)}</span>
-                            <button type="button" class="standalone-remove-btn" title="إزالة الاسم" data-rm-fwd="${idx}">✕</button>
-                        `;
-                        chip.querySelector('[data-rm-fwd]').addEventListener('click', () => {
-                            state.projectForwarders.splice(idx, 1);
-                            markUnsaved();
-                            renderProjectForwarders();
-                        });
-                        standaloneBox.appendChild(chip);
-                    });
-                }
+                state.projectForwarders.forEach((name, idx) => {
+                    const chip = document.createElement('div');
+                    chip.className = 'standalone-person-badge';
+                    chip.innerHTML = `<span>👤 ${escapeHtml(name)}</span><button type="button" class="standalone-remove-btn">✕</button>`;
+                    chip.querySelector('button').onclick = () => { state.projectForwarders.splice(idx, 1); markUnsaved(); renderProjectForwarders(); };
+                    box.appendChild(chip);
+                });
             }
 
             function renderWorkTypes() {
                 const grid = $('workTypesGrid');
                 grid.innerHTML = '';
-                const allWorks = [...DEFAULT_WORK_TYPES, ...state.customWorkTypes];
-
-                allWorks.forEach(item => {
-                    const isSelected = state.selectedWorkTypes.includes(item);
+                [...DEFAULT_WORK_TYPES, ...state.customWorkTypes].forEach(item => {
+                    const active = state.selectedWorkTypes.includes(item);
                     const btn = document.createElement('button');
                     btn.type = 'button';
-                    btn.className = 'select-tile' + (isSelected ? ' active' : '');
-                    btn.innerHTML = `
-                        <span class="check-box-visual">${isSelected ? '✓' : ''}</span>
-                        <span>${escapeHtml(item)}</span>
-                    `;
-                    btn.addEventListener('click', () => {
-                        if (state.selectedWorkTypes.includes(item)) {
-                            state.selectedWorkTypes = state.selectedWorkTypes.filter(w => w !== item);
-                        } else {
-                            state.selectedWorkTypes.push(item);
-                        }
-                        markUnsaved();
-                        renderWorkTypes();
-                        renderPricingOptions();
-                        updateProgress();
-                    });
+                    btn.className = 'select-tile' + (active ? ' active' : '');
+                    btn.innerHTML = `<span class="check-box-visual">${active ? '✓' : ''}</span><span>${escapeHtml(item)}</span>`;
+                    btn.onclick = () => {
+                        state.selectedWorkTypes = active ? state.selectedWorkTypes.filter(w => w !== item) : [...state.selectedWorkTypes, item];
+                        markUnsaved(); renderWorkTypes(); renderPricingOptions(); updateProgress();
+                    };
                     grid.appendChild(btn);
                 });
             }
@@ -1774,29 +581,14 @@
             function renderPricingOptions() {
                 const box = $('pricingPreferenceBox');
                 const grid = $('pricingOptionsGrid');
-                if (state.selectedWorkTypes.length > 1) {
-                    box.classList.remove('hidden');
-                } else {
-                    box.classList.add('hidden');
-                    return;
-                }
-
-                grid.innerHTML = '';
-                PRICING_MODES.forEach(mode => {
-                    const active = state.pricingMode === mode.id;
+                if (state.selectedWorkTypes.length <= 1) { box.classList.add('hidden'); return; }
+                box.classList.remove('hidden'); grid.innerHTML = '';
+                PRICING_MODES.forEach(m => {
                     const btn = document.createElement('button');
                     btn.type = 'button';
-                    btn.className = 'select-tile' + (active ? ' active' : '');
-                    btn.style.width = '100%';
-                    btn.innerHTML = `
-                        <span class="check-box-visual">${active ? '✓' : ''}</span>
-                        <span>${mode.label}</span>
-                    `;
-                    btn.addEventListener('click', () => {
-                        state.pricingMode = mode.id;
-                        markUnsaved();
-                        renderPricingOptions();
-                    });
+                    btn.className = 'select-tile' + (state.pricingMode === m.id ? ' active' : '');
+                    btn.innerHTML = `<span class="check-box-visual">${state.pricingMode === m.id ? '✓' : ''}</span><span>${m.label}</span>`;
+                    btn.onclick = () => { state.pricingMode = m.id; markUnsaved(); renderPricingOptions(); };
                     grid.appendChild(btn);
                 });
             }
@@ -1809,19 +601,11 @@
                     const btn = document.createElement('button');
                     btn.type = 'button';
                     btn.className = 'select-tile' + (active ? ' active' : '');
-                    btn.innerHTML = `
-                        <span class="check-box-visual">${active ? '✓' : ''}</span>
-                        <span>${escapeHtml(att)}</span>
-                    `;
-                    btn.addEventListener('click', () => {
-                        if (state.selectedAttachments.includes(att)) {
-                            state.selectedAttachments = state.selectedAttachments.filter(a => a !== att);
-                        } else {
-                            state.selectedAttachments.push(att);
-                        }
-                        markUnsaved();
-                        renderAttachments();
-                    });
+                    btn.innerHTML = `<span class="check-box-visual">${active ? '✓' : ''}</span><span>${escapeHtml(att)}</span>`;
+                    btn.onclick = () => {
+                        state.selectedAttachments = active ? state.selectedAttachments.filter(a => a !== att) : [...state.selectedAttachments, att];
+                        markUnsaved(); renderAttachments();
+                    };
                     grid.appendChild(btn);
                 });
             }
@@ -1833,820 +617,258 @@
                     const card = document.createElement('div');
                     card.className = 'contact-card';
                     card.innerHTML = `
-                        <div class="contact-card-top">
-                            <span>جهة التواصل رقم (${idx + 1}) <span class="req">*</span></span>
-                            ${state.contacts.length > 1 ? `<button type="button" class="btn-danger-sm" data-del-idx="${idx}">حذف</button>` : ''}
-                        </div>
+                        <div class="contact-card-top"><span>جهة التواصل (${idx + 1}) <span class="req">*</span></span>${state.contacts.length > 1 ? `<button type="button" class="btn-danger-sm">حذف</button>` : ''}</div>
                         <div class="grid-2">
-                            <input type="text" class="input-control contact-name-inp" data-idx="${idx}" placeholder="الاسم / الصفة (مثال: م. أحمد - مدير المشروع) *" value="${escapeAttr(c.name)}">
-                            <input type="tel" class="input-control num-en contact-phone-inp" data-idx="${idx}" placeholder="رقم الهاتف (مثال: 99001122) *" value="${escapeAttr(c.phone)}">
-                        </div>
-                    `;
+                            <input type="text" class="input-control c-name" placeholder="الاسم / الصفة *" value="${escapeAttr(c.name)}">
+                            <input type="tel" class="input-control num-en c-phone" placeholder="رقم الهاتف *" value="${escapeAttr(c.phone)}">
+                        </div>`;
+                    card.querySelector('.c-name').oninput = (e) => { state.contacts[idx].name = e.target.value; markUnsaved(); updateProgress(); };
+                    card.querySelector('.c-phone').oninput = (e) => { state.contacts[idx].phone = e.target.value; markUnsaved(); updateProgress(); };
+                    const delBtn = card.querySelector('.btn-danger-sm');
+                    if (delBtn) delBtn.onclick = () => { state.contacts.splice(idx, 1); markUnsaved(); renderContacts(); updateProgress(); };
                     wrap.appendChild(card);
-                });
-
-                wrap.querySelectorAll('.contact-name-inp').forEach(inp => {
-                    inp.addEventListener('input', (e) => {
-                        const i = Number(e.target.dataset.idx);
-                        state.contacts[i].name = e.target.value;
-                        markUnsaved();
-                        updateProgress();
-                    });
-                });
-
-                wrap.querySelectorAll('.contact-phone-inp').forEach(inp => {
-                    inp.addEventListener('input', (e) => {
-                        const i = Number(e.target.dataset.idx);
-                        state.contacts[i].phone = e.target.value;
-                        markUnsaved();
-                        updateProgress();
-                    });
-                });
-
-                wrap.querySelectorAll('[data-del-idx]').forEach(btn => {
-                    btn.addEventListener('click', (e) => {
-                        const i = Number(e.target.dataset.delIdx);
-                        state.contacts.splice(i, 1);
-                        markUnsaved();
-                        renderContacts();
-                        updateProgress();
-                    });
                 });
             }
 
             function renderAreaDropdown(filterText = '') {
                 const dd = $('areaDropdown');
-                const q = filterText.trim();
-                const filtered = q
-                    ? KUWAIT_AREAS.filter(a => a.includes(q))
-                    : KUWAIT_AREAS;
-
-                if (filtered.length === 0) {
-                    dd.classList.add('hidden');
-                    return;
-                }
-
-                dd.innerHTML = '';
-                filtered.forEach(area => {
-                    const btn = document.createElement('button');
-                    btn.type = 'button';
-                    btn.className = 'area-item';
-                    btn.textContent = area;
-                    btn.addEventListener('click', () => {
-                        state.locationArea = area;
-                        $('locationSearch').value = area;
+                const q = filterText.trim().toLowerCase();
+                const matches = KUWAIT_AREAS.filter(a => !q || a.toLowerCase().includes(q));
+                dd.innerHTML = matches.length
+                    ? matches.map(a => `<button type="button" class="area-item" data-area="${escapeAttr(a)}">${escapeHtml(a)}</button>`).join('')
+                    : `<div style="padding:12px; font-size:12px; color:var(--text-muted);">سيتم اعتماد المنطقة المكتوبة: ${escapeHtml(filterText)}</div>`;
+                dd.querySelectorAll('.area-item').forEach(btn => {
+                    btn.onclick = () => {
+                        state.locationArea = btn.dataset.area;
+                        $('locationSearch').value = state.locationArea;
                         dd.classList.add('hidden');
-                        markUnsaved();
-                        updateProgress();
-                    });
-                    dd.appendChild(btn);
+                        markUnsaved(); updateProgress();
+                    };
                 });
                 dd.classList.remove('hidden');
             }
 
-            function escapeHtml(str) {
-                if (!str) return '';
-                return String(str)
-                    .replace(/&/g, '&amp;')
-                    .replace(/</g, '&lt;')
-                    .replace(/>/g, '&gt;')
-                    .replace(/"/g, '&quot;');
+            function validateBeforeSave() {
+                if (!state.projectName.trim()) { showToast('يرجى إدخال اسم المشروع', 'error'); return false; }
+                if (!state.companyName.trim()) { showToast('يرجى إدخال اسم الشركة', 'error'); return false; }
+                if (!state.senderName.trim()) { showToast('يرجى اختيار اسم المسؤول / مُرسل الطلب', 'error'); return false; }
+                if (!state.locationArea.trim()) { showToast('يرجى تحديد منطقة المشروع', 'error'); return false; }
+                if (!isValidGoogleMapsUrl(state.locationMapUrl)) {
+                    $('locationMapUrl').classList.add('invalid');
+                    showToast('رابط موقع Google Maps إلزامي ويجب أن يبدأ بـ https:// من خرائط قوقل', 'error');
+                    $('locationMapUrl').focus();
+                    return false;
+                }
+                $('locationMapUrl').classList.remove('invalid');
+                if (state.selectedWorkTypes.length === 0) { showToast('يرجى اختيار بند عمل واحد على الأقل', 'error'); return false; }
+                if (!state.specifications.trim()) { showToast('يرجى إدخال المواصفات الفنية', 'error'); return false; }
+                if (!state.contacts.some(c => c.name.trim() && c.phone.trim())) { showToast('يرجى إدخال اسم ورقم هاتف جهة اتصال واحدة على الأقل', 'error'); return false; }
+                return true;
             }
 
-            function escapeAttr(str) {
-                return escapeHtml(str);
-            }
-
-            function syncInputsFromState() {
-                $('projectName').value = state.projectName;
-                $('companyName').value = state.companyName;
-                $('requestDate').value = state.requestDate;
-                $('locationSearch').value = state.locationArea;
-                $('locationDetails').value = state.locationDetails;
-                $('specificationsText').value = state.specifications;
-                $('clientEmail').value = state.clientEmail;
-                $('deadlineDate').value = state.deadlineDate;
-
-                const urgentBtn = $('urgentBtn');
-                if (state.isUrgent) {
-                    urgentBtn.classList.add('is-urgent');
-                    $('urgentTitle').textContent = '🔥 مشروع مستعجل جداً (أولوية قصوى)';
-                    $('urgentSub').textContent = 'تم تفعيل حالة الاستعجال لهذا الطلب';
-                    $('urgentPill').textContent = 'مستعجل';
-                } else {
-                    urgentBtn.classList.remove('is-urgent');
-                    $('urgentTitle').textContent = 'مشروع عادي';
-                    $('urgentSub').textContent = 'اضغط هنا لتفعيل وضع المستعجل جداً';
-                    $('urgentPill').textContent = 'عادي';
-                }
-
-                renderResponsibleNames();
-                renderProjectForwarders();
-                renderWorkTypes();
-                renderPricingOptions();
-                renderAttachments();
-                renderContacts();
-                updateProgress();
-                syncSaveUI();
-            }
-
-            function resetToNewProject() {
-                state = {
-                    editingId: null,
-                    isSaved: false,
-                    projectName: "",
-                    companyName: "",
-                    isUrgent: false,
-                    senderName: "",
-                    projectForwarders: [],
-                    requestDate: new Date().toISOString().split('T')[0],
-                    locationArea: "",
-                    locationDetails: "",
-                    selectedWorkTypes: [],
-                    customWorkTypes: [],
-                    pricingMode: "itemized",
-                    specifications: "",
-                    selectedAttachments: [],
-                    contacts: [{ name: "", phone: "" }],
-                    clientEmail: "",
-                    deadlineDate: ""
-                };
-                currentViewedProject = null;
-                showFormView();
-                syncInputsFromState();
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-                showToast('✨ تم فتح نموذج مشروع جديد', 'info');
-            }
-
-            function showFormView() {
-                $('projectDetailView').classList.add('hidden');
-                $('mainFormContainer').classList.remove('hidden');
-            }
-
-            /* =========================================================
-               عرض فاتورة المشروع الاحترافية (Invoice Style)
-               ========================================================= */
-            function openProjectDetailPage(projectObj) {
-                currentViewedProject = projectObj;
-                $('mainFormContainer').classList.add('hidden');
-                $('historyModal').classList.add('hidden');
-                $('projectDetailView').classList.remove('hidden');
-
-                const pricingText = projectObj.selectedWorkTypes.length > 1
-                    ? (projectObj.pricingMode === 'lump_sum' ? 'سعر إجمالي مقطوع لجميع البنود' : 'تسعير تفصيلي منفصل لكل بند')
-                    : 'تسعير بند واحد';
-
-                const validContacts = (projectObj.contacts || []).filter(c => (c.name && c.name.trim()) || (c.phone && c.phone.trim()));
-
-                const contactsHtml = validContacts.length > 0
-                    ? validContacts.map((c, i) => `
-                        <div style="display:flex; justify-content:space-between; align-items:center; background:var(--bg-input); border:1px solid var(--border-color); border-radius:12px; padding:10px 14px; gap:8px;">
-                            <div>
-                                <div style="font-size:11px; color:var(--text-muted); font-weight:800;">جهة تواصل #${i + 1}</div>
-                                <div style="font-size:13px; font-weight:900;">${escapeHtml(c.name || 'غير محدد')}</div>
-                            </div>
-                            ${c.phone ? `<a href="tel:${escapeAttr(c.phone)}" class="num-en" style="background:rgba(14,165,233,0.16); color:#0284c7; padding:5px 12px; border-radius:10px; font-weight:800; text-decoration:none; font-size:12px;">📞 ${escapeHtml(c.phone)}</a>` : ''}
-                        </div>
-                    `).join('')
-                    : `<div style="font-size:13px; color:var(--text-muted); font-weight:700;">لا توجد أرقام تواصل مسجلة</div>`;
-
-                const forwardersStandaloneHtml = (projectObj.projectForwarders && projectObj.projectForwarders.length > 0)
-                    ? projectObj.projectForwarders.map(fn => `<span class="invoice-tag" style="background:rgba(13,148,136,0.12); border-color:rgba(13,148,136,0.35); color:#0f766e;">👤 ${escapeHtml(fn)}</span>`).join('')
-                    : `<span style="color:var(--text-muted); font-size:12px; font-weight:700;">غير محدد</span>`;
-
-                const worksHtml = (projectObj.selectedWorkTypes && projectObj.selectedWorkTypes.length > 0)
-                    ? projectObj.selectedWorkTypes.map(w => `<span class="invoice-tag">✓ ${escapeHtml(w)}</span>`).join('')
-                    : `<span style="color:var(--text-muted); font-size:13px;">لم يتم تحديد بنود أعمال</span>`;
-
-                const attachmentsHtml = (projectObj.selectedAttachments && projectObj.selectedAttachments.length > 0)
-                    ? projectObj.selectedAttachments.map(a => `<span class="invoice-tag" style="background:rgba(16,185,129,0.14); border-color:rgba(16,185,129,0.35); color:#059669;">📎 ${escapeHtml(a)}</span>`).join('')
-                    : `<span style="color:var(--text-muted); font-size:13px;">لا توجد مرفقات محددة</span>`;
-
-                $('invoiceCardContent').innerHTML = `
-                    <div class="invoice-header-row">
-                        <div class="invoice-company-info">
-                            <h2>شركة الراي الهندسية</h2>
-                            <p>لتشييد وتشطيب المباني • قسم الدراسات والتسعير</p>
-                        </div>
-                        <div class="invoice-badge-box">
-                            <span class="invoice-status-pill ${projectObj.isUrgent ? 'urgent' : 'normal'}">
-                                ${projectObj.isUrgent ? '🔥 مشروع مستعجل جداً' : '📋 طلب تسعير نظامي'}
-                            </span>
-                            <div style="font-size:11px; color:var(--text-muted); font-weight:800;" class="num-en">الرقم المرجعي: #${escapeHtml(projectObj.id)}</div>
-                        </div>
-                    </div>
-
-                    <div class="invoice-title-section">
-                        <div style="font-size:11px; font-weight:800; color:var(--text-muted); margin-bottom:4px;">اسم المشروع</div>
-                        <div style="font-size:18px; font-weight:900; color:var(--text-main); margin-bottom:10px;">${escapeHtml(projectObj.projectName)}</div>
-                        <div style="font-size:13px; font-weight:900; color:var(--primary);">🏢 الجهة / الشركة المالكة: ${escapeHtml(projectObj.companyName || 'غير محدد')}</div>
-                    </div>
-
-                    <div class="invoice-grid-meta">
-                        <div style="background:var(--bg-input); border:1px solid var(--border-color); border-radius:12px; padding:12px;">
-                            <div class="invoice-meta-label">اسم المسؤول / مُرسل الطلب (شخص واحد)</div>
-                            <div class="invoice-meta-val">${escapeHtml(projectObj.senderName)}</div>
-                        </div>
-                        <div style="background:var(--bg-input); border:1px solid var(--border-color); border-radius:12px; padding:12px;">
-                            <div class="invoice-meta-label">تاريخ إرسال الطلب</div>
-                            <div class="invoice-meta-val num-en">${escapeHtml(projectObj.requestDate || '-')}</div>
-                        </div>
-                        <div style="background:var(--bg-input); border:1px solid var(--border-color); border-radius:12px; padding:12px;">
-                            <div class="invoice-meta-label">آخر موعد لتقديم السعر</div>
-                            <div class="invoice-meta-val num-en">${escapeHtml(projectObj.deadlineDate || 'غير محدد')}</div>
-                        </div>
-                        <div style="background:var(--bg-input); border:1px solid var(--border-color); border-radius:12px; padding:12px;">
-                            <div class="invoice-meta-label">موقع المشروع</div>
-                            <div class="invoice-meta-val">📍 ${escapeHtml(projectObj.locationArea)} ${projectObj.locationDetails ? ' (' + escapeHtml(projectObj.locationDetails) + ')' : ''}</div>
-                        </div>
-                    </div>
-
-                    <div>
-                        <div class="invoice-section-heading">👥 </div>
-                        <div class="invoice-tags-wrap">${forwardersStandaloneHtml}</div>
-                    </div>
-
-                    <div>
-                        <div class="invoice-section-heading">🛠️ بنود الأعمال المطلوبة</div>
-                        <div class="invoice-tags-wrap">${worksHtml}</div>
-                        <div style="margin-top:8px; font-size:12px; font-weight:800; color:var(--text-muted);">طريقة التسعير: <span style="color:var(--text-main);">${escapeHtml(pricingText)}</span></div>
-                    </div>
-
-                    <div>
-                        <div class="invoice-section-heading">📝 المواصفات والتفاصيل الفنية</div>
-                        <div class="invoice-specs-content">${escapeHtml(projectObj.specifications)}</div>
-                    </div>
-
-                    <div>
-                        <div class="invoice-section-heading">📎 المرفقات المتوفرة</div>
-                        <div class="invoice-tags-wrap">${attachmentsHtml}</div>
-                    </div>
-
-                    <div>
-                        <div class="invoice-section-heading">📞 بيانات التواصل للعميل / الموقع</div>
-                        <div style="display:flex; flex-direction:column; gap:8px;">
-                            ${contactsHtml}
-                            ${projectObj.clientEmail ? `
-                                <div style="background:var(--bg-input); border:1px solid var(--border-color); border-radius:12px; padding:10px 14px;">
-                                    <div class="invoice-meta-label">البريد الإلكتروني</div>
-                                    <div class="invoice-meta-val num-en">${escapeHtml(projectObj.clientEmail)}</div>
-                                </div>
-                            ` : ''}
-                        </div>
-                    </div>
-                `;
-
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            }
-
-            function loadProjectIntoEditor(projectObj) {
-                state = {
-                    editingId: projectObj.id,
-                    isSaved: true,
-                    projectName: projectObj.projectName || "",
-                    companyName: projectObj.companyName || "",
-                    isUrgent: Boolean(projectObj.isUrgent),
-                    senderName: projectObj.senderName || "",
-                    projectForwarders: Array.isArray(projectObj.projectForwarders) ? [...projectObj.projectForwarders] : [],
-                    requestDate: projectObj.requestDate || new Date().toISOString().split('T')[0],
-                    locationArea: projectObj.locationArea || "",
-                    locationDetails: projectObj.locationDetails || "",
-                    selectedWorkTypes: Array.isArray(projectObj.selectedWorkTypes) ? [...projectObj.selectedWorkTypes] : [],
-                    customWorkTypes: Array.isArray(projectObj.customWorkTypes) ? [...projectObj.customWorkTypes] : [],
-                    pricingMode: projectObj.pricingMode || "itemized",
-                    specifications: projectObj.specifications || "",
-                    selectedAttachments: Array.isArray(projectObj.selectedAttachments) ? [...projectObj.selectedAttachments] : [],
-                    contacts: (Array.isArray(projectObj.contacts) && projectObj.contacts.length > 0)
-                        ? projectObj.contacts.map(c => ({ name: c.name || "", phone: c.phone || "" }))
-                        : [{ name: "", phone: "" }],
-                    clientEmail: projectObj.clientEmail || "",
-                    deadlineDate: projectObj.deadlineDate || ""
-                };
-
-                currentViewedProject = projectObj;
-                showFormView();
-                syncInputsFromState();
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-                showToast('✏️ تم فتح المشروع للتعديل — عدّل ما تريد ثم اضغط حفظ', 'warning');
-            }
-
-            function validateAndSaveProject() {
-                if (!state.projectName.trim()) {
-                    showToast('⚠️ يرجى إدخال اسم المشروع أولاً', 'error');
-                    $('projectName').focus();
-                    return null;
-                }
-                if (!state.companyName.trim()) {
-                    showToast('⚠️ يرجى إدخال اسم الشركة / الجهة المالكة', 'error');
-                    $('companyName').focus();
-                    return null;
-                }
-                if (!state.senderName.trim()) {
-                    showToast('⚠️ يرجى اختيار شخص واحد فقط في اسم المسؤول / مُرسل الطلب', 'error');
-                    return null;
-                }
-                if (!state.locationArea.trim()) {
-                    showToast('⚠️ يرجى تحديد منطقة المشروع', 'error');
-                    $('locationSearch').focus();
-                    return null;
-                }
-                if (!state.specifications.trim()) {
-                    showToast('⚠️ يرجى كتابة المواصفات والتفاصيل الفنية المطلوبة', 'error');
-                    $('specificationsText').focus();
-                    return null;
-                }
-
-                // التحقق الصارم من تعبئة أشخاص التواصل وأرقام الهواتف
-                const hasCompleteContact = (state.contacts || []).some(
-                    c => c && String(c.name || '').trim() !== '' && String(c.phone || '').trim() !== ''
-                );
-                if (!hasCompleteContact) {
-                    showToast('⚠️ ممنوع الحفظ: يرجى تعبئة اسم شخص التواصل ورقم الهاتف أولاً لأنها ضرورية جداً', 'error');
-                    const firstNameInp = document.querySelector('.contact-name-inp');
-                    if (firstNameInp) firstNameInp.focus();
-                    return null;
-                }
-
-                const list = getHistoryList();
-                const nowIso = new Date().toISOString();
-                const recordId = state.editingId || ('PRJ-' + Date.now());
-
-                const record = {
-                    id: recordId,
-                    savedAt: nowIso,
-                    projectName: state.projectName.trim(),
-                    companyName: state.companyName.trim(),
-                    isUrgent: state.isUrgent,
-                    senderName: state.senderName.trim(),
-                    projectForwarders: [...state.projectForwarders],
-                    requestDate: state.requestDate,
-                    locationArea: state.locationArea.trim(),
-                    locationDetails: state.locationDetails.trim(),
-                    selectedWorkTypes: [...state.selectedWorkTypes],
-                    customWorkTypes: [...state.customWorkTypes],
-                    pricingMode: state.pricingMode,
-                    specifications: state.specifications.trim(),
-                    selectedAttachments: [...state.selectedAttachments],
-                    contacts: state.contacts
-                        .filter(c => String(c.name || '').trim() !== '' || String(c.phone || '').trim() !== '')
-                        .map(c => ({ name: c.name.trim(), phone: c.phone.trim() })),
-                    clientEmail: state.clientEmail.trim(),
-                    deadlineDate: state.deadlineDate
-                };
-
-                const existingIndex = list.findIndex(item => item.id === recordId);
-                if (existingIndex >= 0) {
-                    list[existingIndex] = record;
-                } else {
-                    list.unshift(record);
-                }
-
-                saveHistoryList(list);
-                state.editingId = recordId;
-                state.isSaved = true;
-                currentViewedProject = record;
-                syncSaveUI();
-
-                showToast('✅ تم حفظ واعتماد فاتورة المشروع بنجاح', 'success');
-                openProjectDetailPage(record);
-                return record;
-            }
-
-            /* =========================================================
-               تشفير بيانات الطلب بدقة وموثوقية لربطها بنظام إدارة المشاريع
-               ========================================================= */
-            function encodeSyncPayload(p) {
-                try {
-                    const syncData = {
-                        v: 1,
-                        pn: (p.projectName || '').trim(),
-                        cn: (p.companyName || '').trim(),
-                        ur: Boolean(p.isUrgent),
-                        sn: (p.senderName || '').trim(),
-                        pf: Array.isArray(p.projectForwarders) ? [...p.projectForwarders] : [],
-                        rd: (p.requestDate || '').trim(),
-                        la: (p.locationArea || '').trim(),
-                        ld: (p.locationDetails || '').trim(),
-                        wt: Array.isArray(p.selectedWorkTypes) ? p.selectedWorkTypes : [],
-                        pm: p.pricingMode || 'itemized',
-                        sp: (p.specifications || '').trim(),
-                        at: Array.isArray(p.selectedAttachments) ? p.selectedAttachments : [],
-                        ct: (p.contacts || [])
-                            .filter(c => (c.name && c.name.trim()) || (c.phone && c.phone.trim()))
-                            .map(c => ({ n: (c.name || '').trim(), p: (c.phone || '').trim() })),
-                        em: (p.clientEmail || '').trim(),
-                        dl: (p.deadlineDate || '').trim()
-                    };
-                    const jsonStr = JSON.stringify(syncData);
-                    const bytes = new TextEncoder().encode(jsonStr);
-                    let binStr = '';
-                    for (let i = 0; i < bytes.length; i++) {
-                        binStr += String.fromCharCode(bytes[i]);
-                    }
-                    return '[ALRAI_SYNC:' + btoa(binStr) + ']';
-                } catch (e) {
-                    return '';
-                }
-            }
-
-            function buildPlainTextReport(proj) {
-                const p = proj || state;
-                const lines = [];
-                lines.push('====================================');
-                lines.push('شركة الراي الهندسية لتشييد وتشطيب المباني');
-                lines.push('نموذج طلب تسعير مشروع - قسم الدراسات');
-                lines.push('====================================');
-                if (p.isUrgent) {
-                    lines.push('⚠️ الأولوية: مستعجل جداً (أولوية قصوى)');
-                }
-                lines.push(`• اسم المشروع: ${p.projectName}`);
-                lines.push(`• اسم الشركة: ${p.companyName}`);
-                lines.push(`• المسؤول / مُرسل الطلب: ${p.senderName}`);
-                if (p.projectForwarders && p.projectForwarders.length > 0) {
-                    lines.push('• مُرسلو هذا المشروع (كل اسم منفصل):');
-                    p.projectForwarders.forEach(fn => lines.push(`  - ${fn}`));
-                }
-                lines.push(`• تاريخ الطلب: ${p.requestDate || '-'}`);
-                if (p.deadlineDate) {
-                    lines.push(`• آخر موعد للتسعير: ${p.deadlineDate}`);
-                }
-                lines.push(`• الموقع: ${p.locationArea}${p.locationDetails ? ' - ' + p.locationDetails : ''}`);
-                lines.push('');
-                lines.push('• بنود الأعمال المطلوبة:');
-                if (p.selectedWorkTypes && p.selectedWorkTypes.length > 0) {
-                    p.selectedWorkTypes.forEach(w => lines.push(`  - ${w}`));
-                    if (p.selectedWorkTypes.length > 1) {
-                        lines.push(`• طريقة التسعير: ${p.pricingMode === 'lump_sum' ? 'سعر إجمالي مقطوع' : 'تسعير تفصيلي لكل بند'}`);
-                    }
-                } else {
-                    lines.push('  - حسب المواصفات المرفقة');
-                }
-                lines.push('');
-                lines.push('• المواصفات والتفاصيل الفنية:');
-                lines.push(p.specifications);
-                lines.push('');
-                if (p.selectedAttachments && p.selectedAttachments.length > 0) {
-                    lines.push('• المرفقات المتوفرة:');
-                    p.selectedAttachments.forEach(a => lines.push(`  - ${a}`));
-                    lines.push('');
-                }
-                const validContacts = (p.contacts || []).filter(c => c.name || c.phone);
-                if (validContacts.length > 0) {
-                    lines.push('• بيانات التواصل:');
-                    validContacts.forEach(c => lines.push(`  - ${c.name || 'جهة تواصل'}: ${c.phone || ''}`));
-                }
-                if (p.clientEmail) {
-                    lines.push(`• البريد الإلكتروني: ${p.clientEmail}`);
-                }
-
-                const syncToken = encodeSyncPayload(p);
-                if (syncToken) {
-                    lines.push('');
-                    lines.push('------------------------------------');
-                    lines.push(syncToken);
-                }
+            function buildPlainTextReport(p) {
+                const lines = [
+                    'طلب تسعير جديد - شركة الراي الهندسية',
+                    `مسؤول المشروع: ${p.senderName}`,
+                    `المُرسلون: ${(p.projectForwarders || []).join('، ') || '-'}`,
+                    `اسم المشروع: ${p.projectName}`,
+                    `اسم الشركة: ${p.companyName}`,
+                    `الأولوية: ${p.isUrgent ? 'مستعجل جداً' : 'عادي'}`,
+                    `المنطقة: ${p.locationArea}`,
+                    `لوكيشن (Google Map): ${p.locationMapUrl}`,
+                    `نوع الأعمال: ${(p.selectedWorkTypes || []).join('، ')}`,
+                    `المواصفات: ${p.specifications}`,
+                    `بيانات التواصل: ${(p.contacts || []).map(c => `${c.name} (${c.phone})`).join(' | ')}`,
+                    p.clientEmail ? `البريد الإلكتروني: ${p.clientEmail}` : '',
+                    p.deadlineDate ? `آخر موعد: ${p.deadlineDate}` : ''
+                ].filter(Boolean);
                 return lines.join('\n');
             }
 
-            function handleCopyReport(proj) {
-                const text = buildPlainTextReport(proj);
-                if (navigator.clipboard && navigator.clipboard.writeText) {
-                    navigator.clipboard.writeText(text).then(() => {
-                        showToast('📋 تم نسخ تقرير طلب التسعير بنجاح', 'success');
-                    }).catch(() => fallbackCopy(text));
-                } else {
-                    fallbackCopy(text);
-                }
-            }
-
-            function fallbackCopy(text) {
-                const ta = document.createElement('textarea');
-                ta.value = text;
-                document.body.appendChild(ta);
-                ta.select();
-                document.execCommand('copy');
-                ta.remove();
-                showToast('📋 تم نسخ تقرير طلب التسعير بنجاح', 'success');
-            }
-
-            function handleSendEmail(proj) {
-                const p = proj || state;
-                const subject = `${p.isUrgent ? '[مستعجل] ' : ''}طلب تسعير مشروع: ${p.projectName} - ${p.companyName}`;
-                const body = buildPlainTextReport(p);
-                window.location.href = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-            }
-
-            function handlePrintPdf(proj) {
-                const p = proj || state;
-                const container = $('printReportContainer');
-                const validContacts = (p.contacts || []).filter(c => c.name || c.phone);
-                const forwardersLine = (p.projectForwarders && p.projectForwarders.length > 0)
-                    ? p.projectForwarders.map(escapeHtml).join(' | ')
-                    : 'غير محدد';
-
-                container.innerHTML = `
-                    <div style="font-family:'Cairo',sans-serif; direction:rtl; color:#0f172a; border:2px solid #0284c7; border-radius:14px; padding:20px;">
-                        <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #e2e8f0; padding-bottom:14px; margin-bottom:16px;">
-                            <div>
-                                <h1 style="margin:0; font-size:20px; color:#0284c7;">شركة الراي الهندسية لتشييد وتشطيب المباني</h1>
-                                <p style="margin:4px 0 0 0; font-size:13px; color:#475569; font-weight:700;">فاتورة طلب تسعير مشروع • قسم الدراسات</p>
-                            </div>
-                            <div style="text-align:left;">
-                                <span style="display:inline-block; padding:5px 12px; border-radius:8px; font-weight:800; font-size:12px; background:${p.isUrgent ? '#fee2e2' : '#e0f2fe'}; color:${p.isUrgent ? '#b91c1c' : '#0369a1'};">
-                                    ${p.isUrgent ? 'مستعجل جداً' : 'طلب عادي'}
-                                </span>
-                                <div style="font-size:12px; margin-top:6px; color:#475569;">التاريخ: <strong>${escapeHtml(p.requestDate || '-')}</strong></div>
-                            </div>
+            function renderInvoiceView(p) {
+                currentViewedProject = p;
+                $('mainFormContainer').classList.add('hidden');
+                $('projectDetailView').classList.remove('hidden');
+                $('invoiceCardContent').innerHTML = `
+                    <div class="invoice-header-row">
+                        <div>
+                            <h2 style="margin:0; color:var(--primary);">شركة الراي الهندسية</h2>
+                            <p style="margin:4px 0 0; font-size:12px; color:var(--text-muted);">كود الطلب: <span class="num-en">${escapeHtml(p.id)}</span></p>
                         </div>
-
-                        <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:14px; margin-bottom:14px;">
-                            <div style="font-size:16px; font-weight:900; margin-bottom:6px;">المشروع: ${escapeHtml(p.projectName)}</div>
-                            <div style="font-size:14px; font-weight:800; color:#0369a1; margin-bottom:6px;">الشركة / الجهة: ${escapeHtml(p.companyName)}</div>
-                            <div style="font-size:13px; color:#334155;">
-                                <strong>الموقع:</strong> ${escapeHtml(p.locationArea)} ${p.locationDetails ? ' - ' + escapeHtml(p.locationDetails) : ''} &nbsp;|&nbsp;
-                                <strong>المسؤول:</strong> ${escapeHtml(p.senderName)}
-                                ${p.deadlineDate ? ` &nbsp;|&nbsp; <strong>آخر موعد:</strong> ${escapeHtml(p.deadlineDate)}` : ''}
-                            </div>
-                            <div style="font-size:12px; color:#334155; margin-top:6px;">
-                                <strong>مُرسلو المشروع:</strong> ${forwardersLine}
-                            </div>
-                        </div>
-
-                        <div style="margin-bottom:14px;">
-                            <h3 style="margin:0 0 8px 0; font-size:14px; color:#0284c7;">بنود الأعمال المطلوبة:</h3>
-                            <div style="font-size:13px; font-weight:700; background:#f1f5f9; padding:10px 14px; border-radius:8px;">
-                                ${(p.selectedWorkTypes && p.selectedWorkTypes.length) ? p.selectedWorkTypes.map(escapeHtml).join(' • ') : 'حسب المواصفات المرفقة'}
-                            </div>
-                        </div>
-
-                        <div style="margin-bottom:14px;">
-                            <h3 style="margin:0 0 8px 0; font-size:14px; color:#0284c7;">المواصفات والتفاصيل الفنية:</h3>
-                            <div style="font-size:13px; line-height:1.8; white-space:pre-wrap; border:1px solid #cbd5e1; padding:12px; border-radius:8px;">${escapeHtml(p.specifications)}</div>
-                        </div>
-
-                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
-                            <div style="border:1px solid #cbd5e1; padding:10px 12px; border-radius:8px;">
-                                <strong style="font-size:12px; color:#0284c7;">المرفقات:</strong>
-                                <div style="font-size:12px; margin-top:4px;">${(p.selectedAttachments && p.selectedAttachments.length) ? p.selectedAttachments.map(escapeHtml).join('، ') : 'لا يوجد'}</div>
-                            </div>
-                            <div style="border:1px solid #cbd5e1; padding:10px 12px; border-radius:8px;">
-                                <strong style="font-size:12px; color:#0284c7;">بيانات التواصل:</strong>
-                                <div style="font-size:12px; margin-top:4px;">
-                                    ${validContacts.length ? validContacts.map(c => `${escapeHtml(c.name)} (${escapeHtml(c.phone)})`).join(' | ') : 'غير محدد'}
-                                </div>
-                            </div>
+                        <span class="invoice-tag">${p.isUrgent ? '🔥 مستعجل جداً' : 'عادي'}</span>
+                    </div>
+                    <div class="invoice-grid-meta">
+                        <div><div class="invoice-meta-label">اسم المشروع</div><div class="invoice-meta-val">${escapeHtml(p.projectName)}</div></div>
+                        <div><div class="invoice-meta-label">اسم الشركة</div><div class="invoice-meta-val">${escapeHtml(p.companyName)}</div></div>
+                        <div><div class="invoice-meta-label">المسؤول</div><div class="invoice-meta-val">${escapeHtml(p.senderName)}</div></div>
+                        <div><div class="invoice-meta-label">المنطقة</div><div class="invoice-meta-val">${escapeHtml(p.locationArea)}</div></div>
+                        <div style="grid-column:1/-1;">
+                            <div class="invoice-meta-label">رابط الموقع (Google Maps)</div>
+                            <div class="invoice-meta-val"><a href="${escapeAttr(p.locationMapUrl)}" target="_blank" rel="noopener noreferrer" style="color:var(--primary);">${escapeHtml(p.locationMapUrl)}</a></div>
                         </div>
                     </div>
-                `;
-                window.print();
+                    <div>
+                        <div class="invoice-meta-label" style="margin-bottom:6px;">نوع الأعمال</div>
+                        <div class="invoice-tags-wrap">${(p.selectedWorkTypes || []).map(w => `<span class="invoice-tag">${escapeHtml(w)}</span>`).join('')}</div>
+                    </div>
+                    <div>
+                        <div class="invoice-meta-label" style="margin-bottom:6px;">المواصفات</div>
+                        <div class="invoice-specs-content">${escapeHtml(p.specifications)}</div>
+                    </div>`;
             }
 
-            function renderHistoryModal() {
+            function saveCurrentRequest() {
+                if (!validateBeforeSave()) return;
                 const list = getHistoryList();
-                const container = $('historyListContainer');
-                container.innerHTML = '';
-
-                if (list.length === 0) {
-                    container.innerHTML = `
-                        <div style="text-align:center; padding:30px 16px; color:var(--text-muted); font-weight:800;">
-                            لا توجد مشاريع محفوظة في السجل حتى الآن
-                        </div>
-                    `;
-                    return;
-                }
-
-                list.forEach(item => {
-                    const card = document.createElement('div');
-                    card.className = 'history-item-card';
-                    card.innerHTML = `
-                        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
-                            <div>
-                                <div style="font-size:14px; font-weight:900;">${escapeHtml(item.projectName)}</div>
-                                <div style="font-size:12px; font-weight:800; color:var(--primary); margin-top:2px;">🏢 ${escapeHtml(item.companyName || 'بدون اسم شركة')}</div>
-                                <div style="font-size:11px; color:var(--text-muted); margin-top:3px;">📍 ${escapeHtml(item.locationArea)} • 📅 ${escapeHtml(item.requestDate || '')}</div>
-                            </div>
-                            ${item.isUrgent ? '<span style="background:#e11d48; color:#fff; font-size:10px; font-weight:900; padding:3px 8px; border-radius:99px;">مستعجل</span>' : ''}
-                        </div>
-                        <div class="history-item-actions">
-                            <button type="button" class="btn-history-view">👁️ عرض الفاتورة</button>
-                            <button type="button" class="btn-history-load">✏️ تعديل</button>
-                            <button type="button" class="btn-history-del">🗑️ حذف</button>
-                        </div>
-                    `;
-
-                    card.querySelector('.btn-history-view').addEventListener('click', () => {
-                        openProjectDetailPage(item);
-                    });
-
-                    card.querySelector('.btn-history-load').addEventListener('click', () => {
-                        $('historyModal').classList.add('hidden');
-                        loadProjectIntoEditor(item);
-                    });
-
-                    card.querySelector('.btn-history-del').addEventListener('click', () => {
-                        const updated = getHistoryList().filter(x => x.id !== item.id);
-                        saveHistoryList(updated);
-                        renderHistoryModal();
-                        showToast('🗑️ تم حذف المشروع من السجل', 'info');
-                    });
-
-                    container.appendChild(card);
-                });
+                const id = state.editingId || ('REQ-' + new Date().getFullYear() + '-' + String(list.length + 1).padStart(3, '0'));
+                const record = {
+                    ...JSON.parse(JSON.stringify(state)),
+                    id,
+                    savedAt: new Date().toISOString()
+                };
+                const idx = list.findIndex(x => x.id === id);
+                if (idx >= 0) list[idx] = record; else list.unshift(record);
+                saveHistoryList(list);
+                state.editingId = id;
+                state.isSaved = true;
+                syncSaveUI();
+                showToast('تم حفظ الطلب بنجاح', 'success');
+                renderInvoiceView(record);
             }
 
-            /* ربط الأحداث */
-            $('projectName').addEventListener('input', (e) => {
-                state.projectName = e.target.value;
-                markUnsaved();
-                updateProgress();
-            });
+            function resetForm() {
+                state = {
+                    editingId: null, isSaved: false, projectName: "", companyName: "", isUrgent: false,
+                    senderName: "", projectForwarders: [], requestDate: new Date().toISOString().split('T')[0],
+                    locationArea: "", locationMapUrl: "", selectedWorkTypes: [], customWorkTypes: [],
+                    pricingMode: "itemized", specifications: "", selectedAttachments: [],
+                    contacts: [{ name: "", phone: "" }], clientEmail: "", deadlineDate: ""
+                };
+                $('projectName').value = ''; $('companyName').value = ''; $('locationSearch').value = '';
+                $('locationMapUrl').value = ''; $('specificationsText').value = ''; $('clientEmail').value = '';
+                $('deadlineDate').value = ''; $('requestDate').value = state.requestDate;
+                $('urgentBtn').classList.remove('is-urgent'); $('urgentTitle').textContent = 'مشروع عادي'; $('urgentPill').textContent = 'عادي';
+                renderResponsibleNames(); renderProjectForwarders(); renderWorkTypes(); renderPricingOptions();
+                renderAttachments(); renderContacts(); syncSaveUI(); updateProgress();
+                $('projectDetailView').classList.add('hidden'); $('mainFormContainer').classList.remove('hidden');
+            }
 
-            $('companyName').addEventListener('input', (e) => {
-                state.companyName = e.target.value;
-                markUnsaved();
-                updateProgress();
-            });
-
-            $('btnAddResponsibleName').addEventListener('click', () => {
-                const raw = $('newResponsibleNameInput').value.trim();
-                if (!raw) return;
-                if (!responsibleNamesList.includes(raw)) {
-                    responsibleNamesList.push(raw);
-                    saveStoredNamesList(RESPONSIBLE_NAMES_KEY, responsibleNamesList);
-                }
-                state.senderName = raw;
-                $('newResponsibleNameInput').value = '';
-                markUnsaved();
-                renderResponsibleNames();
-                updateProgress();
-                showToast(`✅ تم إضافة "${raw}" واختياره`, 'success');
-            });
-
-            $('newResponsibleNameInput').addEventListener('keydown', (e) => {
-                if (e.key === 'Enter') {
-                    e.preventDefault();
-                    $('btnAddResponsibleName').click();
-                }
-            });
-
-            $('btnAddForwarderName').addEventListener('click', () => {
-                const raw = $('newForwarderNameInput').value.trim();
-                if (!raw) return;
-                addStandaloneForwarder(raw);
-                $('newForwarderNameInput').value = '';
-                showToast(`✅ تم إضافة "${raw}" كاسم مستقل`, 'success');
-            });
-
-            $('newForwarderNameInput').addEventListener('keydown', (e) => {
-                if (e.key === 'Enter') {
-                    e.preventDefault();
-                    $('btnAddForwarderName').click();
-                }
-            });
-
-            $('requestDate').addEventListener('change', (e) => {
-                state.requestDate = e.target.value;
-                markUnsaved();
-            });
-
-            $('urgentBtn').addEventListener('click', () => {
-                state.isUrgent = !state.isUrgent;
-                markUnsaved();
-                syncInputsFromState();
-            });
-
-            $('locationSearch').addEventListener('input', (e) => {
-                state.locationArea = e.target.value;
-                markUnsaved();
-                updateProgress();
-                renderAreaDropdown(e.target.value);
-            });
-
-            $('locationSearch').addEventListener('focus', (e) => {
-                renderAreaDropdown(e.target.value);
-            });
-
-            $('btnShowAllAreas').addEventListener('click', () => {
-                const dd = $('areaDropdown');
-                if (dd.classList.contains('hidden')) {
-                    renderAreaDropdown('');
-                } else {
-                    dd.classList.add('hidden');
-                }
-            });
-
-            document.addEventListener('click', (e) => {
-                if (!$('areaFieldWrapper').contains(e.target)) {
-                    $('areaDropdown').classList.add('hidden');
-                }
-            });
-
-            $('locationDetails').addEventListener('input', (e) => {
-                state.locationDetails = e.target.value;
-                markUnsaved();
-            });
-
-            $('btnAddCustomWork').addEventListener('click', () => {
-                const val = $('customWorkInput').value.trim();
-                if (!val) return;
-                if (!DEFAULT_WORK_TYPES.includes(val) && !state.customWorkTypes.includes(val)) {
-                    state.customWorkTypes.push(val);
-                }
-                if (!state.selectedWorkTypes.includes(val)) {
-                    state.selectedWorkTypes.push(val);
-                }
-                $('customWorkInput').value = '';
-                markUnsaved();
-                renderWorkTypes();
-                renderPricingOptions();
-                updateProgress();
-            });
-
-            $('specificationsText').addEventListener('input', (e) => {
-                state.specifications = e.target.value;
-                markUnsaved();
-                updateProgress();
-            });
-
-            $('btnAddContact').addEventListener('click', () => {
-                state.contacts.push({ name: "", phone: "" });
-                markUnsaved();
-                renderContacts();
-                updateProgress();
-            });
-
-            $('clientEmail').addEventListener('input', (e) => {
-                state.clientEmail = e.target.value;
-                markUnsaved();
-            });
-
-            $('deadlineDate').addEventListener('change', (e) => {
-                state.deadlineDate = e.target.value;
-                markUnsaved();
-            });
-
-            $('btnSaveForm').addEventListener('click', () => {
-                validateAndSaveProject();
-            });
-
-            $('btnOpenSavedDetail').addEventListener('click', () => {
-                if (currentViewedProject) {
-                    openProjectDetailPage(currentViewedProject);
-                }
-            });
-
-            /* أزرار صفحة عرض الفاتورة العلوية السريعة */
-            $('btnBackToForm').addEventListener('click', () => {
-                showFormView();
-            });
-
-            $('btnEditFromView').addEventListener('click', () => {
-                if (currentViewedProject) {
-                    loadProjectIntoEditor(currentViewedProject);
-                }
-            });
-
-            $('btnViewEmail').addEventListener('click', () => {
-                if (currentViewedProject) handleSendEmail(currentViewedProject);
-            });
-
-            $('btnViewPdf').addEventListener('click', () => {
-                if (currentViewedProject) handlePrintPdf(currentViewedProject);
-            });
-
-            $('btnViewCopy').addEventListener('click', () => {
-                if (currentViewedProject) handleCopyReport(currentViewedProject);
-            });
-
-            /* أزرار الهيدر والسجل */
-            $('btnNewProject').addEventListener('click', resetToNewProject);
-
-            $('btnCancelEdit').addEventListener('click', resetToNewProject);
-
-            $('btnOpenHistory').addEventListener('click', () => {
-                renderHistoryModal();
+            function openHistoryModal() {
+                const list = getHistoryList();
+                $('historyListContainer').innerHTML = list.length ? list.map(p => `
+                    <div class="history-item-card">
+                        <div style="font-weight:900;">${escapeHtml(p.projectName)} <span class="num-en" style="font-size:11px; color:var(--primary);">(${escapeHtml(p.id)})</span></div>
+                        <div style="font-size:12px; color:var(--text-muted);">${escapeHtml(p.locationArea)} — ${escapeHtml(p.senderName)}</div>
+                        <div class="history-item-actions">
+                            <button type="button" class="btn-history-view" data-v="${escapeAttr(p.id)}">عرض</button>
+                            <button type="button" class="btn-history-load" data-l="${escapeAttr(p.id)}">تعديل</button>
+                            <button type="button" class="btn-history-del" data-d="${escapeAttr(p.id)}">حذف</button>
+                        </div>
+                    </div>`).join('') : '<div style="text-align:center; color:var(--text-muted);">لا توجد طلبات محفوظة</div>';
+                $('historyListContainer').querySelectorAll('[data-v]').forEach(b => b.onclick = () => {
+                    const p = getHistoryList().find(x => x.id === b.dataset.v);
+                    if (p) { $('historyModal').classList.add('hidden'); renderInvoiceView(p); }
+                });
+                $('historyListContainer').querySelectorAll('[data-l]').forEach(b => b.onclick = () => {
+                    const p = getHistoryList().find(x => x.id === b.dataset.l);
+                    if (p) {
+                        state = { ...JSON.parse(JSON.stringify(p)), editingId: p.id, isSaved: true };
+                        $('projectName').value = state.projectName || ''; $('companyName').value = state.companyName || '';
+                        $('locationSearch').value = state.locationArea || ''; $('locationMapUrl').value = state.locationMapUrl || '';
+                        $('specificationsText').value = state.specifications || ''; $('clientEmail').value = state.clientEmail || '';
+                        $('deadlineDate').value = state.deadlineDate || ''; $('requestDate').value = state.requestDate || '';
+                        $('historyModal').classList.add('hidden'); $('projectDetailView').classList.add('hidden'); $('mainFormContainer').classList.remove('hidden');
+                        renderResponsibleNames(); renderProjectForwarders(); renderWorkTypes(); renderPricingOptions();
+                        renderAttachments(); renderContacts(); syncSaveUI(); updateProgress();
+                    }
+                });
+                $('historyListContainer').querySelectorAll('[data-d]').forEach(b => b.onclick = () => {
+                    saveHistoryList(getHistoryList().filter(x => x.id !== b.dataset.d));
+                    openHistoryModal();
+                });
                 $('historyModal').classList.remove('hidden');
-            });
+            }
 
-            $('btnCloseHistory').addEventListener('click', () => {
-                $('historyModal').classList.add('hidden');
-            });
+            // الأحداث
+            $('projectName').oninput = (e) => { state.projectName = e.target.value; markUnsaved(); updateProgress(); };
+            $('companyName').oninput = (e) => { state.companyName = e.target.value; markUnsaved(); updateProgress(); };
+            $('locationSearch').oninput = (e) => { state.locationArea = e.target.value; markUnsaved(); updateProgress(); renderAreaDropdown(e.target.value); };
+            $('btnShowAllAreas').onclick = () => renderAreaDropdown($('locationSearch').value);
+            $('locationMapUrl').oninput = (e) => { state.locationMapUrl = e.target.value.trim(); $('locationMapUrl').classList.remove('invalid'); markUnsaved(); updateProgress(); };
+            $('specificationsText').oninput = (e) => { state.specifications = e.target.value; markUnsaved(); updateProgress(); };
+            $('clientEmail').oninput = (e) => { state.clientEmail = e.target.value; markUnsaved(); };
+            $('deadlineDate').onchange = (e) => { state.deadlineDate = e.target.value; markUnsaved(); };
+            $('requestDate').onchange = (e) => { state.requestDate = e.target.value; markUnsaved(); };
+            $('urgentBtn').onclick = () => {
+                state.isUrgent = !state.isUrgent;
+                $('urgentBtn').classList.toggle('is-urgent', state.isUrgent);
+                $('urgentTitle').textContent = state.isUrgent ? 'مشروع مستعجل جداً 🔥' : 'مشروع عادي';
+                $('urgentPill').textContent = state.isUrgent ? 'مستعجل' : 'عادي';
+                markUnsaved();
+            };
+            $('btnAddResponsibleName').onclick = () => {
+                const v = $('newResponsibleNameInput').value.trim();
+                if (!v) return;
+                if (!responsibleNamesList.includes(v)) { responsibleNamesList.push(v); localStorage.setItem(RESPONSIBLE_NAMES_KEY, JSON.stringify(responsibleNamesList)); }
+                state.senderName = v; $('newResponsibleNameInput').value = ''; markUnsaved(); renderResponsibleNames(); updateProgress();
+            };
+            $('btnAddForwarderName').onclick = () => {
+                const v = $('newForwarderNameInput').value.trim();
+                if (!v) return;
+                if (!forwarderNamesList.includes(v)) { forwarderNamesList.push(v); localStorage.setItem(FORWARDER_NAMES_KEY, JSON.stringify(forwarderNamesList)); }
+                if (!state.projectForwarders.includes(v)) state.projectForwarders.push(v);
+                $('newForwarderNameInput').value = ''; markUnsaved(); renderProjectForwarders();
+            };
+            $('btnAddCustomWork').onclick = () => {
+                const v = $('customWorkInput').value.trim();
+                if (!v) return;
+                state.customWorkTypes.push(v); state.selectedWorkTypes.push(v);
+                $('customWorkInput').value = ''; markUnsaved(); renderWorkTypes(); renderPricingOptions(); updateProgress();
+            };
+            $('btnAddContact').onclick = () => { state.contacts.push({ name: '', phone: '' }); markUnsaved(); renderContacts(); };
+            $('btnSaveForm').onclick = saveCurrentRequest;
+            $('btnOpenSavedDetail').onclick = () => {
+                const p = getHistoryList().find(x => x.id === state.editingId);
+                if (p) renderInvoiceView(p);
+            };
+            $('btnBackToForm').onclick = () => { $('projectDetailView').classList.add('hidden'); $('mainFormContainer').classList.remove('hidden'); };
+            $('btnEditFromView').onclick = () => {
+                if (!currentViewedProject) return;
+                state = { ...JSON.parse(JSON.stringify(currentViewedProject)), editingId: currentViewedProject.id, isSaved: true };
+                $('projectName').value = state.projectName; $('companyName').value = state.companyName;
+                $('locationSearch').value = state.locationArea; $('locationMapUrl').value = state.locationMapUrl;
+                $('specificationsText').value = state.specifications; $('clientEmail').value = state.clientEmail || '';
+                $('deadlineDate').value = state.deadlineDate || ''; $('requestDate').value = state.requestDate || '';
+                $('projectDetailView').classList.add('hidden'); $('mainFormContainer').classList.remove('hidden');
+                renderResponsibleNames(); renderProjectForwarders(); renderWorkTypes(); renderPricingOptions();
+                renderAttachments(); renderContacts(); syncSaveUI(); updateProgress();
+            };
+            $('btnViewCopy').onclick = () => {
+                if (!currentViewedProject) return;
+                navigator.clipboard?.writeText(buildPlainTextReport(currentViewedProject));
+                showToast('تم نسخ التقرير مع رابط الموقع للاستيراد في إدارة المشاريع', 'success');
+            };
+            $('btnViewEmail').onclick = () => {
+                if (!currentViewedProject) return;
+                const body = encodeURIComponent(buildPlainTextReport(currentViewedProject));
+                const subj = encodeURIComponent(`طلب تسعير: ${currentViewedProject.projectName}`);
+                window.location.href = `mailto:?subject=${subj}&body=${body}`;
+            };
+            $('btnViewPdf').onclick = () => {
+                if (!currentViewedProject) return;
+                $('printReportContainer').innerHTML = `<pre style="font-family:Cairo,sans-serif; white-space:pre-wrap; direction:rtl;">${escapeHtml(buildPlainTextReport(currentViewedProject))}</pre>`;
+                window.print();
+            };
+            $('btnNewProject').onclick = resetForm;
+            $('btnCancelEdit').onclick = resetForm;
+            $('btnOpenHistory').onclick = openHistoryModal;
+            $('btnCloseHistory').onclick = () => $('historyModal').classList.add('hidden');
+            $('btnToggleTheme').onclick = () => document.documentElement.classList.toggle('dark');
 
-            $('historyModal').addEventListener('click', (e) => {
-                if (e.target === $('historyModal')) {
-                    $('historyModal').classList.add('hidden');
-                }
-            });
-
-            $('btnToggleTheme').addEventListener('click', () => {
-                const html = document.documentElement;
-                html.classList.toggle('dark');
-                $('btnToggleTheme').textContent = html.classList.contains('dark') ? '☀️' : '🌙';
-            });
-
-            /* التهيئة الأولية */
+            $('requestDate').value = state.requestDate;
             updateHistoryBadge();
-            syncInputsFromState();
+            renderResponsibleNames(); renderProjectForwarders(); renderWorkTypes();
+            renderPricingOptions(); renderAttachments(); renderContacts(); syncSaveUI(); updateProgress();
         })();
     </script>
 </body>
