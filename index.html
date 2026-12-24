@@ -337,7 +337,6 @@
                 <div id="areaDropdown" class="area-dropdown hidden"></div>
             </div>
 
-            <!-- استبدال الملاحظات الإضافية برابط موقع Google Maps إجباري -->
             <div class="field-group">
                 <label class="field-label" for="locationMapUrl">رابط الموقع من Google Maps <span class="req">*</span></label>
                 <input type="url" id="locationMapUrl" dir="ltr" required class="input-control num-en" placeholder="https://maps.google.com/?q=... أو https://maps.app.goo.gl/...">
@@ -426,7 +425,50 @@
                 "الواحة", "العيون", "القصر", "النسيم", "تيماء", "سعد العبد الله", "المطلاع", "كبد", "أمغرة",
                 "مبارك الكبير", "القرين", "القصور", "العدان", "المسيلة", "المسايل", "أبو فطيرة", "صبحان", "الفنيطيس"
             ];
-            const DEFAULT_WORK_TYPES = ["هيكل أسود", "تشطيبات داخلية وخارجية", "ترميم وتوسعة", "أعمال ألمنيوم وزجاج", "أعمال حدادة ومظلات", "عزل مائي وحراري", "أعمال كهرباء وصحية", "أعمال ديكور وجبس بورد", "أعمال تكييف وتهوية", "أعمال أرضيات وبورسلان"];
+            const DEFAULT_WORK_TYPES = [
+                // 1. الأعمال المدنية والإنشائية والطرق
+                "الأعمال المدنية",
+                "أعمال متكاملة",
+                "هيكل أسود",
+                "أعمال خرسانة",
+                "حديد شيش",
+                "أعمال الحفر",
+                "تحسين البنية التحتية",
+                "طبقة صب بيز",
+                "خلع الأسفلت",
+                "كربستون",
+                "انترلوك",
+                "مساح",
+                // 2. الأعمال المعدنية والحديد والمظلات
+                "Steel Structure",
+                "أعمال حدادة ومظلات",
+                "مظلات",
+                "مظلات قزاز",
+                "أعمال معدنية وزخرفية",
+                "أبواب حديد",
+                "طربزين",
+                "كرفان",
+                // 3. أعمال الألمنيوم والزجاج والأبواب
+                "أعمال ألمنيوم وزجاج",
+                "شبابيك ألمنيوم",
+                "أبواب ألمنيوم",
+                "أبواب PVC",
+                "أبواب خشب",
+                // 4. التشطيبات الداخلية والديكور والعزل
+                "ترميم وتوسعة",
+                "أعمال ديكور وجبس بورد",
+                "أعمال صبغ وبلاستر",
+                "أعمال أرضيات وبورسلان",
+                "عزل مائي وحراري",
+                // 5. الأعمال الكهروميكانيكية (MEP)
+                "أعمال كهرباء وصحية",
+                "أعمال تكييف وتهوية",
+                // 6. التوريد والمعدات والبنود العامة
+                "توريد",
+                "معدات",
+                "تأجير معدات",
+                "حسب المواصفات المرفقة"
+            ];
             const ATTACHMENT_OPTIONS = ["مخططات معمارية (PDF / AutoCAD)", "مخططات إنشائية", "جدول كميات (BOQ)", "صور الموقع الحالي", "كراسة شروط ومواصفات", "رخصة البناء / موافقات البلدية"];
             const PRICING_MODES = [{ id: "lump_sum", label: "سعر إجمالي مقطوع لجميع البنود" }, { id: "itemized", label: "تسعير تفصيلي منفصل لكل بند" }];
 
@@ -481,6 +523,9 @@
             function saveHistoryList(list) {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
                 $('historyCountBadge').textContent = list.length;
+            }
+            function updateHistoryBadge() {
+                $('historyCountBadge').textContent = getHistoryList().length;
             }
             function markUnsaved() { if (state.isSaved) { state.isSaved = false; syncSaveUI(); } }
 
@@ -564,7 +609,8 @@
             function renderWorkTypes() {
                 const grid = $('workTypesGrid');
                 grid.innerHTML = '';
-                [...DEFAULT_WORK_TYPES, ...state.customWorkTypes].forEach(item => {
+                const allWorkTypes = [...DEFAULT_WORK_TYPES, ...state.customWorkTypes.filter(c => !DEFAULT_WORK_TYPES.includes(c))];
+                allWorkTypes.forEach(item => {
                     const active = state.selectedWorkTypes.includes(item);
                     const btn = document.createElement('button');
                     btn.type = 'button';
@@ -822,7 +868,12 @@
             $('btnAddCustomWork').onclick = () => {
                 const v = $('customWorkInput').value.trim();
                 if (!v) return;
-                state.customWorkTypes.push(v); state.selectedWorkTypes.push(v);
+                if (!DEFAULT_WORK_TYPES.includes(v) && !state.customWorkTypes.includes(v)) {
+                    state.customWorkTypes.push(v);
+                }
+                if (!state.selectedWorkTypes.includes(v)) {
+                    state.selectedWorkTypes.push(v);
+                }
                 $('customWorkInput').value = ''; markUnsaved(); renderWorkTypes(); renderPricingOptions(); updateProgress();
             };
             $('btnAddContact').onclick = () => { state.contacts.push({ name: '', phone: '' }); markUnsaved(); renderContacts(); };
