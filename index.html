@@ -414,7 +414,13 @@
             const STORAGE_KEY = 'alrai_pricing_requests_v2';
             const RESPONSIBLE_NAMES_KEY = 'alrai_responsible_names_v1';
             const FORWARDER_NAMES_KEY = 'alrai_forwarder_names_v1';
-            const DEFAULT_RESPONSIBLE = ["م.أمير", "م.محمد حمدي", "م.وليد", "خلف", "ابوسعد", "ايمن محمود اليماني", "م.عمري موسي", "أميرة", "عالية"];
+            const WORK_TYPES_KEY = 'alrai_work_types_v1';
+
+            const DEFAULT_RESPONSIBLE = [
+                "م. أمير", "لايوجد", "م. محمد حمدي", "م. وليد",
+                "خلف", "ابوسعد", "ايمن محمود اليماني",
+                "م. عمر موسي", "اميرة", "عالية", "ابومحمد"
+            ];
             const DEFAULT_FORWARDERS = ["أميرة", "عالية"];
             const KUWAIT_AREAS = [
                 "مدينة الكويت", "شرق", "المرقاب", "القبلة", "الصالحية", "بنيد القار", "الدسمة", "الدعية", "المنصورية",
@@ -430,46 +436,46 @@
             ];
             const DEFAULT_WORK_TYPES = [
                 // 1. الأعمال المدنية والإنشائية والطرق
+                "أعمال الحفر",
                 "الأعمال المدنية",
                 "أعمال متكاملة",
-                "هيكل أسود",
-                "أعمال خرسانة",
-                "حديد شيش",
-                "أعمال الحفر",
                 "تحسين البنية التحتية",
-                "طبقة صب بيز",
-                "خلع الأسفلت",
-                "كربستون",
-                "انترلوك",
-                "مساح",
-                // 2. الأعمال المعدنية والحديد والمظلات
-                "Steel Structure",
-                "أعمال حدادة ومظلات",
-                "مظلات",
-                "مظلات قزاز",
-                "أعمال معدنية وزخرفية",
-                "أبواب حديد",
-                "طربزين",
-                "كرفان",
-                // 3. أعمال الألمنيوم والزجاج والأبواب
-                "أعمال ألمنيوم وزجاج",
-                "شبابيك ألمنيوم",
-                "أبواب ألمنيوم",
-                "أبواب PVC",
-                "أبواب خشب",
-                // 4. التشطيبات الداخلية والديكور والعزل
-                "ترميم وتوسعة",
-                "أعمال ديكور وجبس بورد",
-                "أعمال صبغ وبلاستر",
-                "أعمال أرضيات وبورسلان",
-                "عزل مائي وحراري",
-                // 5. الأعمال الكهروميكانيكية (MEP)
-                "أعمال كهرباء وصحية",
-                "أعمال تكييف وتهوية",
-                // 6. التوريد والمعدات والبنود العامة
                 "توريد",
+                "Steel Structure",
+                "كرفان",
+                "مظلات",
                 "معدات",
-                "تأجير معدات",
+                "حديد شيش",
+                "ترميم و توسعة",
+                "أعمال ألمنيوم وزجاج",
+                "أعمال حدادة ومظلات",
+                "أعمال كهرباء وصحية",
+                "أعمال أرضيات وبورسلان",
+                "أعمال ديكور وجبس بورد",
+                "خلع الاسفلت",
+                "انترلوك",
+                "كربستون",
+                "هيكل أسود",
+                "عزل مائي وحراري",
+                "أعمال تكييف وتهوية",
+                "ترميم وتوسعة",
+                "طربزين",
+                "ابواب حديد",
+                "خلع اسفلت",
+                "طبقة صب بيز",
+                "اعمال صبغ وبلاستر",
+                "ابواب خشب",
+                "ابواب المنيوم",
+                "ابواب PVC",
+                "مظلات قزاز",
+                "اعمال حفر",
+                "اعمال مدنية",
+                "مساح",
+                "تاجير معدات",
+                "اعمال خرسانة",
+                "اعمال جيبسون بورد",
+                "شبابيك المنيوم",
+                "أعمال معدنية وزخرفية"
             ];
             const ATTACHMENT_OPTIONS = ["مخططات معمارية (PDF / AutoCAD)", "مخططات إنشائية", "جدول كميات (BOQ)", "صور الموقع الحالي", "كراسة شروط ومواصفات", "رخصة البناء / موافقات البلدية"];
             const PRICING_MODES = [{ id: "lump_sum", label: "سعر إجمالي مقطوع لجميع البنود" }, { id: "itemized", label: "تسعير تفصيلي منفصل لكل بند" }];
@@ -508,6 +514,7 @@
 
             let responsibleNamesList = loadNames(RESPONSIBLE_NAMES_KEY, DEFAULT_RESPONSIBLE);
             let forwarderNamesList = loadNames(FORWARDER_NAMES_KEY, DEFAULT_FORWARDERS);
+            let workTypesList = loadNames(WORK_TYPES_KEY, DEFAULT_WORK_TYPES);
 
             let state = {
                 editingId: null, isSaved: false, projectName: "", companyName: "", isUrgent: false,
@@ -620,7 +627,7 @@
             function renderWorkTypes() {
                 const grid = $('workTypesGrid');
                 grid.innerHTML = '';
-                const allWorkTypes = [...DEFAULT_WORK_TYPES, ...state.customWorkTypes.filter(c => !DEFAULT_WORK_TYPES.includes(c))];
+                const allWorkTypes = [...new Set([...workTypesList, ...state.customWorkTypes])];
                 allWorkTypes.forEach(item => {
                     const active = state.selectedWorkTypes.includes(item);
                     const btn = document.createElement('button');
@@ -739,8 +746,7 @@
                     p.clientEmail ? `البريد الإلكتروني: ${p.clientEmail}` : '',
                     p.deadlineDate ? `آخر موعد: ${p.deadlineDate}` : ''
                 ].filter(Boolean);
-                return lines.join('
-');
+                return lines.join('\n');
             }
 
             function renderInvoiceView(p) {
@@ -877,21 +883,28 @@
             $('btnAddResponsibleName').onclick = () => {
                 const v = $('newResponsibleNameInput').value.trim();
                 if (!v) return;
-                if (!responsibleNamesList.includes(v)) { responsibleNamesList.push(v); localStorage.setItem(RESPONSIBLE_NAMES_KEY, JSON.stringify(responsibleNamesList)); }
+                if (!responsibleNamesList.includes(v)) {
+                    responsibleNamesList.push(v);
+                    localStorage.setItem(RESPONSIBLE_NAMES_KEY, JSON.stringify(responsibleNamesList));
+                }
                 state.senderName = v; $('newResponsibleNameInput').value = ''; markUnsaved(); renderResponsibleNames(); updateProgress();
             };
             $('btnAddForwarderName').onclick = () => {
                 const v = $('newForwarderNameInput').value.trim();
                 if (!v) return;
-                if (!forwarderNamesList.includes(v)) { forwarderNamesList.push(v); localStorage.setItem(FORWARDER_NAMES_KEY, JSON.stringify(forwarderNamesList)); }
+                if (!forwarderNamesList.includes(v)) {
+                    forwarderNamesList.push(v);
+                    localStorage.setItem(FORWARDER_NAMES_KEY, JSON.stringify(forwarderNamesList));
+                }
                 if (!state.projectForwarders.includes(v)) state.projectForwarders.push(v);
                 $('newForwarderNameInput').value = ''; markUnsaved(); renderProjectForwarders();
             };
             $('btnAddCustomWork').onclick = () => {
                 const v = $('customWorkInput').value.trim();
                 if (!v) return;
-                if (!DEFAULT_WORK_TYPES.includes(v) && !state.customWorkTypes.includes(v)) {
-                    state.customWorkTypes.push(v);
+                if (!workTypesList.includes(v)) {
+                    workTypesList.push(v);
+                    localStorage.setItem(WORK_TYPES_KEY, JSON.stringify(workTypesList));
                 }
                 if (!state.selectedWorkTypes.includes(v)) {
                     state.selectedWorkTypes.push(v);
