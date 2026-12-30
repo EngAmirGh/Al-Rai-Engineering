@@ -338,10 +338,13 @@
             </div>
 
             <div class="field-group">
-                <label class="field-label" for="locationMapUrl">رابط الموقع من Google Maps <span class="req">*</span></label>
-                <input type="url" id="locationMapUrl" dir="ltr" required class="input-control num-en" placeholder="https://maps.google.com/?q=... أو https://maps.app.goo.gl/...">
+                <label class="field-label" for="locationMapUrl">رابط الموقع من Google Maps (أو اكتب لايوجد) <span class="req">*</span></label>
+                <div class="inline-add-row">
+                    <input type="text" id="locationMapUrl" dir="ltr" required class="input-control num-en" placeholder="https://maps.google.com/?q=... أو لايوجد">
+                    <button type="button" id="btnNoMapUrl" class="btn-solid" style="background:#475569;">لايوجد</button>
+                </div>
                 <span style="font-size:11px; color:var(--text-muted); font-weight:700;">
-                    إلزامي: انسخ رابط اللوكيشن من Google Maps مباشرة.
+                    إلزامي: انسخ رابط اللوكيشن من Google Maps مباشرة، أو اكتب "لايوجد".
                 </span>
             </div>
         </section>
@@ -475,6 +478,11 @@
             const escapeHtml = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
             const escapeAttr = (s) => escapeHtml(s).replace(/'/g, '&#39;');
 
+            function isNoMapValue(raw) {
+                const v = String(raw || '').trim().replace(/\s+/g, '');
+                return v === 'لايوجد' || v === 'لايوجد.';
+            }
+
             function isValidGoogleMapsUrl(raw) {
                 const v = String(raw || '').trim();
                 if (!/^https?:\/\//i.test(v)) return false;
@@ -485,6 +493,10 @@
                 } catch (e) {
                     return false;
                 }
+            }
+
+            function isValidMapOrNoValue(raw) {
+                return isNoMapValue(raw) || isValidGoogleMapsUrl(raw);
             }
 
             function loadNames(key, def) {
@@ -557,7 +569,7 @@
                 if (state.companyName.trim()) s++;
                 if (state.senderName.trim()) s++;
                 if (state.locationArea.trim()) s++;
-                if (isValidGoogleMapsUrl(state.locationMapUrl)) s++;
+                if (isValidMapOrNoValue(state.locationMapUrl)) s++;
                 if (state.selectedWorkTypes.length > 0) s++;
                 if (state.specifications.trim()) s++;
                 if (state.contacts.some(c => c.name.trim() && c.phone.trim())) s++;
@@ -698,9 +710,9 @@
                 if (!state.companyName.trim()) { showToast('يرجى إدخال اسم الشركة', 'error'); return false; }
                 if (!state.senderName.trim()) { showToast('يرجى اختيار اسم المسؤول / مُرسل الطلب', 'error'); return false; }
                 if (!state.locationArea.trim()) { showToast('يرجى تحديد منطقة المشروع', 'error'); return false; }
-                if (!isValidGoogleMapsUrl(state.locationMapUrl)) {
+                if (!isValidMapOrNoValue(state.locationMapUrl)) {
                     $('locationMapUrl').classList.add('invalid');
-                    showToast('رابط موقع Google Maps إلزامي ويجب أن يبدأ بـ https:// من خرائط قوقل', 'error');
+                    showToast('يرجى إدخال رابط موقع Google Maps صحيح (يبدأ بـ https://) أو كتابة "لايوجد"', 'error');
                     $('locationMapUrl').focus();
                     return false;
                 }
@@ -727,13 +739,17 @@
                     p.clientEmail ? `البريد الإلكتروني: ${p.clientEmail}` : '',
                     p.deadlineDate ? `آخر موعد: ${p.deadlineDate}` : ''
                 ].filter(Boolean);
-                return lines.join('\n');
+                return lines.join('
+');
             }
 
             function renderInvoiceView(p) {
                 currentViewedProject = p;
                 $('mainFormContainer').classList.add('hidden');
                 $('projectDetailView').classList.remove('hidden');
+                const mapHtml = isNoMapValue(p.locationMapUrl)
+                    ? `<span>${escapeHtml(p.locationMapUrl)}</span>`
+                    : `<a href="${escapeAttr(p.locationMapUrl)}" target="_blank" rel="noopener noreferrer" style="color:var(--primary);">${escapeHtml(p.locationMapUrl)}</a>`;
                 $('invoiceCardContent').innerHTML = `
                     <div class="invoice-header-row">
                         <div>
@@ -749,7 +765,7 @@
                         <div><div class="invoice-meta-label">المنطقة</div><div class="invoice-meta-val">${escapeHtml(p.locationArea)}</div></div>
                         <div style="grid-column:1/-1;">
                             <div class="invoice-meta-label">رابط الموقع (Google Maps)</div>
-                            <div class="invoice-meta-val"><a href="${escapeAttr(p.locationMapUrl)}" target="_blank" rel="noopener noreferrer" style="color:var(--primary);">${escapeHtml(p.locationMapUrl)}</a></div>
+                            <div class="invoice-meta-val">${mapHtml}</div>
                         </div>
                     </div>
                     <div>
@@ -840,6 +856,13 @@
             $('locationSearch').oninput = (e) => { state.locationArea = e.target.value; markUnsaved(); updateProgress(); renderAreaDropdown(e.target.value); };
             $('btnShowAllAreas').onclick = () => renderAreaDropdown($('locationSearch').value);
             $('locationMapUrl').oninput = (e) => { state.locationMapUrl = e.target.value.trim(); $('locationMapUrl').classList.remove('invalid'); markUnsaved(); updateProgress(); };
+            $('btnNoMapUrl').onclick = () => {
+                $('locationMapUrl').value = 'لايوجد';
+                state.locationMapUrl = 'لايوجد';
+                $('locationMapUrl').classList.remove('invalid');
+                markUnsaved();
+                updateProgress();
+            };
             $('specificationsText').oninput = (e) => { state.specifications = e.target.value; markUnsaved(); updateProgress(); };
             $('clientEmail').oninput = (e) => { state.clientEmail = e.target.value; markUnsaved(); };
             $('deadlineDate').onchange = (e) => { state.deadlineDate = e.target.value; markUnsaved(); };
